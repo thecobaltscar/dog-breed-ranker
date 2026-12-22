@@ -30,6 +30,7 @@ const DEFAULT_STATE = {
   wins: {},
   losses: {},
   dislikes: {},
+  ties: {},
   history: [],
   backdrop: "coat",
   poolWeight: "all",
@@ -424,6 +425,7 @@ let dislikeToastTimer = null;
 function showDislikeToast(text) {
   const t = document.getElementById("dislike-toast");
   if (!t) return;
+  if (!text.startsWith("🤝")) t.classList.remove("tie-toast");
   t.textContent = text;
   t.hidden = false;
   t.classList.remove("show");
@@ -495,9 +497,96 @@ function dislikeBoth() {
   }, reduceMotion ? 40 : 220);
 }
 
+// ==================== #8 TIE (LOVE BOTH) BUTTON ====================
+// Exact positive mirror of Dislike Both: each breed "beats" a virtual opponent rated at the
+// current pool's average Elo (K = 32), so a breed sitting at the pool average gains exactly 16 points.
+function tieWin(rating, opponent) {
+  const expected = 1 / (1 + Math.pow(10, (opponent - rating) / 400));
+  return rating + 32 * (1 - expected);
+}
+
+function tieBoth() {
+  if (!isFeatureOn("tieboth")) return;
+  if (pickAnimating) return;
+  if (isFeatureOn("bracket") && typeof arenaMode !== "undefined" && arenaMode === "bracket") return;
+  const [a, b] = currentPair;
+  if (!a || !b) return;
+  if (!state.ties || typeof state.ties !== "object") state.ties = {};
+
+  const pool = getMatchupPool();
+  const basis = pool.length ? pool : breeds;
+  const avg = basis.length ? basis.reduce((sum, x) => sum + getElo(x.id), 0) / basis.length : 1500;
+
+  const ra = getElo(a.id);
+  const rb = getElo(b.id);
+  const na = tieWin(ra, avg);
+  const nb = tieWin(rb, avg);
+
+  state.history.push({
+    type: "tie-both",
+    winnerId: a.id, // left breed (kept as winnerId/loserId so older backup imports keep the entry)
+    loserId: b.id,
+    prevW: ra,
+    prevL: rb,
+    prevWinsW: state.wins[a.id] || 0,
+    prevWinsL: state.wins[b.id] || 0,
+    prevLossW: state.losses[a.id] || 0,
+    prevLossL: state.losses[b.id] || 0,
+    prevTieW: state.ties[a.id] || 0,
+    prevTieL: state.ties[b.id] || 0,
+  });
+  if (state.history.length > 500) state.history.shift();
+
+  state.elo[a.id] = na;
+  state.elo[b.id] = nb;
+  state.wins[a.id] = (state.wins[a.id] || 0) + 1;
+  state.wins[b.id] = (state.wins[b.id] || 0) + 1;
+  state.ties[a.id] = (state.ties[a.id] || 0) + 1;
+  state.ties[b.id] = (state.ties[b.id] || 0) + 1;
+  saveState();
+
+  showTieToast("🤝 Tie! " + a.name + " +" + Math.round(na - ra) + " · " + b.name + " +" + Math.round(nb - rb) + " Elo");
+
+  const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const cards = [document.getElementById("card-left"), document.getElementById("card-right")];
+  pickAnimating = true;
+  cards.forEach(c => c && c.classList.add("tied-both"));
+  renderHeaderStats();
+  setTimeout(() => {
+    cards.forEach(c => c && c.classList.remove("tied-both"));
+    pickAnimating = false;
+    pickSmartPair();
+    renderAll();
+  }, reduceMotion ? 40 : 220);
+}
+
+function showTieToast(text) {
+  const t = document.getElementById("dislike-toast");
+  if (!t) return;
+  t.classList.add("tie-toast");
+  showDislikeToast(text);
+}
+
 function undoLastVote() {
   const last = state.history.pop();
   if (!last) return;
+  const toastEl = document.getElementById("dislike-toast");
+  if (toastEl && last.type === "tie-both") toastEl.classList.remove("tie-toast");
+  if (last.type === "tie-both") {
+    if (!state.ties || typeof state.ties !== "object") state.ties = {};
+    state.elo[last.winnerId] = last.prevW;
+    state.elo[last.loserId] = last.prevL;
+    state.wins[last.winnerId] = last.prevWinsW ?? Math.max(0, (state.wins[last.winnerId] || 1) - 1);
+    state.wins[last.loserId] = last.prevWinsL ?? Math.max(0, (state.wins[last.loserId] || 1) - 1);
+    state.losses[last.winnerId] = last.prevLossW ?? (state.losses[last.winnerId] || 0);
+    state.losses[last.loserId] = last.prevLossL ?? (state.losses[last.loserId] || 0);
+    state.ties[last.winnerId] = last.prevTieW ?? Math.max(0, (state.ties[last.winnerId] || 1) - 1);
+    state.ties[last.loserId] = last.prevTieL ?? Math.max(0, (state.ties[last.loserId] || 1) - 1);
+    saveState();
+    currentPair = [breedById.get(last.winnerId), breedById.get(last.loserId)];
+    renderAll();
+    return;
+  }
   if (last.type === "dislike-both") {
     if (!state.dislikes || typeof state.dislikes !== "object") state.dislikes = {};
     state.elo[last.winnerId] = last.prevW;
@@ -1049,13 +1138,15 @@ function bindEvents() {
   document.getElementById("skip-btn").addEventListener("click", () => { pickSmartPair(); renderMatchup(); });
   const dislikeBtn = document.getElementById("dislike-both-btn");
   if (dislikeBtn) dislikeBtn.addEventListener("click", dislikeBoth);
+  const tieBtn = document.getElementById("tie-both-btn");
+  if (tieBtn) tieBtn.addEventListener("click", tieBoth);
 
   // Reset confirmation modal
   const resetModal = document.getElementById("reset-modal");
   document.getElementById("reset-btn").addEventListener("click", () => { resetModal.hidden = false; });
   document.getElementById("reset-cancel-btn").addEventListener("click", () => { resetModal.hidden = true; });
   document.getElementById("reset-confirm-btn").addEventListener("click", () => {
-    state.elo = {}; state.wins = {}; state.losses = {}; state.dislikes = {}; state.history = [];
+    state.elo = {}; state.wins = {}; state.losses = {}; state.dislikes = {}; state.ties = {}; state.history = [];
     saveState(); resetModal.hidden = true; pickSmartPair(); renderAll();
   });
 
@@ -1165,6 +1256,7 @@ function bindEvents() {
     else if (e.key === "s" || e.key === "S" || e.key === "ArrowDown") { e.preventDefault(); pickSmartPair(); renderMatchup(); }
     else if (e.key === "z" || e.key === "Z" || e.key === "Backspace") { e.preventDefault(); undoLastVote(); }
     else if ((e.key === "d" || e.key === "D") && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); dislikeBoth(); }
+    else if ((e.key === "t" || e.key === "T") && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); tieBoth(); }
   });
 }
 
@@ -1695,6 +1787,7 @@ function importBackupFile(file) {
         wins: cleanMap(incoming.wins),
         losses: cleanMap(incoming.losses),
         dislikes: cleanMap(incoming.dislikes),
+        ties: cleanMap(incoming.ties),
         history: Array.isArray(incoming.history) ? incoming.history.filter(h => h && breedById.has(h.winnerId) && breedById.has(h.loserId)) : [],
         hardFilters: { ...DEFAULT_STATE.hardFilters, ...(isPlainObject(incoming.hardFilters) ? incoming.hardFilters : {}) },
         sliders: { ...DEFAULT_STATE.sliders, ...(isPlainObject(incoming.sliders) ? incoming.sliders : {}) },
@@ -2173,4 +2266,10 @@ FEATURE_REGISTRY.push({
   id: "dislikeboth",
   title: "Dislike Both Breeds Button",
   desc: "Adds a Dislike Both button (with the paw-over-the-snout pup photo, keyboard shortcut D) next to Skip. Both breeds on screen take an Elo loss against the current pool's average rating, and the matchup Undo button (Z) restores both breeds and the exact pair. Undo here hides the button and the D shortcut without touching your votes or rankings.",
+});
+
+FEATURE_REGISTRY.push({
+  id: "tieboth",
+  title: "Tie (Love Both) Button",
+  desc: "Adds a Tie button (with the snoot-boop puppies photo, keyboard shortcut T) next to Skip and Dislike Both. Both breeds on screen gain Elo as a win against the current pool's average rating (the exact positive mirror of Dislike Both), and the matchup Undo button (Z) restores both breeds and the exact pair. Undo here hides the button and the T shortcut without touching your votes or rankings.",
 });

@@ -1792,3 +1792,94 @@ body.feat-off-dislikeboth .dislike-both-btn { display: none !important; }
   .dislike-both-btn .dislike-label { font-size: 0.7rem; }
   .controls-group .ghost-btn:not(.dislike-both-btn), .controls-group .switch-btn { padding-left: 6px; padding-right: 6px; }
 }
+
+
+/* ==================== #8 TIE (LOVE BOTH) BUTTON ==================== */
+.tie-both-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 999px;
+  padding: 3px 10px 3px 3px;
+  border-color: rgba(251, 191, 36, 0.5);
+  background: rgba(251, 191, 36, 0.08);
+  white-space: nowrap;
+}
+.tie-both-btn:hover { border-color: rgba(251, 191, 36, 0.85); }
+.tie-both-btn .tie-pup {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex: 0 0 auto;
+  border: 1.5px solid rgba(253, 224, 71, 0.75);
+  background: #1c1f29;
+}
+.tie-both-btn .tie-kbd {
+  font-size: 0.66rem;
+  opacity: 0.6;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0 4px;
+  font-family: inherit;
+}
+.breed-card.tied-both {
+  animation: tie-pop 220ms ease-out;
+  box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.85), 0 0 22px rgba(251, 191, 36, 0.45);
+}
+@keyframes tie-pop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.018); }
+  100% { transform: scale(1); }
+}
+.dislike-toast.tie-toast {
+  border-color: rgba(251, 191, 36, 0.6);
+  color: #FEF3C7;
+}
+body.feat-off-tieboth .tie-both-btn { display: none !important; }
+
+@media (orientation: landscape) and (max-height: 560px) {
+  .tie-both-btn { padding: 2px 8px 2px 2px; gap: 5px; }
+  .tie-both-btn .tie-pup { width: 24px; height: 24px; }
+  .tie-both-btn .tie-kbd { display: none; }
+}
+@media (max-width: 420px) and (orientation: portrait) {
+  .tie-both-btn .tie-kbd { display: none; }
+  .tie-both-btn { padding: 2px 8px 2px 2px; gap: 5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .breed-card.tied-both { animation: none; }
+}
+/* Landscape phones: keep the toolbar on one row so both full cards still fit */
+@media (orientation: landscape) and (max-height: 560px) and (max-width: 900px) {
+  .tie-both-btn { padding: 2px 6px 2px 2px; gap: 4px; }
+  .tie-both-btn .tie-label { font-size: 0.7rem; }
+}
+
+/* #8 layout: keep action buttons from squishing now that Tie joins the row */
+.action-btns > button { white-space: nowrap; flex-shrink: 0; }
+@media (max-width: 420px) and (orientation: portrait) {
+  .action-btns { gap: 4px; width: 100%; justify-content: space-between; }
+  .action-btns .ghost-btn { padding-left: 7px; padding-right: 7px; }
+  .tie-both-btn, .dislike-both-btn { padding: 2px 7px 2px 2px; gap: 4px; }
+}
+@media (orientation: landscape) and (max-height: 560px) and (max-width: 900px) {
+  .arena-toolbar .toolbar-group { gap: 3px; }
+  .arena-toolbar .action-btns { gap: 3px; }
+  .controls-group .ghost-btn:not(.dislike-both-btn):not(.tie-both-btn), .controls-group .switch-btn { padding-left: 5px; padding-right: 5px; }
+  .tie-both-btn, .dislike-both-btn { padding: 2px 5px 2px 2px; gap: 3px; }
+}
+/* #8 layout: at 844x390 keep filters + controls on one toolbar row so both full cards stay visible */
+@media (orientation: landscape) and (max-height: 560px) and (min-width: 760px) and (max-width: 900px) {
+  .arena-toolbar { flex-wrap: nowrap; gap: 4px; }
+  .arena-toolbar .filters-group { flex-wrap: nowrap; gap: 3px; }
+  .arena-toolbar .controls-group { flex-wrap: nowrap; }
+  .filters-group .select-wrap select { padding-left: 4px; padding-right: 2px; font-size: 0.7rem; }
+}
+/* #8 layout: narrow portrait phones (under 390px) get slightly tighter action buttons so the Tie button fits without sideways scroll */
+@media (max-width: 389px) and (orientation: portrait) {
+  .action-btns { gap: 3px; }
+  .action-btns .ghost-btn { padding-left: 5px; padding-right: 5px; font-size: 0.7rem; }
+  .tie-both-btn, .dislike-both-btn { padding: 2px 5px 2px 2px; gap: 3px; }
+  .tie-both-btn .tie-pup, .dislike-both-btn .dislike-pup { width: 22px; height: 22px; }
+}

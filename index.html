@@ -97,6 +97,7 @@
           <div class="action-btns">
             <button type="button" class="ghost-btn" id="undo-btn" title="Undo last pick (Z or Backspace)" disabled>↩ Undo</button>
             <button type="button" class="ghost-btn" id="skip-btn" title="Skip matchup (S or ↓)">Skip ⏭</button>
+            <button type="button" class="ghost-btn tie-both-btn" id="tie-both-btn" title="Tie: both breeds gain Elo (T)" aria-label="Tie: both breeds gain Elo (keyboard shortcut T)"><img class="tie-pup" src="images/tie-both-pups.webp" alt="" width="26" height="26" decoding="async" /><span class="tie-label">Tie</span><kbd class="tie-kbd" aria-hidden="true">T</kbd></button>
             <button type="button" class="ghost-btn dislike-both-btn" id="dislike-both-btn" title="Dislike both breeds: both lose Elo (D)" aria-label="Dislike both breeds (keyboard shortcut D)"><img class="dislike-pup" src="images/dislike-both-pup.webp" alt="" width="26" height="26" decoding="async" /><span class="dislike-label">Dislike Both</span><kbd class="dislike-kbd" aria-hidden="true">D</kbd></button>
             <button type="button" class="ghost-btn danger" id="reset-btn" title="Reset all Elo votes">Reset</button>
           </div>
@@ -130,7 +131,7 @@
 
       <div class="matchup-meta">
         <span id="pool-status-text">Pool: 204 breeds</span>
-        <span class="kbd-hint">Keys: ← / → or 1 / 2 to pick · S skip · D dislike both · Z undo</span>
+        <span class="kbd-hint">Keys: ← / → or 1 / 2 to pick · S skip · T tie (both gain) · D dislike both · Z undo</span>
       </div>
 
       <!-- ALWAYS 2-column side-by-side grid (portrait, landscape, desktop) -->
