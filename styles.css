@@ -1888,8 +1888,21 @@ body.feat-off-tieboth .tie-both-btn { display: none !important; }
 /* ==================== COAT VARIETIES GALLERY IN MORE INFO (#9) ==================== */
 .modal-hero {
   position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 290px;
+  overflow: hidden;
   touch-action: pan-y;
   user-select: none;
+}
+.modal-hero img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 8px;
 }
 .modal-coat-nav {
   position: absolute;
