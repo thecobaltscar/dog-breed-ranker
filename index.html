@@ -19,6 +19,9 @@
         </div>
       </div>
       <div class="header-stats">
+        <button type="button" class="changes-btn" id="changes-btn" aria-haspopup="dialog" aria-controls="changes-drawer" title="Review &amp; undo additions made since v1">
+          <span aria-hidden="true">🧾</span><span class="changes-btn-label">Changes &amp; Undo</span><span class="changes-badge" id="changes-badge">0</span>
+        </button>
         <span class="stat-pill" id="hdr-vote-pill">0 votes</span>
         <span class="stat-pill accent" id="hdr-rated-pill">0 rated</span>
       </div>
@@ -332,6 +335,24 @@
       <div class="modal-footer">
         <button type="button" class="ghost-btn" id="reset-cancel-btn">Cancel</button>
         <button type="button" class="danger-btn" id="reset-confirm-btn">Yes, Reset Votes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CHANGES & UNDO DRAWER ==================== -->
+  <div class="modal-backdrop drawer-backdrop" id="changes-drawer" hidden role="dialog" aria-modal="true" aria-labelledby="changes-drawer-title">
+    <div class="changes-drawer-panel">
+      <div class="changes-drawer-head">
+        <div>
+          <h2 id="changes-drawer-title">🧾 Changes &amp; Undo</h2>
+          <p class="muted-note">Every addition made since the original v1 launch. Undo any change you don't love — your Elo votes, rankings, and sliders are never touched.</p>
+        </div>
+        <button type="button" class="modal-close static" id="changes-close-btn" aria-label="Close Changes &amp; Undo">✕</button>
+      </div>
+      <div class="changes-list" id="changes-list"></div>
+      <div class="changes-drawer-foot">
+        <button type="button" class="ghost-btn danger" id="changes-undo-all-btn">↩ Undo All Additions (Back to v1)</button>
+        <button type="button" class="ghost-btn" id="changes-redo-all-btn">↻ Re-enable All</button>
       </div>
     </div>
   </div>

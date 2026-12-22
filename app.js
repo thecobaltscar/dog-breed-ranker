@@ -60,6 +60,107 @@ const DEFAULT_STATE = {
   tableSort: { key: "overallScore", dir: "desc" },
 };
 
+// ==================== CHANGES & UNDO (FEATURE FLAGS) ====================
+const FEATURES_KEY = "dog_breed_ranker_feature_flags_v1";
+// Each later addition registers itself here so it can be undone with one click.
+const FEATURE_REGISTRY = [];
+let featureFlags = loadFeatureFlags();
+
+function loadFeatureFlags() {
+  try {
+    const raw = localStorage.getItem(FEATURES_KEY);
+    const parsed = raw ? JSON.parse(raw) : {};
+    return parsed && typeof parsed === "object" ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
+function saveFeatureFlags() {
+  try {
+    localStorage.setItem(FEATURES_KEY, JSON.stringify(featureFlags));
+  } catch {
+    // ignore quota errors
+  }
+}
+
+function isFeatureOn(id) {
+  return featureFlags[id] !== false; // additions are enabled by default
+}
+
+function applyFeatureFlags() {
+  for (const f of FEATURE_REGISTRY) {
+    document.body.classList.toggle("feat-off-" + f.id, !isFeatureOn(f.id));
+  }
+  renderChangesDrawer();
+}
+
+function setFeature(id, on) {
+  featureFlags[id] = Boolean(on);
+  saveFeatureFlags();
+  applyFeatureFlags();
+  if (breeds.length) renderAll();
+}
+
+function setAllFeatures(on) {
+  for (const f of FEATURE_REGISTRY) featureFlags[f.id] = Boolean(on);
+  saveFeatureFlags();
+  applyFeatureFlags();
+  if (breeds.length) renderAll();
+}
+
+function renderChangesDrawer() {
+  const list = document.getElementById("changes-list");
+  if (!list) return;
+  const activeCount = FEATURE_REGISTRY.filter(f => isFeatureOn(f.id)).length;
+  const badge = document.getElementById("changes-badge");
+  if (badge) badge.textContent = String(activeCount);
+
+  if (FEATURE_REGISTRY.length === 0) {
+    list.innerHTML = '<p class="muted-note">No additions since v1 yet.</p>';
+    return;
+  }
+  list.innerHTML = FEATURE_REGISTRY.map((f, i) => {
+    const on = isFeatureOn(f.id);
+    return '<div class="change-item ' + (on ? "" : "is-off") + '" data-feature="' + f.id + '">' +
+      '<div class="change-info">' +
+        '<div class="change-title"><span class="change-num">#' + (i + 1) + '</span> ' + f.title +
+          ' <span class="change-status ' + (on ? "on" : "off") + '">' + (on ? "Active" : "Undone") + '</span>' +
+        '</div>' +
+        '<p class="change-desc">' + f.desc + '</p>' +
+      '</div>' +
+      '<button type="button" class="' + (on ? "ghost-btn danger" : "primary-btn") + ' small change-toggle" data-feature-toggle="' + f.id + '" aria-pressed="' + on + '">' +
+        (on ? "↩ Undo" : "↻ Redo") +
+      '</button>' +
+    '</div>';
+  }).join("");
+}
+
+function openChangesDrawer() {
+  renderChangesDrawer();
+  document.getElementById("changes-drawer").hidden = false;
+}
+
+function closeChangesDrawer() {
+  document.getElementById("changes-drawer").hidden = true;
+}
+
+function bindChangesDrawer() {
+  document.getElementById("changes-btn").addEventListener("click", openChangesDrawer);
+  document.getElementById("changes-close-btn").addEventListener("click", closeChangesDrawer);
+  document.getElementById("changes-drawer").addEventListener("click", e => {
+    if (e.target.id === "changes-drawer") closeChangesDrawer();
+    const t = e.target.closest("[data-feature-toggle]");
+    if (t) setFeature(t.dataset.featureToggle, !isFeatureOn(t.dataset.featureToggle));
+  });
+  document.getElementById("changes-undo-all-btn").addEventListener("click", () => setAllFeatures(false));
+  document.getElementById("changes-redo-all-btn").addEventListener("click", () => setAllFeatures(true));
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && !document.getElementById("changes-drawer").hidden) closeChangesDrawer();
+  });
+  applyFeatureFlags();
+}
+
 let breeds = [];
 let breedById = new Map();
 let state = loadState();
@@ -897,6 +998,7 @@ async function init() {
   breedById = new Map(breeds.map(b => [b.id, b]));
   buildQualitySliders();
   bindEvents();
+  bindChangesDrawer();
   pickSmartPair();
   renderAll();
 }
