@@ -99,6 +99,22 @@
         </div>
       </div>
 
+      <!-- Mix-and-Match Coat Backdrop bar (shown when Coat-Matched is active) -->
+      <div class="coat-mix-bar" id="coat-mix-bar" role="group" aria-label="Mix-and-match coat backdrop options" hidden>
+        <div class="backdrop-switch coat-base-switch" role="group" aria-label="Coat backdrop base style">
+          <span class="aura-label">Style</span>
+          <button type="button" class="switch-btn active" data-bd-base="gradient" aria-pressed="true" title="Coat Gradient (default): 2-4 colors from the dog's coat">Coat Gradient</button>
+          <button type="button" class="switch-btn" data-bd-base="matte" aria-pressed="false" title="Rich Matte: solid primary coat color">Rich Matte</button>
+          <button type="button" class="switch-btn" data-bd-base="halo" aria-pressed="false" title="Soft Halo: coat-colored spotlight fading to deeper edges">Soft Halo</button>
+          <button type="button" class="switch-btn" data-bd-base="frosted" aria-pressed="false" title="Frosted Photo: blurred copy of the photo tinted with the coat gradient">Frosted Photo</button>
+        </div>
+        <div class="backdrop-switch coat-layer-switch" role="group" aria-label="Mix-and-match coat backdrop layers">
+          <span class="aura-label">Mix</span>
+          <button type="button" class="switch-btn" data-bd-layer="rim" aria-pressed="false" title="Add a coat-matched rim glow around the frame">+ Rim Glow</button>
+          <button type="button" class="switch-btn" data-bd-layer="vignette" aria-pressed="false" title="Add soft dark-edge shading">+ Vignette</button>
+        </div>
+      </div>
+
       <div class="matchup-meta">
         <span id="pool-status-text">Pool: 204 breeds</span>
         <span class="kbd-hint">Keys: ← / → or 1 / 2 to pick · S skip · Z undo</span>
@@ -463,7 +479,7 @@
           <div class="backup-grid">
             <div class="backup-box">
               <h3>🔄 Export / Import Backup</h3>
-              <p class="muted-note">Backup file includes all Elo ratings, votes, vote history, owner-quality sliders &amp; filters, and your Changes &amp; Undo toggles.</p>
+              <p class="muted-note">Backup file includes all Elo ratings, votes, vote history, owner-quality sliders &amp; filters, backdrop &amp; mix-and-match coat settings, and your Changes &amp; Undo toggles.</p>
               <div class="bracket-actions">
                 <button type="button" class="primary-btn" id="export-backup-btn">⬇️ Export Backup (JSON)</button>
                 <label class="ghost-btn file-label" for="import-backup-input">⬆️ Import Backup…</label>

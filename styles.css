@@ -1534,3 +1534,61 @@ a.primary-btn { text-decoration: none; display: inline-flex; align-items: center
 .charts-grid > * { min-width: 0; }
 .chart-card { min-width: 0; }
 .backup-box, .backup-box p { overflow-wrap: anywhere; }
+
+/* ==================== MULTI-TONE COAT GRADIENTS & MIX-AND-MATCH BACKDROPS ==================== */
+.coat-mix-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 8px;
+}
+.coat-mix-bar[hidden] { display: none; }
+body.feat-off-coatmix .coat-mix-bar { display: none !important; }
+.coat-mix-bar .backdrop-switch { align-items: center; max-width: 100%; flex-wrap: wrap; }
+.coat-layer-switch .switch-btn.active {
+  background: rgba(245, 166, 35, 0.22);
+  color: #FFD166;
+  box-shadow: inset 0 0 0 1px rgba(245, 166, 35, 0.6);
+}
+
+/* Frosted Photo: blurred, softly dimmed copy of the breed photo behind the coat-tinted base */
+.bd-frost { position: relative; isolation: isolate; overflow: hidden; }
+.bd-frost::before {
+  content: "";
+  position: absolute;
+  inset: -14%;
+  background-image: var(--bd-photo);
+  background-size: cover;
+  background-position: center;
+  filter: blur(16px) saturate(0.85) brightness(0.92);
+  transform: scale(1.08);
+  z-index: 0;
+  pointer-events: none;
+}
+.bd-frost > * { position: relative; z-index: 1; }
+img.bd-frost::before { display: none; }
+
+/* Vignette: soft dark edges that frame the dog without dulling the center coat colors */
+.bd-vig { position: relative; }
+.bd-vig::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  background: radial-gradient(ellipse at 50% 48%, rgba(0, 0, 0, 0) 52%, rgba(6, 6, 9, var(--bd-vig, 0.48)) 100%);
+}
+img.bd-vig::after { display: none; }
+.bd-vig > .score-badge, .bd-vig > .seed-badge, .bd-vig > .info-fab, .bd-vig > .paw-pop { z-index: 3; }
+
+@media (max-width: 600px) {
+  .coat-mix-bar { gap: 4px; margin-bottom: 6px; }
+  .coat-mix-bar .switch-btn { padding: 4px 7px; font-size: 0.72rem; }
+  .coat-mix-bar .aura-label { padding: 0 3px 0 6px; font-size: 0.66rem; }
+}
+@media (orientation: landscape) and (max-height: 560px) {
+  .coat-mix-bar { gap: 4px; margin-bottom: 4px; }
+  .coat-mix-bar .switch-btn { padding: 2px 7px; font-size: 0.7rem; }
+  .coat-mix-bar .aura-label { font-size: 0.64rem; }
+}

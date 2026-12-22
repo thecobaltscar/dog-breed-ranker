@@ -20,7 +20,11 @@
     "temperament": "Confident, Famously Funny, Fearless",
     "origin": "Germany",
     "image": "images/affenpinscher.webp",
-    "backdropColor": "#1e2c1e"
+    "backdropColor": "#1e2c1e",
+    "coatColors": [
+      "#3C3C42",
+      "#2A2A30"
+    ]
   },
   {
     "id": "afghan-hound",
@@ -43,7 +47,12 @@
     "temperament": "Dignified, Profoundly Loyal, Aristocratic",
     "origin": "Afghanistan",
     "image": "images/afghan-hound.webp",
-    "backdropColor": "#312f20"
+    "backdropColor": "#312f20",
+    "coatColors": [
+      "#D8C9A8",
+      "#E8DCC2",
+      "#C49A66"
+    ]
   },
   {
     "id": "airedale-terrier",
@@ -66,7 +75,11 @@
     "temperament": "Friendly, Clever, Courageous",
     "origin": "England",
     "image": "images/airedale-terrier.webp",
-    "backdropColor": "#323115"
+    "backdropColor": "#323115",
+    "coatColors": [
+      "#C49A66",
+      "#3C3C42"
+    ]
   },
   {
     "id": "akita",
@@ -89,7 +102,12 @@
     "temperament": "Courageous, Dignified, Profoundly Loyal",
     "origin": "Japan",
     "image": "images/akita.webp",
-    "backdropColor": "#302620"
+    "backdropColor": "#302620",
+    "coatColors": [
+      "#F1F0EB",
+      "#A8562E",
+      "#E8DCC2"
+    ]
   },
   {
     "id": "alaskan-malamute",
@@ -112,7 +130,12 @@
     "temperament": "Affectionate, Loyal, Playful",
     "origin": "United States",
     "image": "images/alaskan-malamute.webp",
-    "backdropColor": "#2c2f1e"
+    "backdropColor": "#2c2f1e",
+    "coatColors": [
+      "#9A9DA4",
+      "#C4C7CE",
+      "#F1F0EB"
+    ]
   },
   {
     "id": "american-english-coonhound",
@@ -135,7 +158,12 @@
     "temperament": "Sweet, Fun-Loving, Sociable",
     "origin": "United States",
     "image": "images/american-english-coonhound.webp",
-    "backdropColor": "#302a20"
+    "backdropColor": "#302a20",
+    "coatColors": [
+      "#F1F0EB",
+      "#3C3C42",
+      "#C49A66"
+    ]
   },
   {
     "id": "american-eskimo-dog",
@@ -158,7 +186,11 @@
     "temperament": "Playful, Perky, Smart",
     "origin": "United States",
     "image": "images/american-eskimo-dog.webp",
-    "backdropColor": "#293121"
+    "backdropColor": "#293121",
+    "coatColors": [
+      "#F1F0EB",
+      "#E3E1D9"
+    ]
   },
   {
     "id": "american-foxhound",
@@ -181,7 +213,12 @@
     "temperament": "Independent, Easy-Going, Sweet-Tempered",
     "origin": "United States",
     "image": "images/american-foxhound.webp",
-    "backdropColor": "#312421"
+    "backdropColor": "#312421",
+    "coatColors": [
+      "#F1F0EB",
+      "#3C3C42",
+      "#C49A66"
+    ]
   },
   {
     "id": "american-hairless-terrier",
@@ -204,7 +241,11 @@
     "temperament": "Energetic, Alert, Curious",
     "origin": "United States",
     "image": "images/american-hairless-terrier.webp",
-    "backdropColor": "#2e261e"
+    "backdropColor": "#2e261e",
+    "coatColors": [
+      "#767C88",
+      "#6A6C74"
+    ]
   },
   {
     "id": "american-staffordshire-terrier",
@@ -227,7 +268,11 @@
     "temperament": "Confident, Smart, Good-Natured",
     "origin": "United States",
     "image": "images/american-staffordshire-terrier.webp",
-    "backdropColor": "#342620"
+    "backdropColor": "#342620",
+    "coatColors": [
+      "#E8DCC2",
+      "#E3E1D9"
+    ]
   },
   {
     "id": "american-water-spaniel",
@@ -250,7 +295,11 @@
     "temperament": "Eager, Happy, Charming",
     "origin": "United States",
     "image": "images/american-water-spaniel.webp",
-    "backdropColor": "#302a18"
+    "backdropColor": "#302a18",
+    "coatColors": [
+      "#5E3C2A",
+      "#6E4230"
+    ]
   },
   {
     "id": "anatolian-shepherd-dog",
@@ -273,7 +322,11 @@
     "temperament": "Loyal, Independent, Reserved",
     "origin": "Turkey",
     "image": "images/anatolian-shepherd-dog.webp",
-    "backdropColor": "#2b2d1e"
+    "backdropColor": "#2b2d1e",
+    "coatColors": [
+      "#CBAE80",
+      "#E8DCC2"
+    ]
   },
   {
     "id": "australian-cattle-dog",
@@ -296,7 +349,12 @@
     "temperament": "Alert, Curious, Pleasant",
     "origin": "Australia",
     "image": "images/australian-cattle-dog.webp",
-    "backdropColor": "#302e1f"
+    "backdropColor": "#302e1f",
+    "coatColors": [
+      "#7E8A98",
+      "#6A6C74",
+      "#C49A66"
+    ]
   },
   {
     "id": "australian-shepherd",
@@ -319,7 +377,13 @@
     "temperament": "Smart, Work-Oriented, Exuberant",
     "origin": "Australia",
     "image": "images/australian-shepherd.webp",
-    "backdropColor": "#2e3020"
+    "backdropColor": "#2e3020",
+    "coatColors": [
+      "#8E96A2",
+      "#F1F0EB",
+      "#B0683A",
+      "#3C3C42"
+    ]
   },
   {
     "id": "australian-terrier",
@@ -342,7 +406,11 @@
     "temperament": "Affectionate, Courageous, Spirited",
     "origin": "Australia",
     "image": "images/australian-terrier.webp",
-    "backdropColor": "#312119"
+    "backdropColor": "#312119",
+    "coatColors": [
+      "#A8562E",
+      "#74503A"
+    ]
   },
   {
     "id": "azawakh",
@@ -365,7 +433,11 @@
     "temperament": "Loyal, Independent, Deeply Affectionate",
     "origin": "West Africa",
     "image": "images/azawakh.webp",
-    "backdropColor": "#30281e"
+    "backdropColor": "#30281e",
+    "coatColors": [
+      "#AC5E36",
+      "#C49A66"
+    ]
   },
   {
     "id": "barbet",
@@ -388,7 +460,11 @@
     "temperament": "Friendly, Bright, Sweet-Natured",
     "origin": "France",
     "image": "images/barbet.webp",
-    "backdropColor": "#2c2d1e"
+    "backdropColor": "#2c2d1e",
+    "coatColors": [
+      "#3C3C42",
+      "#2A2A30"
+    ]
   },
   {
     "id": "basenji",
@@ -411,7 +487,11 @@
     "temperament": "Independent, Smart, Poised",
     "origin": "Central Africa",
     "image": "images/basenji.webp",
-    "backdropColor": "#33271a"
+    "backdropColor": "#33271a",
+    "coatColors": [
+      "#A8562E",
+      "#F1F0EB"
+    ]
   },
   {
     "id": "basset-hound",
@@ -434,7 +514,12 @@
     "temperament": "Charming, Patient, Low-Key",
     "origin": "France",
     "image": "images/basset-hound.webp",
-    "backdropColor": "#34291d"
+    "backdropColor": "#34291d",
+    "coatColors": [
+      "#F1F0EB",
+      "#3C3C42",
+      "#C49A66"
+    ]
   },
   {
     "id": "beagle",
@@ -457,7 +542,12 @@
     "temperament": "Friendly, Curious, Merry",
     "origin": "England",
     "image": "images/beagle.webp",
-    "backdropColor": "#222e1f"
+    "backdropColor": "#222e1f",
+    "coatColors": [
+      "#F1F0EB",
+      "#3C3C42",
+      "#C49A66"
+    ]
   },
   {
     "id": "bearded-collie",
@@ -480,7 +570,11 @@
     "temperament": "Smart, Bouncy, Charismatic",
     "origin": "Scotland",
     "image": "images/bearded-collie.webp",
-    "backdropColor": "#1d2b2a"
+    "backdropColor": "#1d2b2a",
+    "coatColors": [
+      "#767C88",
+      "#9A9DA4"
+    ]
   },
   {
     "id": "beauceron",
@@ -503,7 +597,11 @@
     "temperament": "Gentle, Faithful, Obedient",
     "origin": "France",
     "image": "images/beauceron.webp",
-    "backdropColor": "#1c2c1c"
+    "backdropColor": "#1c2c1c",
+    "coatColors": [
+      "#3C3C42",
+      "#C49A66"
+    ]
   },
   {
     "id": "bedlington-terrier",
@@ -526,7 +624,11 @@
     "temperament": "Loyal, Charming, Frollicking",
     "origin": "England",
     "image": "images/bedlington-terrier.webp",
-    "backdropColor": "#2a301f"
+    "backdropColor": "#2a301f",
+    "coatColors": [
+      "#9A9DA4",
+      "#C4C7CE"
+    ]
   },
   {
     "id": "belgian-laekenois",
@@ -549,7 +651,11 @@
     "temperament": "Affectionate, Alert, Intelligent",
     "origin": "Belgium",
     "image": "images/belgian-laekenois.webp",
-    "backdropColor": "#302d1d"
+    "backdropColor": "#302d1d",
+    "coatColors": [
+      "#CBAE80",
+      "#D4BC8C"
+    ]
   },
   {
     "id": "belgian-malinois",
@@ -572,7 +678,11 @@
     "temperament": "Confident, Smart, Hardworking",
     "origin": "Belgium",
     "image": "images/belgian-malinois.webp",
-    "backdropColor": "#2c311a"
+    "backdropColor": "#2c311a",
+    "coatColors": [
+      "#CBAE80",
+      "#8C5E36"
+    ]
   },
   {
     "id": "belgian-sheepdog",
@@ -595,7 +705,11 @@
     "temperament": "Bright, Watchful, Serious-Minded",
     "origin": "Belgium",
     "image": "images/belgian-sheepdog.webp",
-    "backdropColor": "#302d1d"
+    "backdropColor": "#302d1d",
+    "coatColors": [
+      "#CBAE80",
+      "#8C5E36"
+    ]
   },
   {
     "id": "belgian-tervuren",
@@ -618,7 +732,11 @@
     "temperament": "Courageous, Alert, Intelligent",
     "origin": "Belgium",
     "image": "images/belgian-tervuren.webp",
-    "backdropColor": "#1e2f20"
+    "backdropColor": "#1e2f20",
+    "coatColors": [
+      "#9A9DA4",
+      "#C4C7CE"
+    ]
   },
   {
     "id": "bergamasco-sheepdog",
@@ -641,7 +759,11 @@
     "temperament": "Independent, Sociable, Intelligent",
     "origin": "Italy",
     "image": "images/bergamasco-sheepdog.webp",
-    "backdropColor": "#2b211d"
+    "backdropColor": "#2b211d",
+    "coatColors": [
+      "#4E3626",
+      "#5E3C2A"
+    ]
   },
   {
     "id": "berger-picard",
@@ -664,7 +786,11 @@
     "temperament": "Loyal, Good-Natured, Observant",
     "origin": "France",
     "image": "images/berger-picard.webp",
-    "backdropColor": "#302e1d"
+    "backdropColor": "#302e1d",
+    "coatColors": [
+      "#9A9DA4",
+      "#D4BC8C"
+    ]
   },
   {
     "id": "bernese-mountain-dog",
@@ -687,7 +813,12 @@
     "temperament": "Good-Natured, Calm, Strong",
     "origin": "Switzerland",
     "image": "images/bernese-mountain-dog.webp",
-    "backdropColor": "#2d2f1b"
+    "backdropColor": "#2d2f1b",
+    "coatColors": [
+      "#3C3C42",
+      "#AC5E36",
+      "#F1F0EB"
+    ]
   },
   {
     "id": "bichon-frise",
@@ -710,7 +841,11 @@
     "temperament": "Playful, Curious, Peppy",
     "origin": "France / Spain",
     "image": "images/bichon-frise.webp",
-    "backdropColor": "#332922"
+    "backdropColor": "#332922",
+    "coatColors": [
+      "#F1F0EB",
+      "#E3E1D9"
+    ]
   },
   {
     "id": "biewer-terrier",
@@ -733,7 +868,12 @@
     "temperament": "Intelligent, Devoted, Amusing",
     "origin": "Germany",
     "image": "images/biewer-terrier.webp",
-    "backdropColor": "#352c20"
+    "backdropColor": "#352c20",
+    "coatColors": [
+      "#F1F0EB",
+      "#3C3C42",
+      "#C49A66"
+    ]
   },
   {
     "id": "black-and-tan-coonhound",
@@ -756,7 +896,11 @@
     "temperament": "Easy-Going, Bright, Brave",
     "origin": "United States",
     "image": "images/black-and-tan-coonhound.webp",
-    "backdropColor": "#2d271e"
+    "backdropColor": "#2d271e",
+    "coatColors": [
+      "#3C3C42",
+      "#C49A66"
+    ]
   },
   {
     "id": "black-russian-terrier",
@@ -779,7 +923,11 @@
     "temperament": "Intelligent, Calm, Powerful",
     "origin": "Russia",
     "image": "images/black-russian-terrier.webp",
-    "backdropColor": "#262b1d"
+    "backdropColor": "#262b1d",
+    "coatColors": [
+      "#3C3C42",
+      "#2A2A30"
+    ]
   },
   {
     "id": "bloodhound",
@@ -802,7 +950,11 @@
     "temperament": "Friendly, Independent, Inquisitive",
     "origin": "Belgium / France",
     "image": "images/bloodhound.webp",
-    "backdropColor": "#38281a"
+    "backdropColor": "#38281a",
+    "coatColors": [
+      "#6E4230",
+      "#C49A66"
+    ]
   },
   {
     "id": "bluetick-coonhound",
@@ -825,7 +977,13 @@
     "temperament": "Smart, Devoted, Tenacious",
     "origin": "United States",
     "image": "images/bluetick-coonhound.webp",
-    "backdropColor": "#273020"
+    "backdropColor": "#273020",
+    "coatColors": [
+      "#7E8A98",
+      "#F1F0EB",
+      "#3C3C42",
+      "#C49A66"
+    ]
   },
   {
     "id": "boerboel",
@@ -848,7 +1006,11 @@
     "temperament": "Confident, Intelligent, Calm",
     "origin": "South Africa",
     "image": "images/boerboel.webp",
-    "backdropColor": "#2c2a1d"
+    "backdropColor": "#2c2a1d",
+    "coatColors": [
+      "#4E3626",
+      "#74503A"
+    ]
   },
   {
     "id": "border-collie",
@@ -871,7 +1033,11 @@
     "temperament": "Affectionate, Smart, Energetic",
     "origin": "Scotland / England",
     "image": "images/border-collie.webp",
-    "backdropColor": "#272d1e"
+    "backdropColor": "#272d1e",
+    "coatColors": [
+      "#3C3C42",
+      "#F1F0EB"
+    ]
   },
   {
     "id": "border-terrier",
@@ -894,7 +1060,11 @@
     "temperament": "Affectionate, Happy, Plucky",
     "origin": "England",
     "image": "images/border-terrier.webp",
-    "backdropColor": "#262c1d"
+    "backdropColor": "#262c1d",
+    "coatColors": [
+      "#D4BC8C",
+      "#9A9DA4"
+    ]
   },
   {
     "id": "borzoi",
@@ -917,7 +1087,11 @@
     "temperament": "Affectionate, Loyal, Regally Dignified",
     "origin": "Russia",
     "image": "images/borzoi.webp",
-    "backdropColor": "#2c301b"
+    "backdropColor": "#2c301b",
+    "coatColors": [
+      "#F1F0EB",
+      "#D8C9A8"
+    ]
   },
   {
     "id": "boston-terrier",
@@ -940,7 +1114,11 @@
     "temperament": "Friendly, Bright, Amusing",
     "origin": "United States",
     "image": "images/boston-terrier.webp",
-    "backdropColor": "#292f1f"
+    "backdropColor": "#292f1f",
+    "coatColors": [
+      "#3C3C42",
+      "#F1F0EB"
+    ]
   },
   {
     "id": "bouvier-des-flandres",
@@ -963,7 +1141,11 @@
     "temperament": "Affectionate, Courageous, Strong-Willed",
     "origin": "Belgium",
     "image": "images/bouvier-des-flandres.webp",
-    "backdropColor": "#28301a"
+    "backdropColor": "#28301a",
+    "coatColors": [
+      "#55565E",
+      "#6A6C74"
+    ]
   },
   {
     "id": "boxer",
@@ -986,7 +1168,11 @@
     "temperament": "Bright, Fun-Loving, Active",
     "origin": "Germany",
     "image": "images/boxer.webp",
-    "backdropColor": "#2b3415"
+    "backdropColor": "#2b3415",
+    "coatColors": [
+      "#CBAE80",
+      "#3C3C42"
+    ]
   },
   {
     "id": "boykin-spaniel",
@@ -1009,7 +1195,11 @@
     "temperament": "Friendly, Eager, Lovable",
     "origin": "United States",
     "image": "images/boykin-spaniel.webp",
-    "backdropColor": "#292d1e"
+    "backdropColor": "#292d1e",
+    "coatColors": [
+      "#6E4230",
+      "#5E3C2A"
+    ]
   },
   {
     "id": "bracco-italiano",
@@ -1032,7 +1222,11 @@
     "temperament": "Affectionate, Intelligent, Enthusiastic",
     "origin": "Italy",
     "image": "images/bracco-italiano.webp",
-    "backdropColor": "#322921"
+    "backdropColor": "#322921",
+    "coatColors": [
+      "#F1F0EB",
+      "#C8703A"
+    ]
   },
   {
     "id": "briard",
@@ -1055,7 +1249,11 @@
     "temperament": "Confident, Smart, Faithful",
     "origin": "France",
     "image": "images/briard.webp",
-    "backdropColor": "#352516"
+    "backdropColor": "#352516",
+    "coatColors": [
+      "#3C3C42",
+      "#2A2A30"
+    ]
   },
   {
     "id": "brittany",
@@ -1078,7 +1276,12 @@
     "temperament": "Bright, Fun-Loving, Upbeat",
     "origin": "France",
     "image": "images/brittany.webp",
-    "backdropColor": "#312123"
+    "backdropColor": "#312123",
+    "coatColors": [
+      "#F1F0EB",
+      "#C8703A",
+      "#6E4230"
+    ]
   },
   {
     "id": "brussels-griffon",
@@ -1101,7 +1304,11 @@
     "temperament": "Loyal, Alert, Curious",
     "origin": "France",
     "image": "images/brussels-griffon.webp",
-    "backdropColor": "#322c1c"
+    "backdropColor": "#322c1c",
+    "coatColors": [
+      "#A8562E",
+      "#AC5E36"
+    ]
   },
   {
     "id": "bull-terrier",
@@ -1124,7 +1331,11 @@
     "temperament": "Playful, Charming, Mischievous",
     "origin": "England",
     "image": "images/bull-terrier.webp",
-    "backdropColor": "#30202c"
+    "backdropColor": "#30202c",
+    "coatColors": [
+      "#F1F0EB",
+      "#E3E1D9"
+    ]
   },
   {
     "id": "bulldog",
@@ -1147,7 +1358,11 @@
     "temperament": "Friendly, Courageous, Calm",
     "origin": "England",
     "image": "images/bulldog.webp",
-    "backdropColor": "#34291f"
+    "backdropColor": "#34291f",
+    "coatColors": [
+      "#F1F0EB",
+      "#CBAE80"
+    ]
   },
   {
     "id": "bullmastiff",
@@ -1170,7 +1385,11 @@
     "temperament": "Affectionate, Loyal, Brave",
     "origin": "England",
     "image": "images/bullmastiff.webp",
-    "backdropColor": "#30291a"
+    "backdropColor": "#30291a",
+    "coatColors": [
+      "#CBAE80",
+      "#3C3C42"
+    ]
   },
   {
     "id": "cairn-terrier",
@@ -1193,7 +1412,11 @@
     "temperament": "Alert, Cheerful, Busy",
     "origin": "Scotland",
     "image": "images/cairn-terrier.webp",
-    "backdropColor": "#292e1f"
+    "backdropColor": "#292e1f",
+    "coatColors": [
+      "#9A9DA4",
+      "#D4BC8C"
+    ]
   },
   {
     "id": "canaan-dog",
@@ -1216,7 +1439,11 @@
     "temperament": "Confident, Alert, Vigilant",
     "origin": "Israel",
     "image": "images/canaan-dog.webp",
-    "backdropColor": "#302a1f"
+    "backdropColor": "#302a1f",
+    "coatColors": [
+      "#E8DCC2",
+      "#D4BC8C"
+    ]
   },
   {
     "id": "cane-corso",
@@ -1239,7 +1466,11 @@
     "temperament": "Affectionate, Intelligent, Majestic",
     "origin": "Italy",
     "image": "images/cane-corso.webp",
-    "backdropColor": "#2d281e"
+    "backdropColor": "#2d281e",
+    "coatColors": [
+      "#3C3C42",
+      "#2A2A30"
+    ]
   },
   {
     "id": "cardigan-welsh-corgi",
@@ -1262,7 +1493,11 @@
     "temperament": "Affectionate, Loyal, Smart",
     "origin": "Wales",
     "image": "images/cardigan-welsh-corgi.webp",
-    "backdropColor": "#31251f"
+    "backdropColor": "#31251f",
+    "coatColors": [
+      "#7E5C3A",
+      "#F1F0EB"
+    ]
   },
   {
     "id": "cavalier-king-charles-spaniel",
@@ -1285,7 +1520,11 @@
     "temperament": "Affectionate, Gentle, Graceful",
     "origin": "England",
     "image": "images/cavalier-king-charles-spaniel.webp",
-    "backdropColor": "#332b1d"
+    "backdropColor": "#332b1d",
+    "coatColors": [
+      "#8E4E2C",
+      "#F1F0EB"
+    ]
   },
   {
     "id": "cesky-terrier",
@@ -1308,7 +1547,11 @@
     "temperament": "Clever, Adventurous, Family-Oriented",
     "origin": "Czech Republic",
     "image": "images/cesky-terrier.webp",
-    "backdropColor": "#33211e"
+    "backdropColor": "#33211e",
+    "coatColors": [
+      "#9A9DA4",
+      "#C4C7CE"
+    ]
   },
   {
     "id": "chesapeake-bay-retriever",
@@ -1331,7 +1574,11 @@
     "temperament": "Affectionate, Bright, Sensitive",
     "origin": "United States",
     "image": "images/chesapeake-bay-retriever.webp",
-    "backdropColor": "#322015"
+    "backdropColor": "#322015",
+    "coatColors": [
+      "#74503A",
+      "#C49A66"
+    ]
   },
   {
     "id": "chihuahua",
@@ -1354,7 +1601,11 @@
     "temperament": "Charming, Graceful, Sassy",
     "origin": "Mexico",
     "image": "images/chihuahua.webp",
-    "backdropColor": "#33281a"
+    "backdropColor": "#33281a",
+    "coatColors": [
+      "#CBAE80",
+      "#E8DCC2"
+    ]
   },
   {
     "id": "chinese-crested",
@@ -1377,7 +1628,11 @@
     "temperament": "Affectionate, Alert, Lively",
     "origin": "Japan",
     "image": "images/chinese-crested.webp",
-    "backdropColor": "#2a301e"
+    "backdropColor": "#2a301e",
+    "coatColors": [
+      "#C9A29A",
+      "#9A9DA4"
+    ]
   },
   {
     "id": "chinese-shar-pei",
@@ -1400,7 +1655,11 @@
     "temperament": "Loyal, Independent, Calm",
     "origin": "Japan",
     "image": "images/chinese-shar-pei.webp",
-    "backdropColor": "#352818"
+    "backdropColor": "#352818",
+    "coatColors": [
+      "#CBAE80",
+      "#C49A66"
+    ]
   },
   {
     "id": "chinook",
@@ -1423,7 +1682,11 @@
     "temperament": "Smart, Patient, Devoted",
     "origin": "United States",
     "image": "images/chinook.webp",
-    "backdropColor": "#202030"
+    "backdropColor": "#202030",
+    "coatColors": [
+      "#9A9DA4",
+      "#C4C7CE"
+    ]
   },
   {
     "id": "chow-chow",
@@ -1446,7 +1709,11 @@
     "temperament": "Dignified, Bright, Serious-Minded",
     "origin": "China",
     "image": "images/chow-chow.webp",
-    "backdropColor": "#342817"
+    "backdropColor": "#342817",
+    "coatColors": [
+      "#A8562E",
+      "#AC5E36"
+    ]
   },
   {
     "id": "cirneco-delletna",
@@ -1469,7 +1736,11 @@
     "temperament": "Affectionate, Friendly, Independent",
     "origin": "Italy",
     "image": "images/cirneco-delletna.webp",
-    "backdropColor": "#34241c"
+    "backdropColor": "#34241c",
+    "coatColors": [
+      "#C49A66",
+      "#AC5E36"
+    ]
   },
   {
     "id": "clumber-spaniel",
@@ -1492,7 +1763,11 @@
     "temperament": "Mellow, Amusing, Gentlemanly",
     "origin": "England",
     "image": "images/clumber-spaniel.webp",
-    "backdropColor": "#302b1e"
+    "backdropColor": "#302b1e",
+    "coatColors": [
+      "#F1F0EB",
+      "#E2D2A0"
+    ]
   },
   {
     "id": "cocker-spaniel",
@@ -1515,7 +1790,11 @@
     "temperament": "Gentle, Smart, Happy",
     "origin": "Europe",
     "image": "images/cocker-spaniel.webp",
-    "backdropColor": "#332b22"
+    "backdropColor": "#332b22",
+    "coatColors": [
+      "#D8BE8E",
+      "#C49A4A"
+    ]
   },
   {
     "id": "collie",
@@ -1538,7 +1817,11 @@
     "temperament": "Devoted, Graceful, Proud",
     "origin": "Scotland",
     "image": "images/collie.webp",
-    "backdropColor": "#362c1a"
+    "backdropColor": "#362c1a",
+    "coatColors": [
+      "#8C5E36",
+      "#F1F0EB"
+    ]
   },
   {
     "id": "coton-de-tulear",
@@ -1561,7 +1844,11 @@
     "temperament": "Charming, Bright, Happy-Go-Lucky",
     "origin": "Madagascar",
     "image": "images/coton-de-tulear.webp",
-    "backdropColor": "#203333"
+    "backdropColor": "#203333",
+    "coatColors": [
+      "#F1F0EB",
+      "#E3E1D9"
+    ]
   },
   {
     "id": "curly-coated-retriever",
@@ -1584,7 +1871,11 @@
     "temperament": "Confident, Proud, Wickedly Smart",
     "origin": "Europe",
     "image": "images/curly-coated-retriever.webp",
-    "backdropColor": "#1f252e"
+    "backdropColor": "#1f252e",
+    "coatColors": [
+      "#3C3C42",
+      "#2A2A30"
+    ]
   },
   {
     "id": "dachshund",
@@ -1607,7 +1898,11 @@
     "temperament": "Friendly, Curious, Spunky",
     "origin": "Germany",
     "image": "images/dachshund.webp",
-    "backdropColor": "#352d15"
+    "backdropColor": "#352d15",
+    "coatColors": [
+      "#A8562E",
+      "#AC5E36"
+    ]
   },
   {
     "id": "dalmatian",
@@ -1630,7 +1925,11 @@
     "temperament": "Dignified, Smart, Outgoing",
     "origin": "Croatia",
     "image": "images/dalmatian.webp",
-    "backdropColor": "#2e2d1e"
+    "backdropColor": "#2e2d1e",
+    "coatColors": [
+      "#F1F0EB",
+      "#3C3C42"
+    ]
   },
   {
     "id": "dandie-dinmont-terrier",
@@ -1653,7 +1952,11 @@
     "temperament": "Independent, Smart, Proud",
     "origin": "Scotland",
     "image": "images/dandie-dinmont-terrier.webp",
-    "backdropColor": "#332e21"
+    "backdropColor": "#332e21",
+    "coatColors": [
+      "#C4C7CE",
+      "#D8C9A8"
+    ]
   },
   {
     "id": "doberman-pinscher",
@@ -1676,7 +1979,11 @@
     "temperament": "Loyal, Fearless, Alert",
     "origin": "Germany",
     "image": "images/doberman-pinscher.webp",
-    "backdropColor": "#312b21"
+    "backdropColor": "#312b21",
+    "coatColors": [
+      "#CBAE80",
+      "#C49A66"
+    ]
   },
   {
     "id": "dogo-argentino",
@@ -1699,7 +2006,11 @@
     "temperament": "Friendly, Cheerful, Humble",
     "origin": "Argentina",
     "image": "images/dogo-argentino.webp",
-    "backdropColor": "#2d2c1e"
+    "backdropColor": "#2d2c1e",
+    "coatColors": [
+      "#F1F0EB",
+      "#E3E1D9"
+    ]
   },
   {
     "id": "dogue-de-bordeaux",
@@ -1722,7 +2033,11 @@
     "temperament": "Affectionate, Loyal, Courageous",
     "origin": "France",
     "image": "images/dogue-de-bordeaux.webp",
-    "backdropColor": "#352b17"
+    "backdropColor": "#352b17",
+    "coatColors": [
+      "#7C4028",
+      "#AC5E36"
+    ]
   },
   {
     "id": "english-cocker-spaniel",
@@ -1745,7 +2060,11 @@
     "temperament": "Energetic, Merry, Responsive",
     "origin": "England",
     "image": "images/english-cocker-spaniel.webp",
-    "backdropColor": "#361d16"
+    "backdropColor": "#361d16",
+    "coatColors": [
+      "#3C3C42",
+      "#C49A66"
+    ]
   },
   {
     "id": "english-foxhound",
@@ -1768,7 +2087,12 @@
     "temperament": "Affectionate, Gentle, Sociable",
     "origin": "England",
     "image": "images/english-foxhound.webp",
-    "backdropColor": "#2d271e"
+    "backdropColor": "#2d271e",
+    "coatColors": [
+      "#F1F0EB",
+      "#3C3C42",
+      "#C49A66"
+    ]
   },
   {
     "id": "english-setter",
@@ -1791,7 +2115,11 @@
     "temperament": "Friendly, Mellow, Merry",
     "origin": "England",
     "image": "images/english-setter.webp",
-    "backdropColor": "#1f2e2e"
+    "backdropColor": "#1f2e2e",
+    "coatColors": [
+      "#F1F0EB",
+      "#7E8A98"
+    ]
   },
   {
     "id": "english-springer-spaniel",
@@ -1814,7 +2142,11 @@
     "temperament": "Friendly, Playful, Obedient",
     "origin": "England",
     "image": "images/english-springer-spaniel.webp",
-    "backdropColor": "#2b2f1a"
+    "backdropColor": "#2b2f1a",
+    "coatColors": [
+      "#6E4230",
+      "#F1F0EB"
+    ]
   },
   {
     "id": "english-toy-spaniel",
@@ -1837,7 +2169,11 @@
     "temperament": "Gentle, Playful, Intelligent",
     "origin": "England",
     "image": "images/english-toy-spaniel.webp",
-    "backdropColor": "#1d262c"
+    "backdropColor": "#1d262c",
+    "coatColors": [
+      "#3C3C42",
+      "#C49A66"
+    ]
   },
   {
     "id": "entlebucher-mountain-dog",
@@ -1860,7 +2196,12 @@
     "temperament": "Loyal, Smart, Enthusiastic",
     "origin": "Switzerland",
     "image": "images/entlebucher-mountain-dog.webp",
-    "backdropColor": "#2b2c1d"
+    "backdropColor": "#2b2c1d",
+    "coatColors": [
+      "#3C3C42",
+      "#C49A66",
+      "#F1F0EB"
+    ]
   },
   {
     "id": "field-spaniel",
@@ -1883,7 +2224,11 @@
     "temperament": "Sweet, Fun-Loving, Sensitive",
     "origin": "England",
     "image": "images/field-spaniel.webp",
-    "backdropColor": "#302618"
+    "backdropColor": "#302618",
+    "coatColors": [
+      "#6E4230",
+      "#5E3C2A"
+    ]
   },
   {
     "id": "finnish-lapphund",
@@ -1906,7 +2251,11 @@
     "temperament": "Friendly, Alert, Agile",
     "origin": "Finland",
     "image": "images/finnish-lapphund.webp",
-    "backdropColor": "#2a281c"
+    "backdropColor": "#2a281c",
+    "coatColors": [
+      "#3C3C42",
+      "#C49A66"
+    ]
   },
   {
     "id": "finnish-spitz",
@@ -1929,7 +2278,11 @@
     "temperament": "Friendly, Good-Natured, Lively",
     "origin": "Finland",
     "image": "images/finnish-spitz.webp",
-    "backdropColor": "#31271b"
+    "backdropColor": "#31271b",
+    "coatColors": [
+      "#AC5E36",
+      "#C49A4A"
+    ]
   },
   {
     "id": "flat-coated-retriever",
@@ -1952,7 +2305,11 @@
     "temperament": "Cheerful, Optimistic, Good-Humored",
     "origin": "Europe",
     "image": "images/flat-coated-retriever.webp",
-    "backdropColor": "#2d281e"
+    "backdropColor": "#2d281e",
+    "coatColors": [
+      "#3C3C42",
+      "#2A2A30"
+    ]
   },
   {
     "id": "french-bulldog",
@@ -1975,7 +2332,11 @@
     "temperament": "Adaptable, Playful, Smart",
     "origin": "England",
     "image": "images/french-bulldog.webp",
-    "backdropColor": "#202c1c"
+    "backdropColor": "#202c1c",
+    "coatColors": [
+      "#3C3C42",
+      "#55565E"
+    ]
   },
   {
     "id": "german-pinscher",
@@ -1998,7 +2359,11 @@
     "temperament": "Courageous, Intelligent, Vivacious",
     "origin": "Germany",
     "image": "images/german-pinscher.webp",
-    "backdropColor": "#2c291c"
+    "backdropColor": "#2c291c",
+    "coatColors": [
+      "#3C3C42",
+      "#AC5E36"
+    ]
   },
   {
     "id": "german-shepherd-dog",
@@ -2021,7 +2386,11 @@
     "temperament": "Confident, Courageous, Smart",
     "origin": "Germany",
     "image": "images/german-shepherd-dog.webp",
-    "backdropColor": "#30271e"
+    "backdropColor": "#30271e",
+    "coatColors": [
+      "#3C3C42",
+      "#C49A66"
+    ]
   },
   {
     "id": "german-shorthaired-pointer",
@@ -2044,7 +2413,11 @@
     "temperament": "Friendly, Smart, Willing to Please",
     "origin": "England",
     "image": "images/german-shorthaired-pointer.webp",
-    "backdropColor": "#2f2c1f"
+    "backdropColor": "#2f2c1f",
+    "coatColors": [
+      "#6E4230",
+      "#F1F0EB"
+    ]
   },
   {
     "id": "german-wirehaired-pointer",
@@ -2067,7 +2440,11 @@
     "temperament": "Affectionate, Eager, Enthusiastic",
     "origin": "England",
     "image": "images/german-wirehaired-pointer.webp",
-    "backdropColor": "#1f252e"
+    "backdropColor": "#1f252e",
+    "coatColors": [
+      "#6E4230",
+      "#F1F0EB"
+    ]
   },
   {
     "id": "giant-schnauzer",
@@ -2090,7 +2467,11 @@
     "temperament": "Loyal, Alert, Trainable",
     "origin": "Germany",
     "image": "images/giant-schnauzer.webp",
-    "backdropColor": "#1d262c"
+    "backdropColor": "#1d262c",
+    "coatColors": [
+      "#3C3C42",
+      "#2A2A30"
+    ]
   },
   {
     "id": "glen-of-imaal-terrier",
@@ -2113,7 +2494,11 @@
     "temperament": "Gentle, Spirited, Bold",
     "origin": "Ireland",
     "image": "images/glen-of-imaal-terrier.webp",
-    "backdropColor": "#1e2a33"
+    "backdropColor": "#1e2a33",
+    "coatColors": [
+      "#D4BC8C",
+      "#9A9DA4"
+    ]
   },
   {
     "id": "golden-retriever",
@@ -2136,7 +2521,11 @@
     "temperament": "Friendly, Intelligent, Devoted",
     "origin": "Scotland",
     "image": "images/golden-retriever.webp",
-    "backdropColor": "#372e1c"
+    "backdropColor": "#372e1c",
+    "coatColors": [
+      "#C89A52",
+      "#9E7432"
+    ]
   },
   {
     "id": "gordon-setter",
@@ -2159,7 +2548,11 @@
     "temperament": "Affectionate, Confident, Bold",
     "origin": "Scotland",
     "image": "images/gordon-setter.webp",
-    "backdropColor": "#302d1c"
+    "backdropColor": "#302d1c",
+    "coatColors": [
+      "#3C3C42",
+      "#C49A66"
+    ]
   },
   {
     "id": "grand-basset-griffon-vendeen",
@@ -2182,7 +2575,12 @@
     "temperament": "Independent, Happy, Outgoing",
     "origin": "France",
     "image": "images/grand-basset-griffon-vendeen.webp",
-    "backdropColor": "#311a21"
+    "backdropColor": "#311a21",
+    "coatColors": [
+      "#F1F0EB",
+      "#3C3C42",
+      "#C49A66"
+    ]
   },
   {
     "id": "great-dane",
@@ -2205,7 +2603,11 @@
     "temperament": "Friendly, Patient, Dependable",
     "origin": "Germany",
     "image": "images/great-dane.webp",
-    "backdropColor": "#31251c"
+    "backdropColor": "#31251c",
+    "coatColors": [
+      "#CBAE80",
+      "#C49A66"
+    ]
   },
   {
     "id": "great-pyrenees",
@@ -2228,7 +2630,11 @@
     "temperament": "Smart, Patient, Calm",
     "origin": "France / Spain",
     "image": "images/great-pyrenees.webp",
-    "backdropColor": "#2c3020"
+    "backdropColor": "#2c3020",
+    "coatColors": [
+      "#F1F0EB",
+      "#E3E1D9"
+    ]
   },
   {
     "id": "greater-swiss-mountain-dog",
@@ -2251,7 +2657,12 @@
     "temperament": "Faithful, Family-Oriented, Dependable",
     "origin": "Switzerland",
     "image": "images/greater-swiss-mountain-dog.webp",
-    "backdropColor": "#2c261b"
+    "backdropColor": "#2c261b",
+    "coatColors": [
+      "#3C3C42",
+      "#AC5E36",
+      "#F1F0EB"
+    ]
   },
   {
     "id": "greyhound",
@@ -2274,7 +2685,11 @@
     "temperament": "Gentle, Independent, Noble",
     "origin": "England / Middle East",
     "image": "images/greyhound.webp",
-    "backdropColor": "#2b2e1d"
+    "backdropColor": "#2b2e1d",
+    "coatColors": [
+      "#F1F0EB",
+      "#E8DCC2"
+    ]
   },
   {
     "id": "harrier",
@@ -2297,7 +2712,12 @@
     "temperament": "Friendly, Outgoing, People-Oriented",
     "origin": "England",
     "image": "images/harrier.webp",
-    "backdropColor": "#2e2b1f"
+    "backdropColor": "#2e2b1f",
+    "coatColors": [
+      "#F1F0EB",
+      "#3C3C42",
+      "#C49A66"
+    ]
   },
   {
     "id": "havanese",
@@ -2320,7 +2740,11 @@
     "temperament": "Intelligent, Outgoing, Funny",
     "origin": "Cuba",
     "image": "images/havanese.webp",
-    "backdropColor": "#3b2918"
+    "backdropColor": "#3b2918",
+    "coatColors": [
+      "#D9A86A",
+      "#C89A52"
+    ]
   },
   {
     "id": "ibizan-hound",
@@ -2343,7 +2767,11 @@
     "temperament": "Family-Oriented, Even-Tempered, Polite",
     "origin": "Spain",
     "image": "images/ibizan-hound.webp",
-    "backdropColor": "#2e281e"
+    "backdropColor": "#2e281e",
+    "coatColors": [
+      "#C49A66",
+      "#E8DCC2"
+    ]
   },
   {
     "id": "icelandic-sheepdog",
@@ -2366,7 +2794,12 @@
     "temperament": "Friendly, Playful, Inquisitive",
     "origin": "Iceland",
     "image": "images/icelandic-sheepdog.webp",
-    "backdropColor": "#362a1b"
+    "backdropColor": "#362a1b",
+    "coatColors": [
+      "#C49A66",
+      "#E8DCC2",
+      "#F1F0EB"
+    ]
   },
   {
     "id": "irish-red-and-white-setter",
@@ -2389,7 +2822,11 @@
     "temperament": "Courageous, Spirited, Determined",
     "origin": "Ireland",
     "image": "images/irish-red-and-white-setter.webp",
-    "backdropColor": "#2c3020"
+    "backdropColor": "#2c3020",
+    "coatColors": [
+      "#F1F0EB",
+      "#A8562E"
+    ]
   },
   {
     "id": "irish-setter",
@@ -2412,7 +2849,11 @@
     "temperament": "Active, Outgoing, Sweet-Natured",
     "origin": "Ireland",
     "image": "images/irish-setter.webp",
-    "backdropColor": "#2b2c1d"
+    "backdropColor": "#2b2c1d",
+    "coatColors": [
+      "#7C4028",
+      "#A8562E"
+    ]
   },
   {
     "id": "irish-terrier",
@@ -2435,7 +2876,11 @@
     "temperament": "Bold, Dashing, Tenderhearted",
     "origin": "Ireland",
     "image": "images/irish-terrier.webp",
-    "backdropColor": "#31261d"
+    "backdropColor": "#31261d",
+    "coatColors": [
+      "#A8562E",
+      "#AC5E36"
+    ]
   },
   {
     "id": "irish-water-spaniel",
@@ -2458,7 +2903,11 @@
     "temperament": "Playful, Hardworking, Brave",
     "origin": "Ireland",
     "image": "images/irish-water-spaniel.webp",
-    "backdropColor": "#2d2f1d"
+    "backdropColor": "#2d2f1d",
+    "coatColors": [
+      "#6E4230",
+      "#5E3C2A"
+    ]
   },
   {
     "id": "irish-wolfhound",
@@ -2481,7 +2930,11 @@
     "temperament": "Courageous, Dignified, Calm",
     "origin": "Ireland",
     "image": "images/irish-wolfhound.webp",
-    "backdropColor": "#1e2e20"
+    "backdropColor": "#1e2e20",
+    "coatColors": [
+      "#9A9DA4",
+      "#6A6C74"
+    ]
   },
   {
     "id": "italian-greyhound",
@@ -2504,7 +2957,11 @@
     "temperament": "Playful, Alert, Sensitive",
     "origin": "Italy",
     "image": "images/italian-greyhound.webp",
-    "backdropColor": "#292f1b"
+    "backdropColor": "#292f1b",
+    "coatColors": [
+      "#CBAE80",
+      "#C49A66"
+    ]
   },
   {
     "id": "japanese-chin",
@@ -2527,7 +2984,11 @@
     "temperament": "Charming, Noble, Loving",
     "origin": "Japan",
     "image": "images/japanese-chin.webp",
-    "backdropColor": "#292f1f"
+    "backdropColor": "#292f1f",
+    "coatColors": [
+      "#F1F0EB",
+      "#3C3C42"
+    ]
   },
   {
     "id": "keeshond",
@@ -2550,7 +3011,12 @@
     "temperament": "Friendly, Lively, Outgoing",
     "origin": "Netherlands",
     "image": "images/keeshond.webp",
-    "backdropColor": "#2c3020"
+    "backdropColor": "#2c3020",
+    "coatColors": [
+      "#C4C7CE",
+      "#55565E",
+      "#E8DCC2"
+    ]
   },
   {
     "id": "kerry-blue-terrier",
@@ -2573,7 +3039,11 @@
     "temperament": "Smart, Alert, People-Oriented",
     "origin": "Ireland",
     "image": "images/kerry-blue-terrier.webp",
-    "backdropColor": "#2d2e1e"
+    "backdropColor": "#2d2e1e",
+    "coatColors": [
+      "#9A9DA4",
+      "#C4C7CE"
+    ]
   },
   {
     "id": "komondor",
@@ -2596,7 +3066,11 @@
     "temperament": "Loyal, Dignified, Brave",
     "origin": "Hungary",
     "image": "images/komondor.webp",
-    "backdropColor": "#302619"
+    "backdropColor": "#302619",
+    "coatColors": [
+      "#E8DCC2",
+      "#D4BC8C"
+    ]
   },
   {
     "id": "kuvasz",
@@ -2619,7 +3093,11 @@
     "temperament": "Loyal, Fearless, Sweet",
     "origin": "Hungary",
     "image": "images/kuvasz.webp",
-    "backdropColor": "#352c20"
+    "backdropColor": "#352c20",
+    "coatColors": [
+      "#F1F0EB",
+      "#E3E1D9"
+    ]
   },
   {
     "id": "labrador-retriever",
@@ -2642,7 +3120,11 @@
     "temperament": "Friendly, Active, Outgoing",
     "origin": "Canada",
     "image": "images/labrador-retriever.webp",
-    "backdropColor": "#342b1d"
+    "backdropColor": "#342b1d",
+    "coatColors": [
+      "#E2D2A0",
+      "#D8BE8E"
+    ]
   },
   {
     "id": "lagotto-romagnolo",
@@ -2665,7 +3147,11 @@
     "temperament": "Affectionate, Keen, Undemanding",
     "origin": "Italy",
     "image": "images/lagotto-romagnolo.webp",
-    "backdropColor": "#2e241e"
+    "backdropColor": "#2e241e",
+    "coatColors": [
+      "#74503A",
+      "#5E3C2A"
+    ]
   },
   {
     "id": "lakeland-terrier",
@@ -2688,7 +3174,11 @@
     "temperament": "Friendly, Confident, Bold",
     "origin": "England",
     "image": "images/lakeland-terrier.webp",
-    "backdropColor": "#302a1f"
+    "backdropColor": "#302a1f",
+    "coatColors": [
+      "#D4BC8C",
+      "#C49A66"
+    ]
   },
   {
     "id": "lancashire-heeler",
@@ -2711,7 +3201,11 @@
     "temperament": "Affectionate, Versatile, Intelligent",
     "origin": "England",
     "image": "images/lancashire-heeler.webp",
-    "backdropColor": "#2e211f"
+    "backdropColor": "#2e211f",
+    "coatColors": [
+      "#3C3C42",
+      "#C49A66"
+    ]
   },
   {
     "id": "leonberger",
@@ -2734,7 +3228,11 @@
     "temperament": "Friendly, Gentle, Playful",
     "origin": "Germany",
     "image": "images/leonberger.webp",
-    "backdropColor": "#2f271c"
+    "backdropColor": "#2f271c",
+    "coatColors": [
+      "#C49A4A",
+      "#8C5E36"
+    ]
   },
   {
     "id": "lhasa-apso",
@@ -2757,7 +3255,11 @@
     "temperament": "Confident, Smart, Comical",
     "origin": "Tibet",
     "image": "images/lhasa-apso.webp",
-    "backdropColor": "#33291d"
+    "backdropColor": "#33291d",
+    "coatColors": [
+      "#C89A52",
+      "#C49A4A"
+    ]
   },
   {
     "id": "lowchen",
@@ -2780,7 +3282,11 @@
     "temperament": "Affectionate, Outgoing, Positive",
     "origin": "France / Germany",
     "image": "images/lowchen.webp",
-    "backdropColor": "#35201a"
+    "backdropColor": "#35201a",
+    "coatColors": [
+      "#74503A",
+      "#5E3C2A"
+    ]
   },
   {
     "id": "maltese",
@@ -2803,7 +3309,11 @@
     "temperament": "Gentle, Playful, Charming",
     "origin": "Italy / Mediterranean",
     "image": "images/maltese.webp",
-    "backdropColor": "#222c34"
+    "backdropColor": "#222c34",
+    "coatColors": [
+      "#F1F0EB",
+      "#E3E1D9"
+    ]
   },
   {
     "id": "manchester-terrier-standard",
@@ -2826,7 +3336,11 @@
     "temperament": "Spirited, Bright, Toy-Sized Athlete",
     "origin": "England",
     "image": "images/manchester-terrier-standard.webp",
-    "backdropColor": "#1d2c1e"
+    "backdropColor": "#1d2c1e",
+    "coatColors": [
+      "#3C3C42",
+      "#C49A66"
+    ]
   },
   {
     "id": "manchester-terrier-toy",
@@ -2849,7 +3363,11 @@
     "temperament": "Agile, Spirited, Intelligent",
     "origin": "England",
     "image": "images/manchester-terrier-toy.webp",
-    "backdropColor": "#2e3618"
+    "backdropColor": "#2e3618",
+    "coatColors": [
+      "#3C3C42",
+      "#C49A66"
+    ]
   },
   {
     "id": "mastiff",
@@ -2872,7 +3390,11 @@
     "temperament": "Courageous, Dignified, Good-Natured",
     "origin": "England",
     "image": "images/mastiff.webp",
-    "backdropColor": "#292c1c"
+    "backdropColor": "#292c1c",
+    "coatColors": [
+      "#CBAE80",
+      "#3C3C42"
+    ]
   },
   {
     "id": "miniature-american-shepherd",
@@ -2895,7 +3417,13 @@
     "temperament": "Good-Natured, Intelligent, Devoted",
     "origin": "United States",
     "image": "images/miniature-american-shepherd.webp",
-    "backdropColor": "#2c2f1f"
+    "backdropColor": "#2c2f1f",
+    "coatColors": [
+      "#A8562E",
+      "#8E96A2",
+      "#B0683A",
+      "#F1F0EB"
+    ]
   },
   {
     "id": "miniature-bull-terrier",
@@ -2918,7 +3446,11 @@
     "temperament": "Upbeat, Mischievous, Comical",
     "origin": "England",
     "image": "images/miniature-bull-terrier.webp",
-    "backdropColor": "#2c311c"
+    "backdropColor": "#2c311c",
+    "coatColors": [
+      "#F1F0EB",
+      "#E3E1D9"
+    ]
   },
   {
     "id": "miniature-pinscher",
@@ -2941,7 +3473,11 @@
     "temperament": "Fearless, Fun-Loving, Proud",
     "origin": "Germany",
     "image": "images/miniature-pinscher.webp",
-    "backdropColor": "#2f251c"
+    "backdropColor": "#2f251c",
+    "coatColors": [
+      "#74503A",
+      "#C49A66"
+    ]
   },
   {
     "id": "miniature-schnauzer",
@@ -2964,7 +3500,11 @@
     "temperament": "Friendly, Smart, Obedient",
     "origin": "Germany",
     "image": "images/miniature-schnauzer.webp",
-    "backdropColor": "#2f291f"
+    "backdropColor": "#2f291f",
+    "coatColors": [
+      "#B9BCC2",
+      "#C4C7CE"
+    ]
   },
   {
     "id": "mudi",
@@ -2987,7 +3527,11 @@
     "temperament": "Loyal, Intelligent, Active",
     "origin": "Hungary",
     "image": "images/mudi.webp",
-    "backdropColor": "#2c2c1d"
+    "backdropColor": "#2c2c1d",
+    "coatColors": [
+      "#3C3C42",
+      "#2A2A30"
+    ]
   },
   {
     "id": "neapolitan-mastiff",
@@ -3010,7 +3554,11 @@
     "temperament": "Loyal, Dignified, Watchful",
     "origin": "England",
     "image": "images/neapolitan-mastiff.webp",
-    "backdropColor": "#272030"
+    "backdropColor": "#272030",
+    "coatColors": [
+      "#9A9DA4",
+      "#8C94A0"
+    ]
   },
   {
     "id": "nederlandse-kooikerhondje",
@@ -3033,7 +3581,11 @@
     "temperament": "Friendly, Alert, Quick",
     "origin": "Netherlands",
     "image": "images/nederlandse-kooikerhondje.webp",
-    "backdropColor": "#302f20"
+    "backdropColor": "#302f20",
+    "coatColors": [
+      "#F1F0EB",
+      "#A8562E"
+    ]
   },
   {
     "id": "newfoundland",
@@ -3056,7 +3608,11 @@
     "temperament": "Sweet, Patient, Devoted",
     "origin": "Canada",
     "image": "images/newfoundland.webp",
-    "backdropColor": "#2d241b"
+    "backdropColor": "#2d241b",
+    "coatColors": [
+      "#74503A",
+      "#5E3C2A"
+    ]
   },
   {
     "id": "norfolk-terrier",
@@ -3079,7 +3635,11 @@
     "temperament": "Fearless, Alert, Fun-Loving",
     "origin": "England",
     "image": "images/norfolk-terrier.webp",
-    "backdropColor": "#3a2a18"
+    "backdropColor": "#3a2a18",
+    "coatColors": [
+      "#A8562E",
+      "#D4BC8C"
+    ]
   },
   {
     "id": "norwegian-buhund",
@@ -3102,7 +3662,11 @@
     "temperament": "Confident, Smart, Perceptive",
     "origin": "Norway",
     "image": "images/norwegian-buhund.webp",
-    "backdropColor": "#2f3221"
+    "backdropColor": "#2f3221",
+    "coatColors": [
+      "#D4BC8C",
+      "#E8DCC2"
+    ]
   },
   {
     "id": "norwegian-elkhound",
@@ -3125,7 +3689,12 @@
     "temperament": "Friendly, Confident, Dependable",
     "origin": "Norway",
     "image": "images/norwegian-elkhound.webp",
-    "backdropColor": "#2b2d1e"
+    "backdropColor": "#2b2d1e",
+    "coatColors": [
+      "#9A9DA4",
+      "#C4C7CE",
+      "#3C3C42"
+    ]
   },
   {
     "id": "norwegian-lundehund",
@@ -3148,7 +3717,11 @@
     "temperament": "Loyal, Energetic, Alert",
     "origin": "Norway",
     "image": "images/norwegian-lundehund.webp",
-    "backdropColor": "#2f281f"
+    "backdropColor": "#2f281f",
+    "coatColors": [
+      "#9A9DA4",
+      "#D4BC8C"
+    ]
   },
   {
     "id": "norwich-terrier",
@@ -3171,7 +3744,11 @@
     "temperament": "Affectionate, Alert, Curious",
     "origin": "England",
     "image": "images/norwich-terrier.webp",
-    "backdropColor": "#352818"
+    "backdropColor": "#352818",
+    "coatColors": [
+      "#A8562E",
+      "#D4BC8C"
+    ]
   },
   {
     "id": "nova-scotia-duck-tolling-retriever",
@@ -3194,7 +3771,11 @@
     "temperament": "Affectionate, Intelligent, Outgoing",
     "origin": "Canada",
     "image": "images/nova-scotia-duck-tolling-retriever.webp",
-    "backdropColor": "#362516"
+    "backdropColor": "#362516",
+    "coatColors": [
+      "#B0683A",
+      "#A8562E"
+    ]
   },
   {
     "id": "old-english-sheepdog",
@@ -3217,7 +3798,11 @@
     "temperament": "Adaptable, Gentle, Smart",
     "origin": "England",
     "image": "images/old-english-sheepdog.webp",
-    "backdropColor": "#2f281c"
+    "backdropColor": "#2f281c",
+    "coatColors": [
+      "#74503A",
+      "#9A9DA4"
+    ]
   },
   {
     "id": "otterhound",
@@ -3240,7 +3825,11 @@
     "temperament": "Even-Tempered, Amiable, Boisterous",
     "origin": "England",
     "image": "images/otterhound.webp",
-    "backdropColor": "#2f281c"
+    "backdropColor": "#2f281c",
+    "coatColors": [
+      "#9A9DA4",
+      "#D4BC8C"
+    ]
   },
   {
     "id": "papillon",
@@ -3263,7 +3852,12 @@
     "temperament": "Friendly, Alert, Happy",
     "origin": "France / Belgium",
     "image": "images/papillon.webp",
-    "backdropColor": "#303020"
+    "backdropColor": "#303020",
+    "coatColors": [
+      "#F1F0EB",
+      "#3C3C42",
+      "#C49A66"
+    ]
   },
   {
     "id": "parson-russell-terrier",
@@ -3286,7 +3880,12 @@
     "temperament": "Friendly, Clever, Athletic",
     "origin": "England",
     "image": "images/parson-russell-terrier.webp",
-    "backdropColor": "#243120"
+    "backdropColor": "#243120",
+    "coatColors": [
+      "#F1F0EB",
+      "#C49A66",
+      "#3C3C42"
+    ]
   },
   {
     "id": "pekingese",
@@ -3309,7 +3908,11 @@
     "temperament": "Affectionate, Loyal, Regal in Manner",
     "origin": "China",
     "image": "images/pekingese.webp",
-    "backdropColor": "#2f281f"
+    "backdropColor": "#2f281f",
+    "coatColors": [
+      "#E8DCC2",
+      "#D4BC8C"
+    ]
   },
   {
     "id": "pembroke-welsh-corgi",
@@ -3332,7 +3935,11 @@
     "temperament": "Affectionate, Smart, Alert",
     "origin": "Wales",
     "image": "images/pembroke-welsh-corgi.webp",
-    "backdropColor": "#2e231b"
+    "backdropColor": "#2e231b",
+    "coatColors": [
+      "#8C5E36",
+      "#F1F0EB"
+    ]
   },
   {
     "id": "petit-basset-griffon-vendeen",
@@ -3355,7 +3962,12 @@
     "temperament": "Alert, Happy, Vivacious",
     "origin": "France",
     "image": "images/petit-basset-griffon-vendeen.webp",
-    "backdropColor": "#1f2e28"
+    "backdropColor": "#1f2e28",
+    "coatColors": [
+      "#F1F0EB",
+      "#3C3C42",
+      "#C49A66"
+    ]
   },
   {
     "id": "pharaoh-hound",
@@ -3378,7 +3990,11 @@
     "temperament": "Friendly, Smart, Noble",
     "origin": "Malta",
     "image": "images/pharaoh-hound.webp",
-    "backdropColor": "#352716"
+    "backdropColor": "#352716",
+    "coatColors": [
+      "#C49A66",
+      "#AC5E36"
+    ]
   },
   {
     "id": "plott-hound",
@@ -3401,7 +4017,11 @@
     "temperament": "Loyal, Alert, Intelligent",
     "origin": "United States",
     "image": "images/plott-hound.webp",
-    "backdropColor": "#2e241c"
+    "backdropColor": "#2e241c",
+    "coatColors": [
+      "#7E5C3A",
+      "#3C3C42"
+    ]
   },
   {
     "id": "pointer",
@@ -3424,7 +4044,11 @@
     "temperament": "Loyal, Hardworking, Even-Tempered",
     "origin": "England",
     "image": "images/pointer.webp",
-    "backdropColor": "#1f2b2e"
+    "backdropColor": "#1f2b2e",
+    "coatColors": [
+      "#F1F0EB",
+      "#C8703A"
+    ]
   },
   {
     "id": "polish-lowland-sheepdog",
@@ -3447,7 +4071,11 @@
     "temperament": "Confident, Clever, Lively",
     "origin": "Poland",
     "image": "images/polish-lowland-sheepdog.webp",
-    "backdropColor": "#2f231e"
+    "backdropColor": "#2f231e",
+    "coatColors": [
+      "#74503A",
+      "#5E3C2A"
+    ]
   },
   {
     "id": "pomeranian",
@@ -3470,7 +4098,11 @@
     "temperament": "Inquisitive, Bold, Lively",
     "origin": "Germany / Poland",
     "image": "images/pomeranian.webp",
-    "backdropColor": "#3a2a18"
+    "backdropColor": "#3a2a18",
+    "coatColors": [
+      "#C8703A",
+      "#AC5E36"
+    ]
   },
   {
     "id": "poodle-miniature",
@@ -3493,7 +4125,11 @@
     "temperament": "Active, Proud, Very Smart",
     "origin": "Germany / France",
     "image": "images/poodle-miniature.webp",
-    "backdropColor": "#222f1f"
+    "backdropColor": "#222f1f",
+    "coatColors": [
+      "#3C3C42",
+      "#2A2A30"
+    ]
   },
   {
     "id": "poodle-standard",
@@ -3516,7 +4152,11 @@
     "temperament": "Active, Proud, Very Smart",
     "origin": "Germany / France",
     "image": "images/poodle-standard.webp",
-    "backdropColor": "#222f1f"
+    "backdropColor": "#222f1f",
+    "coatColors": [
+      "#3C3C42",
+      "#2A2A30"
+    ]
   },
   {
     "id": "poodle-toy",
@@ -3539,7 +4179,11 @@
     "temperament": "Agile, Intelligent, Self-Confident",
     "origin": "Germany / France",
     "image": "images/poodle-toy.webp",
-    "backdropColor": "#313522"
+    "backdropColor": "#313522",
+    "coatColors": [
+      "#F1F0EB",
+      "#E3E1D9"
+    ]
   },
   {
     "id": "portuguese-podengo-pequeno",
@@ -3562,7 +4206,11 @@
     "temperament": "Playful, Charming, Lively",
     "origin": "Portugal",
     "image": "images/portuguese-podengo-pequeno.webp",
-    "backdropColor": "#312520"
+    "backdropColor": "#312520",
+    "coatColors": [
+      "#CBAE80",
+      "#E8DCC2"
+    ]
   },
   {
     "id": "portuguese-water-dog",
@@ -3585,7 +4233,11 @@
     "temperament": "Affectionate, Adventurous, Athletic",
     "origin": "Portugal",
     "image": "images/portuguese-water-dog.webp",
-    "backdropColor": "#2b1d27"
+    "backdropColor": "#2b1d27",
+    "coatColors": [
+      "#3C3C42",
+      "#2A2A30"
+    ]
   },
   {
     "id": "pug",
@@ -3608,7 +4260,11 @@
     "temperament": "Charming, Mischievous, Loving",
     "origin": "China",
     "image": "images/pug.webp",
-    "backdropColor": "#322f1f"
+    "backdropColor": "#322f1f",
+    "coatColors": [
+      "#CBAE80",
+      "#3C3C42"
+    ]
   },
   {
     "id": "puli",
@@ -3631,7 +4287,11 @@
     "temperament": "Loyal, Smart, Home-Loving",
     "origin": "Hungary",
     "image": "images/puli.webp",
-    "backdropColor": "#2c1d26"
+    "backdropColor": "#2c1d26",
+    "coatColors": [
+      "#3C3C42",
+      "#2A2A30"
+    ]
   },
   {
     "id": "pumi",
@@ -3654,7 +4314,11 @@
     "temperament": "Energetic, Lively, Ready to Work",
     "origin": "Hungary",
     "image": "images/pumi.webp",
-    "backdropColor": "#1f2e2b"
+    "backdropColor": "#1f2e2b",
+    "coatColors": [
+      "#9A9DA4",
+      "#C4C7CE"
+    ]
   },
   {
     "id": "pyrenean-shepherd",
@@ -3677,7 +4341,11 @@
     "temperament": "Affectionate, Active, Enthusiastic",
     "origin": "France",
     "image": "images/pyrenean-shepherd.webp",
-    "backdropColor": "#302e1d"
+    "backdropColor": "#302e1d",
+    "coatColors": [
+      "#9A9DA4",
+      "#D4BC8C"
+    ]
   },
   {
     "id": "rat-terrier",
@@ -3700,7 +4368,12 @@
     "temperament": "Friendly, Inquisitive, Lovable",
     "origin": "United States",
     "image": "images/rat-terrier.webp",
-    "backdropColor": "#30271c"
+    "backdropColor": "#30271c",
+    "coatColors": [
+      "#F1F0EB",
+      "#3C3C42",
+      "#C49A66"
+    ]
   },
   {
     "id": "redbone-coonhound",
@@ -3723,7 +4396,11 @@
     "temperament": "Even-Tempered, Amiable, Eager to Please",
     "origin": "United States",
     "image": "images/redbone-coonhound.webp",
-    "backdropColor": "#2c3317"
+    "backdropColor": "#2c3317",
+    "coatColors": [
+      "#A8562E",
+      "#AC5E36"
+    ]
   },
   {
     "id": "rhodesian-ridgeback",
@@ -3746,7 +4423,11 @@
     "temperament": "Affectionate, Dignified, Even-Tempered",
     "origin": "Southern Africa",
     "image": "images/rhodesian-ridgeback.webp",
-    "backdropColor": "#33281a"
+    "backdropColor": "#33281a",
+    "coatColors": [
+      "#D4BC8C",
+      "#C49A66"
+    ]
   },
   {
     "id": "rottweiler",
@@ -3769,7 +4450,11 @@
     "temperament": "Loyal, Loving, Confident Guardian",
     "origin": "Germany",
     "image": "images/rottweiler.webp",
-    "backdropColor": "#242f1f"
+    "backdropColor": "#242f1f",
+    "coatColors": [
+      "#3C3C42",
+      "#C49A66"
+    ]
   },
   {
     "id": "russell-terrier",
@@ -3792,7 +4477,11 @@
     "temperament": "Alert, Inquisitive, Lively",
     "origin": "England",
     "image": "images/russell-terrier.webp",
-    "backdropColor": "#2e2b1e"
+    "backdropColor": "#2e2b1e",
+    "coatColors": [
+      "#F1F0EB",
+      "#C49A66"
+    ]
   },
   {
     "id": "russian-toy",
@@ -3815,7 +4504,11 @@
     "temperament": "Loyal, Smart, Charming",
     "origin": "Russia",
     "image": "images/russian-toy.webp",
-    "backdropColor": "#342816"
+    "backdropColor": "#342816",
+    "coatColors": [
+      "#A8562E",
+      "#AC5E36"
+    ]
   },
   {
     "id": "saint-bernard",
@@ -3838,7 +4531,11 @@
     "temperament": "Playful, Charming, Inquisitive",
     "origin": "Switzerland",
     "image": "images/saint-bernard.webp",
-    "backdropColor": "#2f281d"
+    "backdropColor": "#2f281d",
+    "coatColors": [
+      "#F1F0EB",
+      "#A8562E"
+    ]
   },
   {
     "id": "saluki",
@@ -3861,7 +4558,11 @@
     "temperament": "Gentle, Dignified, Independent-Minded",
     "origin": "Middle East",
     "image": "images/saluki.webp",
-    "backdropColor": "#2f2c1d"
+    "backdropColor": "#2f2c1d",
+    "coatColors": [
+      "#9A9DA4",
+      "#A8562E"
+    ]
   },
   {
     "id": "samoyed",
@@ -3884,7 +4585,11 @@
     "temperament": "Adaptable, Friendly, Gentle",
     "origin": "Russia",
     "image": "images/samoyed.webp",
-    "backdropColor": "#252132"
+    "backdropColor": "#252132",
+    "coatColors": [
+      "#F1F0EB",
+      "#E3E1D9"
+    ]
   },
   {
     "id": "schipperke",
@@ -3907,7 +4612,11 @@
     "temperament": "Confident, Alert, Curious",
     "origin": "Belgium",
     "image": "images/schipperke.webp",
-    "backdropColor": "#2e2f1c"
+    "backdropColor": "#2e2f1c",
+    "coatColors": [
+      "#3C3C42",
+      "#2A2A30"
+    ]
   },
   {
     "id": "scottish-deerhound",
@@ -3930,7 +4639,11 @@
     "temperament": "Gentle, Dignified, Polite",
     "origin": "Scotland",
     "image": "images/scottish-deerhound.webp",
-    "backdropColor": "#2a2e1c"
+    "backdropColor": "#2a2e1c",
+    "coatColors": [
+      "#7E8A98",
+      "#6A6C74"
+    ]
   },
   {
     "id": "scottish-terrier",
@@ -3953,7 +4666,11 @@
     "temperament": "Confident, Independent, Spirited",
     "origin": "Scotland",
     "image": "images/scottish-terrier.webp",
-    "backdropColor": "#2d2b1e"
+    "backdropColor": "#2d2b1e",
+    "coatColors": [
+      "#3C3C42",
+      "#2A2A30"
+    ]
   },
   {
     "id": "sealyham-terrier",
@@ -3976,7 +4693,11 @@
     "temperament": "Alert, Outgoing, Sense Of Humor",
     "origin": "Wales",
     "image": "images/sealyham-terrier.webp",
-    "backdropColor": "#2d3221"
+    "backdropColor": "#2d3221",
+    "coatColors": [
+      "#F1F0EB",
+      "#E3E1D9"
+    ]
   },
   {
     "id": "shetland-sheepdog",
@@ -3999,7 +4720,11 @@
     "temperament": "Playful, Energetic, Bright",
     "origin": "Scotland",
     "image": "images/shetland-sheepdog.webp",
-    "backdropColor": "#30231b"
+    "backdropColor": "#30231b",
+    "coatColors": [
+      "#8C5E36",
+      "#F1F0EB"
+    ]
   },
   {
     "id": "shiba-inu",
@@ -4022,7 +4747,11 @@
     "temperament": "Alert, Active, Attentive",
     "origin": "Japan",
     "image": "images/shiba-inu.webp",
-    "backdropColor": "#342d1c"
+    "backdropColor": "#342d1c",
+    "coatColors": [
+      "#A8562E",
+      "#E8DCC2"
+    ]
   },
   {
     "id": "shih-tzu",
@@ -4045,7 +4774,11 @@
     "temperament": "Affectionate, Playful, Outgoing",
     "origin": "China / Tibet",
     "image": "images/shih-tzu.webp",
-    "backdropColor": "#2a3121"
+    "backdropColor": "#2a3121",
+    "coatColors": [
+      "#F1F0EB",
+      "#C49A4A"
+    ]
   },
   {
     "id": "siberian-husky",
@@ -4068,7 +4801,12 @@
     "temperament": "Loyal, Mischievous, Outgoing",
     "origin": "Russia",
     "image": "images/siberian-husky.webp",
-    "backdropColor": "#30221f"
+    "backdropColor": "#30221f",
+    "coatColors": [
+      "#55565E",
+      "#C4C7CE",
+      "#F1F0EB"
+    ]
   },
   {
     "id": "silky-terrier",
@@ -4091,7 +4829,11 @@
     "temperament": "Friendly, Quick, Keenly Alert",
     "origin": "Australia",
     "image": "images/silky-terrier.webp",
-    "backdropColor": "#32301b"
+    "backdropColor": "#32301b",
+    "coatColors": [
+      "#7E8A98",
+      "#C49A66"
+    ]
   },
   {
     "id": "skye-terrier",
@@ -4114,7 +4856,11 @@
     "temperament": "Courageous, Good-Tempered, Canny",
     "origin": "Scotland",
     "image": "images/skye-terrier.webp",
-    "backdropColor": "#2d281e"
+    "backdropColor": "#2d281e",
+    "coatColors": [
+      "#D8C9A8",
+      "#C4C7CE"
+    ]
   },
   {
     "id": "sloughi",
@@ -4137,7 +4883,11 @@
     "temperament": "Reserved, Graceful, Noble",
     "origin": "North Africa",
     "image": "images/sloughi.webp",
-    "backdropColor": "#352817"
+    "backdropColor": "#352817",
+    "coatColors": [
+      "#C8A878",
+      "#C49A66"
+    ]
   },
   {
     "id": "smooth-fox-terrier",
@@ -4160,7 +4910,12 @@
     "temperament": "Friendly, Independent, Amusing",
     "origin": "England",
     "image": "images/smooth-fox-terrier.webp",
-    "backdropColor": "#2b311c"
+    "backdropColor": "#2b311c",
+    "coatColors": [
+      "#F1F0EB",
+      "#3C3C42",
+      "#C49A66"
+    ]
   },
   {
     "id": "soft-coated-wheaten-terrier",
@@ -4183,7 +4938,11 @@
     "temperament": "Friendly, Happy, Deeply Devoted",
     "origin": "Ireland",
     "image": "images/soft-coated-wheaten-terrier.webp",
-    "backdropColor": "#332b1f"
+    "backdropColor": "#332b1f",
+    "coatColors": [
+      "#D4BC8C",
+      "#E8DCC2"
+    ]
   },
   {
     "id": "spanish-water-dog",
@@ -4206,7 +4965,11 @@
     "temperament": "Playful but also Work-Oriented. Very Active and Upbeat.",
     "origin": "Spain",
     "image": "images/spanish-water-dog.webp",
-    "backdropColor": "#2d281e"
+    "backdropColor": "#2d281e",
+    "coatColors": [
+      "#74503A",
+      "#5E3C2A"
+    ]
   },
   {
     "id": "spinone-italiano",
@@ -4229,7 +4992,11 @@
     "temperament": "Sociable, Patient, Docile",
     "origin": "Italy",
     "image": "images/spinone-italiano.webp",
-    "backdropColor": "#312b1d"
+    "backdropColor": "#312b1d",
+    "coatColors": [
+      "#F1F0EB",
+      "#C8703A"
+    ]
   },
   {
     "id": "staffordshire-bull-terrier",
@@ -4252,7 +5019,11 @@
     "temperament": "Clever, Brave, Tenacious",
     "origin": "England",
     "image": "images/staffordshire-bull-terrier.webp",
-    "backdropColor": "#2d271e"
+    "backdropColor": "#2d271e",
+    "coatColors": [
+      "#7E8A98",
+      "#8C94A0"
+    ]
   },
   {
     "id": "standard-schnauzer",
@@ -4275,7 +5046,11 @@
     "temperament": "Fearless, Smart, Spirited",
     "origin": "Germany",
     "image": "images/standard-schnauzer.webp",
-    "backdropColor": "#2c281e"
+    "backdropColor": "#2c281e",
+    "coatColors": [
+      "#3C3C42",
+      "#2A2A30"
+    ]
   },
   {
     "id": "sussex-spaniel",
@@ -4298,7 +5073,11 @@
     "temperament": "Friendly, Merry, Even-Tempered",
     "origin": "England",
     "image": "images/sussex-spaniel.webp",
-    "backdropColor": "#342115"
+    "backdropColor": "#342115",
+    "coatColors": [
+      "#C49A4A",
+      "#6E4230"
+    ]
   },
   {
     "id": "swedish-vallhund",
@@ -4321,7 +5100,11 @@
     "temperament": "Friendly, Energetic, Watchful",
     "origin": "Sweden",
     "image": "images/swedish-vallhund.webp",
-    "backdropColor": "#2f271f"
+    "backdropColor": "#2f271f",
+    "coatColors": [
+      "#9A9DA4",
+      "#D4BC8C"
+    ]
   },
   {
     "id": "tibetan-mastiff",
@@ -4344,7 +5127,11 @@
     "temperament": "Independent, Reserved, Intelligent",
     "origin": "England",
     "image": "images/tibetan-mastiff.webp",
-    "backdropColor": "#2d231e"
+    "backdropColor": "#2d231e",
+    "coatColors": [
+      "#3C3C42",
+      "#C49A66"
+    ]
   },
   {
     "id": "tibetan-spaniel",
@@ -4367,7 +5154,11 @@
     "temperament": "Playful, Bright, Self-Confident",
     "origin": "Tibet",
     "image": "images/tibetan-spaniel.webp",
-    "backdropColor": "#2c3120"
+    "backdropColor": "#2c3120",
+    "coatColors": [
+      "#C49A4A",
+      "#E8DCC2"
+    ]
   },
   {
     "id": "tibetan-terrier",
@@ -4390,7 +5181,11 @@
     "temperament": "Affectionate, Loyal, Sensitive",
     "origin": "Tibet",
     "image": "images/tibetan-terrier.webp",
-    "backdropColor": "#2b251d"
+    "backdropColor": "#2b251d",
+    "coatColors": [
+      "#3C3C42",
+      "#2A2A30"
+    ]
   },
   {
     "id": "toy-fox-terrier",
@@ -4413,7 +5208,12 @@
     "temperament": "Friendly, Alert, Intelligent",
     "origin": "United States",
     "image": "images/toy-fox-terrier.webp",
-    "backdropColor": "#25351c"
+    "backdropColor": "#25351c",
+    "coatColors": [
+      "#F1F0EB",
+      "#3C3C42",
+      "#C49A66"
+    ]
   },
   {
     "id": "treeing-walker-coonhound",
@@ -4436,7 +5236,12 @@
     "temperament": "Smart, Brave, Courteous",
     "origin": "United States",
     "image": "images/treeing-walker-coonhound.webp",
-    "backdropColor": "#332b1d"
+    "backdropColor": "#332b1d",
+    "coatColors": [
+      "#F1F0EB",
+      "#3C3C42",
+      "#C49A66"
+    ]
   },
   {
     "id": "vizsla",
@@ -4459,7 +5264,11 @@
     "temperament": "Affectionate, Gentle, Energetic",
     "origin": "Hungary",
     "image": "images/vizsla.webp",
-    "backdropColor": "#342318"
+    "backdropColor": "#342318",
+    "coatColors": [
+      "#B0683A",
+      "#AC5E36"
+    ]
   },
   {
     "id": "weimaraner",
@@ -4482,7 +5291,11 @@
     "temperament": "Friendly, Fearless, Obedient",
     "origin": "Germany",
     "image": "images/weimaraner.webp",
-    "backdropColor": "#2f2f1f"
+    "backdropColor": "#2f2f1f",
+    "coatColors": [
+      "#9A9DA4",
+      "#C4C7CE"
+    ]
   },
   {
     "id": "welsh-springer-spaniel",
@@ -4505,7 +5318,11 @@
     "temperament": "Happy, Reserved, Upbeat",
     "origin": "Wales",
     "image": "images/welsh-springer-spaniel.webp",
-    "backdropColor": "#2d281e"
+    "backdropColor": "#2d281e",
+    "coatColors": [
+      "#F1F0EB",
+      "#A8562E"
+    ]
   },
   {
     "id": "welsh-terrier",
@@ -4528,7 +5345,11 @@
     "temperament": "Friendly, Spirited, Intelligent",
     "origin": "Wales",
     "image": "images/welsh-terrier.webp",
-    "backdropColor": "#2f261e"
+    "backdropColor": "#2f261e",
+    "coatColors": [
+      "#3C3C42",
+      "#C49A66"
+    ]
   },
   {
     "id": "west-highland-white-terrier",
@@ -4551,7 +5372,11 @@
     "temperament": "Loyal, Happy, Entertaining",
     "origin": "Scotland",
     "image": "images/west-highland-white-terrier.webp",
-    "backdropColor": "#342c23"
+    "backdropColor": "#342c23",
+    "coatColors": [
+      "#F1F0EB",
+      "#E3E1D9"
+    ]
   },
   {
     "id": "whippet",
@@ -4574,7 +5399,11 @@
     "temperament": "Affectionate, Playful, Calm",
     "origin": "England",
     "image": "images/whippet.webp",
-    "backdropColor": "#2d271e"
+    "backdropColor": "#2d271e",
+    "coatColors": [
+      "#9A9DA4",
+      "#8C94A0"
+    ]
   },
   {
     "id": "wire-fox-terrier",
@@ -4597,7 +5426,12 @@
     "temperament": "Confident, Alert, Gregarious",
     "origin": "England",
     "image": "images/wire-fox-terrier.webp",
-    "backdropColor": "#312b21"
+    "backdropColor": "#312b21",
+    "coatColors": [
+      "#F1F0EB",
+      "#3C3C42",
+      "#C49A66"
+    ]
   },
   {
     "id": "wirehaired-pointing-griffon",
@@ -4620,7 +5454,11 @@
     "temperament": "Friendly, Devoted, Trainable",
     "origin": "France",
     "image": "images/wirehaired-pointing-griffon.webp",
-    "backdropColor": "#1f2e2b"
+    "backdropColor": "#1f2e2b",
+    "coatColors": [
+      "#9A9DA4",
+      "#74503A"
+    ]
   },
   {
     "id": "wirehaired-vizsla",
@@ -4643,7 +5481,11 @@
     "temperament": "Gentle, Loyal, Trainable",
     "origin": "Hungary",
     "image": "images/wirehaired-vizsla.webp",
-    "backdropColor": "#352d16"
+    "backdropColor": "#352d16",
+    "coatColors": [
+      "#B0683A",
+      "#AC5E36"
+    ]
   },
   {
     "id": "xoloitzcuintli",
@@ -4666,7 +5508,11 @@
     "temperament": "Loyal, Alert, Calm",
     "origin": "Mexico",
     "image": "images/xoloitzcuintli.webp",
-    "backdropColor": "#332420"
+    "backdropColor": "#332420",
+    "coatColors": [
+      "#AC5E36",
+      "#74503A"
+    ]
   },
   {
     "id": "yorkshire-terrier",
@@ -4689,6 +5535,10 @@
     "temperament": "Affectionate, Sprightly, Tomboyish",
     "origin": "England",
     "image": "images/yorkshire-terrier.webp",
-    "backdropColor": "#2f231b"
+    "backdropColor": "#2f231b",
+    "coatColors": [
+      "#7E8A98",
+      "#C49A66"
+    ]
   }
 ]

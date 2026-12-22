@@ -58,6 +58,9 @@ const DEFAULT_STATE = {
   barMode: "overall",
   scatterMode: "lifeWeight",
   aura: "medium",
+  bdBase: "gradient",
+  bdRim: false,
+  bdVignette: false,
   tableSort: { key: "overallScore", dir: "desc" },
 };
 
@@ -179,13 +182,14 @@ function loadState() {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return structuredClone(DEFAULT_STATE);
     const parsed = JSON.parse(raw);
-    return {
+    const loaded = {
       ...structuredClone(DEFAULT_STATE),
       ...parsed,
       hardFilters: { ...DEFAULT_STATE.hardFilters, ...(parsed.hardFilters || {}) },
       sliders: { ...DEFAULT_STATE.sliders, ...(parsed.sliders || {}) },
       tableSort: { ...DEFAULT_STATE.tableSort, ...(parsed.tableSort || {}) },
     };
+    return sanitizeBackdropSettings(loaded);
   } catch {
     return structuredClone(DEFAULT_STATE);
   }
@@ -444,6 +448,7 @@ function renderMatchup() {
   const auraSwitch = document.getElementById("aura-switch");
   if (auraSwitch) {
     auraSwitch.hidden = !(isFeatureOn("aura") && state.backdrop === "coat");
+    renderCoatMixBar();
     auraSwitch.querySelectorAll("[data-aura]").forEach(btn => {
       btn.classList.toggle("active", btn.dataset.aura === (state.aura || "medium"));
     });
@@ -467,7 +472,7 @@ function renderMatchup() {
     }
     card.style.opacity = "1";
     const stage = document.getElementById(`stage-${prefix}`);
-    stage.style.background = getBackdropStyle(b);
+    applyBackdrop(stage, b);
 
     const img = document.getElementById(`img-${prefix}`);
     img.src = b.image;
@@ -491,7 +496,7 @@ function renderMatchup() {
   const grid = document.getElementById("mini-board-grid");
   grid.innerHTML = top6.map((b, i) => `
     <div class="mini-card" data-inspect="${b.id}">
-      <div class="mini-thumb" style="background: ${getBackdropStyle(b)}">
+      <div ${backdropAttrWith(b, "mini-thumb")}>
         <img src="${b.image}" alt="${b.name}" loading="lazy" />
       </div>
       <div class="mini-info">
@@ -535,7 +540,7 @@ function renderQualities(scored) {
 
   container.innerHTML = filtered.slice(0, 60).map((b, idx) => `
     <article class="short-card" data-inspect="${b.id}">
-      <div class="short-stage" style="background: ${getBackdropStyle(b)}">
+      <div ${backdropAttrWith(b, "short-stage")}>
         <img src="${b.image}" alt="${b.name}" loading="lazy" />
         <span class="score-badge">#${idx + 1} · ${b.overallScore}</span>
       </div>
@@ -791,7 +796,7 @@ function renderTable(scored) {
       <td>#${b.rank}</td>
       <td>
         <div class="table-breed-cell">
-          <img class="table-thumb" src="${b.image}" alt="" loading="lazy" style="background:${getBackdropStyle(b)}" />
+          <img src="${b.image}" alt="" loading="lazy" ${backdropAttrWith(b, "table-thumb")} />
           <span>${b.name}</span>
         </div>
       </td>
@@ -812,7 +817,7 @@ function openBreedModal(id) {
   if (!b) return;
   activeModalBreedId = id;
 
-  document.getElementById("modal-hero").style.background = getBackdropStyle(b);
+  applyBackdrop(document.getElementById("modal-hero"), b);
   const img = document.getElementById("modal-img");
   img.src = b.image;
   img.alt = b.name;
@@ -1205,7 +1210,7 @@ function fillBracketSide(prefix, id) {
   const card = document.getElementById("bcard-" + prefix);
   if (!b) { card.style.opacity = "0.5"; return; }
   card.style.opacity = "1";
-  document.getElementById("bstage-" + prefix).style.background = getBackdropStyle(b);
+  applyBackdrop(document.getElementById("bstage-" + prefix), b);
   const img = document.getElementById("bimg-" + prefix);
   img.src = b.image;
   img.alt = b.name;
@@ -1240,7 +1245,7 @@ function renderBracketTree() {
         const won = m && m.winner && m.winner === id;
         const lost = m && m.winner && m.winner !== id;
         html += '<div class="btree-team' + (won ? " won" : "") + (lost ? " lost" : "") + '">' +
-          (b ? '<img src="' + b.image + '" alt="" loading="lazy" style="background:' + getBackdropStyle(b) + '" /><span>' + b.name + '</span>' + (won ? '<i>🐾</i>' : '') : '<span class="muted-note">TBD</span>') +
+          (b ? '<img src="' + b.image + '" alt="" loading="lazy" ' + backdropAttr(b) + ' /><span>' + b.name + '</span>' + (won ? '<i>🐾</i>' : '') : '<span class="muted-note">TBD</span>') +
           '</div>';
       }
       html += '</div>';
@@ -1250,7 +1255,7 @@ function renderBracketTree() {
   }
   const champ = bracket.champion ? breedById.get(bracket.champion) : null;
   cols.push('<div class="btree-col"><div class="btree-head">Champion</div><div class="btree-match champ">' +
-    (champ ? '<div class="btree-team won"><img src="' + champ.image + '" alt="" loading="lazy" style="background:' + getBackdropStyle(champ) + '" /><span>👑 ' + champ.name + '</span></div>' : '<div class="btree-team"><span class="muted-note">TBD</span></div>') +
+    (champ ? '<div class="btree-team won"><img src="' + champ.image + '" alt="" loading="lazy" ' + backdropAttr(champ) + ' /><span>👑 ' + champ.name + '</span></div>' : '<div class="btree-team"><span class="muted-note">TBD</span></div>') +
     '</div></div>');
   document.getElementById("bracket-tree").innerHTML = cols.join("");
 }
@@ -1313,7 +1318,7 @@ function renderBracket() {
   if (done && !showSetup) {
     const b = breedById.get(bracket.champion);
     if (b) {
-      document.getElementById("champion-photo").style.background = getBackdropStyle(b);
+      applyBackdrop(document.getElementById("champion-photo"), b);
       const img = document.getElementById("champion-img");
       img.src = b.image; img.alt = b.name;
       document.getElementById("champion-name").textContent = b.name;
@@ -1480,7 +1485,7 @@ function renderLifestyle(scored) {
   }
   strip.innerHTML = gems.map(b =>
     '<article class="gem-card">' +
-      '<div class="gem-stage" style="background:' + getBackdropStyle(b) + '" data-inspect="' + b.id + '">' +
+      '<div ' + backdropAttrWith(b, "gem-stage") + ' data-inspect="' + b.id + '">' +
         '<img src="' + b.image + '" alt="' + b.name + '" loading="lazy" />' +
         '<span class="score-badge">💎 ' + b.similarity + '% match</span>' +
       '</div>' +
@@ -1595,7 +1600,7 @@ function importBackupFile(file) {
         tableSort: { ...DEFAULT_STATE.tableSort, ...(isPlainObject(incoming.tableSort) ? incoming.tableSort : {}) },
         radarIds: Array.isArray(incoming.radarIds) ? incoming.radarIds.filter(id => breedById.has(id)).slice(0, 3) : [],
       };
-      state = merged;
+      state = sanitizeBackdropSettings(merged);
       saveState();
       if (isPlainObject(parsed.featureFlags)) {
         featureFlags = parsed.featureFlags;
@@ -1760,6 +1765,189 @@ function renderBackupShare() {
   if (el) el.hidden = !isFeatureOn("backup");
 }
 
+
+// ==================== MULTI-TONE COAT GRADIENTS & MIX-AND-MATCH BACKDROPS ====================
+FEATURE_REGISTRY.push({
+  id: "coatmix",
+  title: "Multi-Tone Coat Gradients & Mix-and-Match Backdrops",
+  desc: "Brighter, photo-faithful Coat-Matched backdrops for all 204 breeds: a multi-tone Coat Gradient (2–4 coat colors, snowy non-flashbang white) as the default, plus a compact mix-and-match bar with Rich Matte, Soft Halo and Frosted Photo base styles and + Rim Glow / + Vignette layers. Undo returns to the earlier dark Coat-Matched look without touching your votes.",
+});
+
+const BD_BASES = ["gradient", "matte", "halo", "frosted"];
+const BD_PROPS = ["background", "background-color", "background-image", "box-shadow", "--bd-photo", "--bd-vig"];
+
+function coatMixActive() {
+  return isFeatureOn("coatmix") && state.backdrop === "coat";
+}
+
+function bdHexRgb(hex) {
+  const m = /^#?([0-9a-f]{6})$/i.exec(hex || "");
+  if (!m) return [120, 120, 128];
+  const n = parseInt(m[1], 16);
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+}
+function bdRgbHex(rgb) {
+  return "#" + rgb.map(v => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, "0")).join("").toUpperCase();
+}
+function bdLum(rgb) { return 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2]; }
+function bdMix(a, b, t) { return a.map((v, i) => v + (b[i] - v) * t); }
+function bdScale(rgb, f) { return rgb.map(v => v * f); }
+function bdIsSnow(rgb) { return bdLum(rgb) > 205 && Math.max(...rgb) - Math.min(...rgb) < 34; }
+
+// Aura: Subtle softens, Medium is true-to-coat, Vivid deepens/enriches. Snowy whites never go past #F5F4F0.
+function bdAura(hex, level) {
+  let rgb = bdHexRgb(hex);
+  const snow = bdIsSnow(rgb);
+  if (level === "subtle") {
+    rgb = snow ? bdMix(rgb, [214, 211, 202], 0.42) : bdMix(rgb, [150, 148, 144], 0.26);
+  } else if (level === "vivid") {
+    if (snow) {
+      rgb = bdMix(rgb, [245, 244, 240], 0.55);
+    } else {
+      const avg = (rgb[0] + rgb[1] + rgb[2]) / 3;
+      rgb = rgb.map(v => avg + (v - avg) * 1.22);
+      if (bdLum(rgb) > 120) rgb = bdScale(rgb, 0.93);
+    }
+  }
+  // Hard flashbang guard
+  if (Math.min(...rgb) > 245) rgb = bdScale(rgb, 245 / Math.max(...rgb));
+  if (bdLum(rgb) > 243) rgb = bdScale(rgb, 243 / bdLum(rgb));
+  return bdRgbHex(rgb);
+}
+
+function bdCoatColors(breed) {
+  let cols = Array.isArray(breed.coatColors) ? breed.coatColors.filter(c => /^#[0-9a-f]{6}$/i.test(c)) : [];
+  if (cols.length < 2) cols = ["#C9C2B4", "#A9A294"];
+  return cols.slice(0, 4);
+}
+
+function bdLinear(cols, alpha) {
+  const n = cols.length;
+  const stops = cols.map((c, i) => {
+    const col = alpha == null ? c : c + alpha;
+    return n === 1 ? col : col + " " + Math.round((i * 100) / (n - 1)) + "%";
+  });
+  if (n === 1) stops.push(cols[0] + (alpha || ""));
+  return "linear-gradient(135deg, " + stops.join(", ") + ")";
+}
+
+function computeBackdrop(breed) {
+  // Returns { props: {...}, frost: bool }
+  if (state.backdrop === "black") {
+    if (!isFeatureOn("coatmix")) return { props: { background: getBackdropStyle(breed) }, frost: false };
+    return { props: { background: "#0B0B0D" }, frost: false };
+  }
+  if (!isFeatureOn("coatmix")) return { props: { background: getBackdropStyle(breed) }, frost: false };
+
+  const level = isFeatureOn("aura") ? (state.aura || "medium") : "medium";
+  const cols = bdCoatColors(breed).map(c => bdAura(c, level));
+  const base = BD_BASES.includes(state.bdBase) ? state.bdBase : "gradient";
+  const props = {};
+  let frost = false;
+  const rgbs = cols.map(bdHexRgb);
+  const primary = cols[0];
+
+  if (base === "matte") {
+    props.background = primary;
+  } else if (base === "halo") {
+    const edgeRgb = bdMix(rgbs[rgbs.length - 1], [14, 14, 18], level === "subtle" ? 0.62 : 0.48);
+    const mid = cols.length > 2 ? cols[1] : bdRgbHex(bdMix(rgbs[0], rgbs[rgbs.length - 1], 0.5));
+    let bg = "radial-gradient(ellipse at 50% 46%, " + primary + " 0%, " + mid + " 46%, " + bdRgbHex(edgeRgb) + " 100%)";
+    if (cols.length >= 3) {
+      // third/fourth coat colors glow in from the corners so every coat color is present
+      bg = "radial-gradient(circle at 12% 92%, " + cols[2] + "cc 0%, " + cols[2] + "00 52%), " +
+        (cols.length >= 4 ? "radial-gradient(circle at 90% 10%, " + cols[3] + "cc 0%, " + cols[3] + "00 52%), " : "") + bg;
+    }
+    props.background = bg;
+  } else if (base === "frosted") {
+    frost = true;
+    props.background = bdLinear(cols, "b8");
+    props["--bd-photo"] = 'url("' + breed.image + '")';
+  } else {
+    props.background = bdLinear(cols);
+  }
+
+  const shadows = [];
+  if (state.bdRim) {
+    const rimA = cols[0];
+    const rimB = cols[1] || cols[0];
+    const strength = level === "subtle" ? 0.45 : level === "vivid" ? 0.95 : 0.72;
+    const a1 = Math.round(strength * 255).toString(16).padStart(2, "0");
+    const a2 = Math.round(strength * 0.8 * 255).toString(16).padStart(2, "0");
+    shadows.push("inset 0 0 0 3px " + rimA + a1);
+    shadows.push("inset 0 0 " + (level === "vivid" ? 30 : 20) + "px 5px " + rimB + a2);
+    shadows.push("0 0 " + (level === "vivid" ? 22 : 14) + "px 2px " + rimA + a2);
+  }
+  if (shadows.length) props["box-shadow"] = shadows.join(", ");
+  if (state.bdVignette) {
+    props["--bd-vig"] = level === "vivid" ? "0.62" : level === "subtle" ? "0.34" : "0.48";
+  }
+  return { props, frost };
+}
+
+function applyBackdrop(el, breed) {
+  if (!el || !breed) return;
+  for (const p of BD_PROPS) el.style.removeProperty(p);
+  el.classList.remove("bd-frost", "bd-vig");
+  const spec = computeBackdrop(breed);
+  for (const [k, v] of Object.entries(spec.props)) el.style.setProperty(k, v);
+  el.classList.toggle("bd-frost", spec.frost);
+  el.classList.toggle("bd-vig", spec.props["--bd-vig"] != null);
+}
+
+function backdropAttr(breed) {
+  const spec = computeBackdrop(breed);
+  const style = Object.entries(spec.props).map(([k, v]) => k + ":" + v).join(";");
+  const cls = (spec.frost ? " bd-frost" : "") + (spec.props["--bd-vig"] != null ? " bd-vig" : "");
+  return 'class="' + cls.trim() + '" style="' + style.replace(/"/g, "'") + '"';
+}
+function backdropAttrWith(breed, baseClass) {
+  const spec = computeBackdrop(breed);
+  const style = Object.entries(spec.props).map(([k, v]) => k + ":" + v).join(";");
+  const cls = baseClass + (spec.frost ? " bd-frost" : "") + (spec.props["--bd-vig"] != null ? " bd-vig" : "");
+  return 'class="' + cls + '" style="' + style.replace(/"/g, "'") + '"';
+}
+
+function sanitizeBackdropSettings(s) {
+  if (!BD_BASES.includes(s.bdBase)) s.bdBase = "gradient";
+  s.bdRim = s.bdRim === true;
+  s.bdVignette = s.bdVignette === true;
+  return s;
+}
+
+function renderCoatMixBar() {
+  const bar = document.getElementById("coat-mix-bar");
+  if (!bar) return;
+  bar.hidden = !coatMixActive();
+  bar.querySelectorAll("[data-bd-base]").forEach(btn => {
+    const on = btn.dataset.bdBase === (state.bdBase || "gradient");
+    btn.classList.toggle("active", on);
+    btn.setAttribute("aria-pressed", String(on));
+  });
+  bar.querySelectorAll("[data-bd-layer]").forEach(btn => {
+    const on = btn.dataset.bdLayer === "rim" ? Boolean(state.bdRim) : Boolean(state.bdVignette);
+    btn.classList.toggle("active", on);
+    btn.setAttribute("aria-pressed", String(on));
+  });
+}
+
+function bindCoatMixBar() {
+  const bar = document.getElementById("coat-mix-bar");
+  if (!bar) return;
+  bar.querySelectorAll("[data-bd-base]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.bdBase = btn.dataset.bdBase; saveState(); renderAll();
+    });
+  });
+  bar.querySelectorAll("[data-bd-layer]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      if (btn.dataset.bdLayer === "rim") state.bdRim = !state.bdRim;
+      else state.bdVignette = !state.bdVignette;
+      saveState(); renderAll();
+    });
+  });
+}
+
 async function init() {
   const resp = await fetch("data/breeds.json");
   if (!resp.ok) throw new Error(`Failed to load breeds.json (${resp.status})`);
@@ -1771,6 +1959,7 @@ async function init() {
   bindBracket();
   bindLifestyle();
   bindBackupShare();
+  bindCoatMixBar();
   pickSmartPair();
   renderAll();
 }
