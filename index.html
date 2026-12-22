@@ -279,6 +279,23 @@
             </div>
           </div>
 
+
+          <!-- ===== Lifestyle Presets (addition #4, undoable) ===== -->
+          <div class="filter-block lifestyle-block" id="lifestyle-block">
+            <div class="section-head">
+              <h3>✨ Lifestyle Presets</h3>
+              <button type="button" class="ghost-btn small" id="reset-sliders-btn">Reset Sliders</button>
+            </div>
+            <div class="preset-chips" id="lifestyle-presets">
+              <button type="button" class="chip-btn preset-chip" data-preset="couch">🛋️ Couch Potato</button>
+              <button type="button" class="chip-btn preset-chip" data-preset="trail">🥾 Trail Buddy</button>
+              <button type="button" class="chip-btn preset-chip" data-preset="apartment">🏢 Apartment Low-Shed</button>
+              <button type="button" class="chip-btn preset-chip" data-preset="giant">🐻 Gentle Giant</button>
+              <button type="button" class="chip-btn preset-chip" data-preset="family">👨‍👩‍👧 Family All-Star</button>
+            </div>
+            <p class="muted-note" id="lifestyle-note">Tap a preset to set the sliders and hard filters in one go.</p>
+          </div>
+
           <div class="filter-block">
             <h3>Pool Filters</h3>
             <div class="dual-selects">
@@ -332,6 +349,17 @@
           <div class="shortlist-grid" id="shortlist-grid"></div>
         </div>
       </div>
+
+        <!-- ===== Hidden Gems (addition #4, undoable) ===== -->
+        <section class="hidden-gems" id="hidden-gems">
+          <div class="section-head wrap">
+            <div>
+              <h2>💎 Hidden Gems You Might Love</h2>
+              <p class="muted-note" id="hidden-gems-note">Unrated breeds whose traits are closest to your favorites</p>
+            </div>
+          </div>
+          <div class="gems-strip" id="gems-strip"></div>
+        </section>
     </section>
 
     <!-- ==================== TAB 3: DATA, GRAPHS & RADAR ==================== -->

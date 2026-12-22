@@ -865,6 +865,7 @@ function renderAll() {
   renderScatter(scored);
   renderTable(scored);
   renderBracket();
+  renderLifestyle(scored);
 }
 
 // ==================== WIRING ====================
@@ -1355,6 +1356,182 @@ function bindBracket() {
   document.getElementById("champion-inspect-btn").addEventListener("click", () => { if (bracket && bracket.champion) openBreedModal(bracket.champion); });
 }
 
+
+// ==================== LIFESTYLE PRESETS & HIDDEN GEMS ====================
+FEATURE_REGISTRY.push({
+  id: "lifestyle",
+  title: "Lifestyle Presets & Hidden Gems You Might Love",
+  desc: "Adds one-tap lifestyle preset chips on the Owner Qualities tab and a Hidden Gems strip of unrated breeds whose traits match your favorites.",
+});
+
+const LIFESTYLE_PRESETS = {
+  couch: { label: "Couch Potato", weight: "all", sliders: { shedding: 3, energy: 1, trainability: 3, friendliness: 4, grooming: 2, barking: 2, apartmentFit: 5, lifespan: 4 }, hard: { quiet: true, apartment: true } },
+  trail: { label: "Trail Buddy", weight: "all", sliders: { shedding: 4, energy: 5, trainability: 5, friendliness: 3, grooming: 2, barking: 3, apartmentFit: 1, lifespan: 4 }, hard: { trainable: true } },
+  apartment: { label: "Apartment Low-Shed", weight: "toy-small", sliders: { shedding: 1, energy: 2, trainability: 4, friendliness: 4, grooming: 4, barking: 2, apartmentFit: 5, lifespan: 4 }, hard: { lowShedding: true, apartment: true } },
+  giant: { label: "Gentle Giant", weight: "giant", sliders: { shedding: 4, energy: 2, trainability: 4, friendliness: 5, grooming: 3, barking: 3, apartmentFit: 2, lifespan: 2 }, hard: { family: true } },
+  family: { label: "Family All-Star", weight: "all", sliders: { shedding: 3, energy: 3, trainability: 5, friendliness: 5, grooming: 3, barking: 3, apartmentFit: 3, lifespan: 4 }, hard: { family: true, trainable: true } },
+};
+let activePreset = null;
+
+function applyLifestylePreset(key) {
+  const p = LIFESTYLE_PRESETS[key];
+  if (!p) return;
+  state.sliders = { ...state.sliders, ...p.sliders };
+  state.hardFilters = { ...structuredClone(DEFAULT_STATE.hardFilters), ...p.hard };
+  state.qWeight = p.weight;
+  const sel = document.getElementById("q-weight-select");
+  if (sel) sel.value = p.weight;
+  activePreset = key;
+  syncSliderInputs();
+  const note = document.getElementById("lifestyle-note");
+  if (note) note.textContent = p.label + " preset applied — tweak any slider to make it your own.";
+  saveState();
+  renderAll();
+}
+
+function syncSliderInputs() {
+  for (const def of SLIDER_DEFS) {
+    const el = document.getElementById("sl-" + def.key);
+    if (el) el.value = String(state.sliders[def.key]);
+    const v = document.getElementById("sl-val-" + def.key);
+    if (v) v.textContent = state.sliders[def.key] + "/5";
+  }
+}
+
+function resetSlidersOnly() {
+  state.sliders = structuredClone(DEFAULT_STATE.sliders);
+  activePreset = null;
+  syncSliderInputs();
+  const note = document.getElementById("lifestyle-note");
+  if (note) note.textContent = "Sliders reset to defaults. Tap a preset to set the sliders and hard filters in one go.";
+  saveState();
+  renderAll();
+}
+
+const GEM_TRAITS = ["energy", "trainability", "friendliness", "shedding", "grooming", "barking", "apartmentFit"];
+
+function traitVectorFromBreed(b) {
+  const v = GEM_TRAITS.map(k => (b[k] - 1) / 4);
+  v.push(Math.max(0, Math.min(1, (b.avgLifespan - 7) / 9)));
+  v.push((b.avgWeight - 2) / 160);
+  return v;
+}
+
+function traitVectorFromSliders(s) {
+  // Map preferences to a "target" trait profile
+  return [
+    (s.energy - 1) / 4,
+    0.5 + (s.trainability - 1) / 8,
+    0.5 + (s.friendliness - 1) / 8,
+    (s.shedding - 1) / 4,
+    (s.grooming - 1) / 4,
+    (s.barking - 1) / 4,
+    0.5 + (s.apartmentFit - 1) / 8,
+    0.4 + (s.lifespan - 1) / 6.5,
+    0.3,
+  ];
+}
+
+function computeHiddenGems(scored) {
+  const rated = scored.filter(b => b.votes > 0).sort((a, b) => b.elo - a.elo);
+  let target;
+  let basis;
+  if (rated.length >= 3) {
+    const favs = rated.slice(0, Math.min(5, rated.length));
+    const vecs = favs.map(traitVectorFromBreed);
+    target = vecs[0].map((_, i) => vecs.reduce((sum, v) => sum + v[i], 0) / vecs.length);
+    basis = "Based on the traits of your top " + favs.length + " Appearance favorites";
+  } else {
+    target = traitVectorFromSliders(state.sliders);
+    basis = "Based on your current Owner Qualities sliders (rank 3+ breeds to personalize from your favorites)";
+  }
+  const weights = [1, 1, 1, 1.1, 0.8, 0.8, 1, 0.7, 0.9];
+  const gems = scored
+    .filter(b => b.votes === 0)
+    .map(b => {
+      const v = traitVectorFromBreed(b);
+      const dist = Math.sqrt(v.reduce((sum, x, i) => sum + weights[i] * (x - target[i]) ** 2, 0));
+      return { ...b, similarity: Math.max(0, Math.round((1 - dist / Math.sqrt(weights.reduce((a, w) => a + w, 0))) * 100)) };
+    })
+    .sort((a, b) => b.similarity - a.similarity || b.qualityScore - a.qualityScore)
+    .slice(0, 6);
+  return { gems, basis };
+}
+
+function renderLifestyle(scored) {
+  const block = document.getElementById("lifestyle-block");
+  const gemsSection = document.getElementById("hidden-gems");
+  if (!block || !gemsSection) return;
+  const on = isFeatureOn("lifestyle");
+  block.hidden = !on;
+  gemsSection.hidden = !on;
+  document.querySelectorAll("#lifestyle-presets [data-preset]").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.preset === activePreset);
+  });
+  if (!on) return;
+
+  const { gems, basis } = computeHiddenGems(scored);
+  document.getElementById("hidden-gems-note").textContent = basis + " · only breeds you haven't ranked yet";
+  const strip = document.getElementById("gems-strip");
+  if (!gems.length) {
+    strip.innerHTML = '<p class="muted-note">You have ranked every breed — no hidden gems left to discover! 🐾</p>';
+    return;
+  }
+  strip.innerHTML = gems.map(b =>
+    '<article class="gem-card">' +
+      '<div class="gem-stage" style="background:' + getBackdropStyle(b) + '" data-inspect="' + b.id + '">' +
+        '<img src="' + b.image + '" alt="' + b.name + '" loading="lazy" />' +
+        '<span class="score-badge">💎 ' + b.similarity + '% match</span>' +
+      '</div>' +
+      '<div class="gem-body">' +
+        '<h3 class="short-name">' + b.name + '</h3>' +
+        '<div class="short-sub">' + WEIGHT_LABELS[b.weightClass] + ' · ' + b.group + '</div>' +
+        '<div class="gem-actions">' +
+          '<button type="button" class="ghost-btn small" data-inspect="' + b.id + '">ⓘ Inspect</button>' +
+          '<button type="button" class="primary-btn small" data-gem-matchup="' + b.id + '">⚔️ Matchup Now</button>' +
+        '</div>' +
+      '</div>' +
+    '</article>'
+  ).join("");
+}
+
+function matchupGemNow(id) {
+  const gem = breedById.get(id);
+  if (!gem) return;
+  // Make sure the gem is in the Appearance pool
+  if (state.poolWeight !== "all" && state.poolWeight !== gem.weightClass) state.poolWeight = "all";
+  if (state.poolGroup !== "all" && state.poolGroup !== gem.group) state.poolGroup = "all";
+  document.getElementById("pool-weight-select").value = state.poolWeight;
+  document.getElementById("pool-group-select").value = state.poolGroup;
+  const pool = getMatchupPool().filter(b => b.id !== gem.id);
+  // Opponent: closest Elo among the pool (prefer a rated breed so the gem gets calibrated)
+  pool.sort((a, b) => (Math.abs(getElo(a.id) - getElo(gem.id)) - getVotes(a.id) * 4) - (Math.abs(getElo(b.id) - getElo(gem.id)) - getVotes(b.id) * 4));
+  const opp = pool[0] || null;
+  currentPair = Math.random() < 0.5 ? [gem, opp] : [opp, gem];
+  lastPairKey = opp ? [gem.id, opp.id].sort().join("|") : "";
+  arenaMode = "elo";
+  saveState();
+  switchTab("matchup");
+  renderAll();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function bindLifestyle() {
+  document.querySelectorAll("#lifestyle-presets [data-preset]").forEach(btn => {
+    btn.addEventListener("click", () => applyLifestylePreset(btn.dataset.preset));
+  });
+  document.getElementById("reset-sliders-btn").addEventListener("click", resetSlidersOnly);
+  document.getElementById("gems-strip").addEventListener("click", e => {
+    const t = e.target.closest("[data-gem-matchup]");
+    if (t) { e.stopPropagation(); matchupGemNow(t.dataset.gemMatchup); }
+  });
+  // Moving a slider by hand clears the preset highlight
+  for (const def of SLIDER_DEFS) {
+    const el = document.getElementById("sl-" + def.key);
+    if (el) el.addEventListener("input", () => { activePreset = null; });
+  }
+}
+
 async function init() {
   const resp = await fetch("data/breeds.json");
   if (!resp.ok) throw new Error(`Failed to load breeds.json (${resp.status})`);
@@ -1364,6 +1541,7 @@ async function init() {
   bindEvents();
   bindChangesDrawer();
   bindBracket();
+  bindLifestyle();
   pickSmartPair();
   renderAll();
 }
