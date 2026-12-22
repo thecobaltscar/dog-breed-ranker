@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#0B0B0D" />
   <title>All-Breeds Dog Breed Ranker — Appearance Elo, Owner Qualities &amp; Charts</title>
   <meta name="description" content="Rank all 204 AKC-recognized dog breeds by appearance with Elo either-or matchups, filter by owner qualities, and explore interactive radar, bar, and scatter charts." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐾</text></svg>" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -46,6 +47,14 @@
   <main class="app-main">
     <!-- ==================== TAB 1: APPEARANCE MATCHUP ==================== -->
     <section id="tab-matchup" class="tab-panel active" role="tabpanel" aria-labelledby="tab-btn-matchup">
+      <!-- ===== Knockout Bracket mode (addition #3, undoable) ===== -->
+      <div class="mode-switch-row" id="arena-mode-row">
+        <div class="backdrop-switch mode-switch" role="group" aria-label="Appearance mode">
+          <button type="button" class="switch-btn active" id="mode-elo-btn" data-mode="elo">⚔️ Elo Matchup</button>
+          <button type="button" class="switch-btn" id="mode-bracket-btn" data-mode="bracket">🏆 Knockout Bracket</button>
+        </div>
+      </div>
+
       <div class="arena-toolbar">
         <div class="toolbar-group filters-group">
           <label class="select-wrap" aria-label="Filter by weight class">
@@ -130,14 +139,6 @@
         </article>
       </div>
 
-
-      <!-- ===== Knockout Bracket mode (addition #3, undoable) ===== -->
-      <div class="mode-switch-row" id="arena-mode-row">
-        <div class="backdrop-switch mode-switch" role="group" aria-label="Appearance mode">
-          <button type="button" class="switch-btn active" id="mode-elo-btn" data-mode="elo">⚔️ Elo Matchup</button>
-          <button type="button" class="switch-btn" id="mode-bracket-btn" data-mode="bracket">🏆 Knockout Bracket</button>
-        </div>
-      </div>
 
       <section class="bracket-panel" id="bracket-panel" hidden aria-label="Best in Show Knockout Bracket">
         <div class="bracket-setup" id="bracket-setup">
@@ -448,6 +449,42 @@
               </thead>
               <tbody id="breed-table-body"></tbody>
             </table>
+          </div>
+        </section>
+
+        <!-- ===== Backup & Share (addition #5, undoable) ===== -->
+        <section class="chart-card span-2 backup-share" id="backup-share">
+          <div class="section-head wrap">
+            <div>
+              <h2>💾 Backup &amp; Share</h2>
+              <p class="muted-note">Move your rankings between devices (e.g., Firefox on phone ↔ Firefox on desktop) or share your Top 5 Pack as an image.</p>
+            </div>
+          </div>
+          <div class="backup-grid">
+            <div class="backup-box">
+              <h3>🔄 Export / Import Backup</h3>
+              <p class="muted-note">Backup file includes all Elo ratings, votes, vote history, owner-quality sliders &amp; filters, and your Changes &amp; Undo toggles.</p>
+              <div class="bracket-actions">
+                <button type="button" class="primary-btn" id="export-backup-btn">⬇️ Export Backup (JSON)</button>
+                <label class="ghost-btn file-label" for="import-backup-input">⬆️ Import Backup…</label>
+                <input type="file" id="import-backup-input" accept="application/json,.json" hidden />
+              </div>
+              <p class="muted-note" id="backup-status" role="status"></p>
+            </div>
+            <div class="backup-box">
+              <h3>🖼️ Share My Top 5 Pack Card</h3>
+              <p class="muted-note">Generates a dark, coat-accented card with your top 5 breeds' photos, rank badges, scores, and weight classes.</p>
+              <div class="bracket-actions">
+                <button type="button" class="primary-btn" id="make-top5-btn">✨ Create My Top 5 Pack Card</button>
+              </div>
+              <div class="top5-preview" id="top5-preview" hidden>
+                <img id="top5-preview-img" alt="Preview of My Top 5 Dog Pack card" />
+                <div class="bracket-actions">
+                  <a class="primary-btn" id="top5-download-link" download="my-top-5-dog-pack.png">⬇️ Download PNG</a>
+                </div>
+              </div>
+              <p class="muted-note" id="top5-status" role="status"></p>
+            </div>
           </div>
         </section>
       </div>

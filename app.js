@@ -866,6 +866,7 @@ function renderAll() {
   renderTable(scored);
   renderBracket();
   renderLifestyle(scored);
+  renderBackupShare();
 }
 
 // ==================== WIRING ====================
@@ -1532,6 +1533,233 @@ function bindLifestyle() {
   }
 }
 
+
+// ==================== BACKUP (EXPORT/IMPORT) & TOP 5 PACK CARD ====================
+FEATURE_REGISTRY.push({
+  id: "backup",
+  title: "Cross-Device Backup & Shareable My Top 5 Pack Card",
+  desc: "Adds Export/Import Backup (JSON) to move rankings between devices, plus a downloadable My Top 5 Dog Pack PNG card, on the Data & Radar tab.",
+});
+
+function exportBackup() {
+  const payload = {
+    app: "dog-breed-ranker",
+    version: 2,
+    exportedAt: new Date().toISOString(),
+    state: state,
+    featureFlags: featureFlags,
+    bracket: bracket,
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "dog-breed-ranker-backup.json";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+  document.getElementById("backup-status").textContent = "Backup downloaded as dog-breed-ranker-backup.json 🐾";
+}
+
+function isPlainObject(x) {
+  return x && typeof x === "object" && !Array.isArray(x);
+}
+
+function importBackupFile(file) {
+  const status = document.getElementById("backup-status");
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const parsed = JSON.parse(String(reader.result));
+      const incoming = isPlainObject(parsed) && isPlainObject(parsed.state) ? parsed.state : parsed;
+      if (!isPlainObject(incoming) || !(isPlainObject(incoming.elo) || Array.isArray(incoming.history))) {
+        throw new Error("This doesn't look like a Dog Breed Ranker backup.");
+      }
+      // Keep only known breeds' ids to avoid corrupt data
+      const cleanMap = obj => {
+        const out = {};
+        if (isPlainObject(obj)) for (const [k, v] of Object.entries(obj)) if (breedById.has(k) && typeof v === "number" && isFinite(v)) out[k] = v;
+        return out;
+      };
+      const merged = {
+        ...structuredClone(DEFAULT_STATE),
+        ...incoming,
+        elo: cleanMap(incoming.elo),
+        wins: cleanMap(incoming.wins),
+        losses: cleanMap(incoming.losses),
+        history: Array.isArray(incoming.history) ? incoming.history.filter(h => h && breedById.has(h.winnerId) && breedById.has(h.loserId)) : [],
+        hardFilters: { ...DEFAULT_STATE.hardFilters, ...(isPlainObject(incoming.hardFilters) ? incoming.hardFilters : {}) },
+        sliders: { ...DEFAULT_STATE.sliders, ...(isPlainObject(incoming.sliders) ? incoming.sliders : {}) },
+        tableSort: { ...DEFAULT_STATE.tableSort, ...(isPlainObject(incoming.tableSort) ? incoming.tableSort : {}) },
+        radarIds: Array.isArray(incoming.radarIds) ? incoming.radarIds.filter(id => breedById.has(id)).slice(0, 3) : [],
+      };
+      state = merged;
+      saveState();
+      if (isPlainObject(parsed.featureFlags)) {
+        featureFlags = parsed.featureFlags;
+        saveFeatureFlags();
+      }
+      if (isPlainObject(parsed.bracket) && Array.isArray(parsed.bracket.rounds)) {
+        bracket = parsed.bracket;
+        saveBracket();
+      }
+      document.getElementById("pool-weight-select").value = state.poolWeight;
+      document.getElementById("pool-group-select").value = state.poolGroup;
+      document.getElementById("q-weight-select").value = state.qWeight;
+      document.getElementById("q-group-select").value = state.qGroup;
+      syncSliderInputs();
+      applyFeatureFlags();
+      pickSmartPair();
+      renderAll();
+      const votes = state.history.length;
+      status.textContent = "Backup restored: " + votes + " votes across " + breeds.filter(b => getVotes(b.id) > 0).length + " rated breeds. 🐶";
+    } catch (err) {
+      status.textContent = "Import failed: " + err.message;
+    }
+  };
+  reader.onerror = () => { status.textContent = "Import failed: could not read the file."; };
+  reader.readAsText(file);
+}
+
+function loadImageEl(src) {
+  return new Promise(resolve => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = () => resolve(null);
+    img.src = src;
+  });
+}
+
+function roundRectPath(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+async function makeTop5Card() {
+  const status = document.getElementById("top5-status");
+  status.textContent = "Painting your pack… 🎨";
+  const scored = computeAllScores();
+  const anyRated = scored.some(b => b.votes > 0);
+  const top5 = [...scored]
+    .sort((a, b) => (anyRated ? (b.elo - a.elo) : (b.overallScore - a.overallScore)) || b.overallScore - a.overallScore)
+    .slice(0, 5);
+  const imgs = await Promise.all(top5.map(b => loadImageEl(b.image)));
+
+  const W = 1080, H = 1350;
+  const canvas = document.createElement("canvas");
+  canvas.width = W; canvas.height = H;
+  const ctx = canvas.getContext("2d");
+
+  // Background
+  ctx.fillStyle = "#0B0B0D";
+  ctx.fillRect(0, 0, W, H);
+  const bg = ctx.createRadialGradient(W / 2, 120, 40, W / 2, 400, 900);
+  bg.addColorStop(0, "#2a2114");
+  bg.addColorStop(1, "#0B0B0D");
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, W, H);
+
+  // Title
+  ctx.textAlign = "center";
+  ctx.fillStyle = "#FFD166";
+  ctx.font = "800 72px system-ui, -apple-system, Segoe UI, Roboto, sans-serif";
+  ctx.fillText("🐾 My Top 5 Dog Pack 🐾", W / 2, 120);
+  ctx.fillStyle = "#9BA3B4";
+  ctx.font = "500 30px system-ui, -apple-system, Segoe UI, Roboto, sans-serif";
+  ctx.fillText(anyRated ? "Ranked by my Appearance Elo picks · Dog Breed Ranker" : "Ranked by Overall score (no Appearance votes yet) · Dog Breed Ranker", W / 2, 170);
+
+  const rowH = 200, gap = 18, top = 215, x = 60, w = W - 120;
+  const medals = ["#FFD166", "#D6DCE8", "#E0A46B", "#9BA3B4", "#9BA3B4"];
+  top5.forEach((b, i) => {
+    const y = top + i * (rowH + gap);
+    // Row background tinted with the breed's coat color (kept dark)
+    const coat = b.backdropColor || "#1c1f29";
+    const rg = ctx.createLinearGradient(x, y, x + w, y);
+    rg.addColorStop(0, state.backdrop === "black" ? "#101014" : coat);
+    rg.addColorStop(1, "#14161D");
+    roundRectPath(ctx, x, y, w, rowH, 26);
+    ctx.fillStyle = rg;
+    ctx.fill();
+    ctx.lineWidth = i === 0 ? 4 : 2;
+    ctx.strokeStyle = i === 0 ? "rgba(255, 209, 102, 0.85)" : "rgba(255, 255, 255, 0.10)";
+    ctx.stroke();
+
+    // Photo
+    const px = x + 110, py = y + 16, pw = 250, ph = rowH - 32;
+    const img = imgs[i];
+    if (img) {
+      const scale = Math.min(pw / img.width, ph / img.height);
+      const dw = img.width * scale, dh = img.height * scale;
+      ctx.drawImage(img, px + (pw - dw) / 2, py + (ph - dh) / 2, dw, dh);
+    }
+
+    // Rank badge
+    ctx.beginPath();
+    ctx.arc(x + 58, y + rowH / 2, 40, 0, Math.PI * 2);
+    ctx.fillStyle = "#0B0B0D";
+    ctx.fill();
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = medals[i];
+    ctx.stroke();
+    ctx.fillStyle = medals[i];
+    ctx.font = "800 40px system-ui, -apple-system, Segoe UI, Roboto, sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText(String(i + 1), x + 58, y + rowH / 2 + 14);
+
+    // Text
+    const tx = px + pw + 30;
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#F4F5F7";
+    let fs = 44;
+    ctx.font = "800 " + fs + "px system-ui, -apple-system, Segoe UI, Roboto, sans-serif";
+    while (ctx.measureText(b.name).width > x + w - tx - 30 && fs > 24) {
+      fs -= 2;
+      ctx.font = "800 " + fs + "px system-ui, -apple-system, Segoe UI, Roboto, sans-serif";
+    }
+    ctx.fillText(b.name, tx, y + 78);
+    ctx.fillStyle = "#C5CCE0";
+    ctx.font = "600 30px system-ui, -apple-system, Segoe UI, Roboto, sans-serif";
+    ctx.fillText(WEIGHT_LABELS[b.weightClass] + " · " + b.weightMin + "–" + b.weightMax + " lb · " + b.group, tx, y + 124);
+    ctx.fillStyle = "#FFD166";
+    ctx.font = "700 30px system-ui, -apple-system, Segoe UI, Roboto, sans-serif";
+    ctx.fillText("Elo " + b.elo + "   ·   Overall " + b.overallScore + "   ·   " + b.wins + "W–" + b.losses + "L", tx, y + 166);
+  });
+
+  ctx.textAlign = "center";
+  ctx.fillStyle = "#6F7789";
+  ctx.font = "500 26px system-ui, -apple-system, Segoe UI, Roboto, sans-serif";
+  ctx.fillText("thecobaltscar.github.io/dog-breed-ranker", W / 2, H - 30);
+
+  const url = canvas.toDataURL("image/png");
+  const prev = document.getElementById("top5-preview");
+  document.getElementById("top5-preview-img").src = url;
+  document.getElementById("top5-download-link").href = url;
+  prev.hidden = false;
+  status.textContent = "Your Top 5 Pack card is ready — preview below, then Download PNG. 🐕";
+  return url;
+}
+
+function bindBackupShare() {
+  document.getElementById("export-backup-btn").addEventListener("click", exportBackup);
+  document.getElementById("import-backup-input").addEventListener("change", e => {
+    importBackupFile(e.target.files && e.target.files[0]);
+    e.target.value = "";
+  });
+  document.getElementById("make-top5-btn").addEventListener("click", () => { makeTop5Card().catch(err => { document.getElementById("top5-status").textContent = "Could not create card: " + err.message; }); });
+}
+
+function renderBackupShare() {
+  const el = document.getElementById("backup-share");
+  if (el) el.hidden = !isFeatureOn("backup");
+}
+
 async function init() {
   const resp = await fetch("data/breeds.json");
   if (!resp.ok) throw new Error(`Failed to load breeds.json (${resp.status})`);
@@ -1542,6 +1770,7 @@ async function init() {
   bindChangesDrawer();
   bindBracket();
   bindLifestyle();
+  bindBackupShare();
   pickSmartPair();
   renderAll();
 }

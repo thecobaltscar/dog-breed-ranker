@@ -1516,3 +1516,21 @@ body.feat-off-lifestyle .lifestyle-block, body.feat-off-lifestyle .hidden-gems {
 @media (max-width: 600px) {
   .gems-strip { grid-auto-columns: 62%; }
 }
+
+/* ==================== BACKUP & SHARE ==================== */
+.backup-share[hidden] { display: none !important; }
+body.feat-off-backup .backup-share { display: none !important; }
+.backup-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 10px; }
+.backup-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
+.backup-box h3 { margin: 0 0 6px; font-size: 0.98rem; }
+.file-label { cursor: pointer; display: inline-flex; align-items: center; }
+a.primary-btn { text-decoration: none; display: inline-flex; align-items: center; }
+.top5-preview { margin-top: 10px; }
+.top5-preview[hidden] { display: none; }
+.top5-preview img { width: min(320px, 100%); height: auto; border-radius: 12px; border: 1px solid var(--border); display: block; }
+@media (max-width: 860px) { .backup-grid { grid-template-columns: 1fr; } }
+
+/* Keep wide directory table scrolling inside its card instead of widening the charts grid on phones */
+.charts-grid > * { min-width: 0; }
+.chart-card { min-width: 0; }
+.backup-box, .backup-box p { overflow-wrap: anywhere; }
