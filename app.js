@@ -29,6 +29,7 @@ const DEFAULT_STATE = {
   elo: {},
   wins: {},
   losses: {},
+  dislikes: {},
   history: [],
   backdrop: "coat",
   poolWeight: "all",
@@ -419,9 +420,99 @@ function recordVote(winnerIdx) {
 }
 let pickAnimating = false;
 
+let dislikeToastTimer = null;
+function showDislikeToast(text) {
+  const t = document.getElementById("dislike-toast");
+  if (!t) return;
+  t.textContent = text;
+  t.hidden = false;
+  t.classList.remove("show");
+  void t.offsetWidth;
+  t.classList.add("show");
+  clearTimeout(dislikeToastTimer);
+  dislikeToastTimer = setTimeout(() => { t.hidden = true; t.classList.remove("show"); }, 1400);
+}
+
+// Each breed "loses" to a virtual opponent rated at the current pool's average Elo (K = 32),
+// so a breed sitting at the pool average drops exactly 16 points.
+function dislikeLoss(rating, opponent) {
+  const expected = 1 / (1 + Math.pow(10, (opponent - rating) / 400));
+  return rating - 32 * expected;
+}
+
+function dislikeBoth() {
+  if (!isFeatureOn("dislikeboth")) return;
+  if (pickAnimating) return;
+  if (isFeatureOn("bracket") && typeof arenaMode !== "undefined" && arenaMode === "bracket") return;
+  const [a, b] = currentPair;
+  if (!a || !b) return;
+  if (!state.dislikes || typeof state.dislikes !== "object") state.dislikes = {};
+
+  const pool = getMatchupPool();
+  const basis = pool.length ? pool : breeds;
+  const avg = basis.length ? basis.reduce((sum, x) => sum + getElo(x.id), 0) / basis.length : 1500;
+
+  const ra = getElo(a.id);
+  const rb = getElo(b.id);
+  const na = dislikeLoss(ra, avg);
+  const nb = dislikeLoss(rb, avg);
+
+  state.history.push({
+    type: "dislike-both",
+    winnerId: a.id, // left breed (kept as winnerId/loserId so older backup imports keep the entry)
+    loserId: b.id,
+    prevW: ra,
+    prevL: rb,
+    prevWinsW: state.wins[a.id] || 0,
+    prevWinsL: state.wins[b.id] || 0,
+    prevLossW: state.losses[a.id] || 0,
+    prevLossL: state.losses[b.id] || 0,
+    prevDisW: state.dislikes[a.id] || 0,
+    prevDisL: state.dislikes[b.id] || 0,
+  });
+  if (state.history.length > 500) state.history.shift();
+
+  state.elo[a.id] = na;
+  state.elo[b.id] = nb;
+  state.losses[a.id] = (state.losses[a.id] || 0) + 1;
+  state.losses[b.id] = (state.losses[b.id] || 0) + 1;
+  state.dislikes[a.id] = (state.dislikes[a.id] || 0) + 1;
+  state.dislikes[b.id] = (state.dislikes[b.id] || 0) + 1;
+  saveState();
+
+  showDislikeToast("🙅 Both disliked: " + a.name + " −" + Math.round(ra - na) + " · " + b.name + " −" + Math.round(rb - nb) + " Elo");
+
+  const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const cards = [document.getElementById("card-left"), document.getElementById("card-right")];
+  pickAnimating = true;
+  cards.forEach(c => c && c.classList.add("disliked-both"));
+  renderHeaderStats();
+  setTimeout(() => {
+    cards.forEach(c => c && c.classList.remove("disliked-both"));
+    pickAnimating = false;
+    pickSmartPair();
+    renderAll();
+  }, reduceMotion ? 40 : 220);
+}
+
 function undoLastVote() {
   const last = state.history.pop();
   if (!last) return;
+  if (last.type === "dislike-both") {
+    if (!state.dislikes || typeof state.dislikes !== "object") state.dislikes = {};
+    state.elo[last.winnerId] = last.prevW;
+    state.elo[last.loserId] = last.prevL;
+    state.wins[last.winnerId] = last.prevWinsW ?? (state.wins[last.winnerId] || 0);
+    state.wins[last.loserId] = last.prevWinsL ?? (state.wins[last.loserId] || 0);
+    state.losses[last.winnerId] = last.prevLossW ?? Math.max(0, (state.losses[last.winnerId] || 1) - 1);
+    state.losses[last.loserId] = last.prevLossL ?? Math.max(0, (state.losses[last.loserId] || 1) - 1);
+    state.dislikes[last.winnerId] = last.prevDisW ?? Math.max(0, (state.dislikes[last.winnerId] || 1) - 1);
+    state.dislikes[last.loserId] = last.prevDisL ?? Math.max(0, (state.dislikes[last.loserId] || 1) - 1);
+    saveState();
+    currentPair = [breedById.get(last.winnerId), breedById.get(last.loserId)];
+    renderAll();
+    return;
+  }
   state.elo[last.winnerId] = last.prevW;
   state.elo[last.loserId] = last.prevL;
   state.wins[last.winnerId] = Math.max(0, (state.wins[last.winnerId] || 1) - 1);
@@ -956,13 +1047,15 @@ function bindEvents() {
 
   document.getElementById("undo-btn").addEventListener("click", undoLastVote);
   document.getElementById("skip-btn").addEventListener("click", () => { pickSmartPair(); renderMatchup(); });
+  const dislikeBtn = document.getElementById("dislike-both-btn");
+  if (dislikeBtn) dislikeBtn.addEventListener("click", dislikeBoth);
 
   // Reset confirmation modal
   const resetModal = document.getElementById("reset-modal");
   document.getElementById("reset-btn").addEventListener("click", () => { resetModal.hidden = false; });
   document.getElementById("reset-cancel-btn").addEventListener("click", () => { resetModal.hidden = true; });
   document.getElementById("reset-confirm-btn").addEventListener("click", () => {
-    state.elo = {}; state.wins = {}; state.losses = {}; state.history = [];
+    state.elo = {}; state.wins = {}; state.losses = {}; state.dislikes = {}; state.history = [];
     saveState(); resetModal.hidden = true; pickSmartPair(); renderAll();
   });
 
@@ -1071,6 +1164,7 @@ function bindEvents() {
     else if (e.key === "ArrowRight" || e.key === "2") { e.preventDefault(); recordVote(1); }
     else if (e.key === "s" || e.key === "S" || e.key === "ArrowDown") { e.preventDefault(); pickSmartPair(); renderMatchup(); }
     else if (e.key === "z" || e.key === "Z" || e.key === "Backspace") { e.preventDefault(); undoLastVote(); }
+    else if ((e.key === "d" || e.key === "D") && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); dislikeBoth(); }
   });
 }
 
@@ -1600,6 +1694,7 @@ function importBackupFile(file) {
         elo: cleanMap(incoming.elo),
         wins: cleanMap(incoming.wins),
         losses: cleanMap(incoming.losses),
+        dislikes: cleanMap(incoming.dislikes),
         history: Array.isArray(incoming.history) ? incoming.history.filter(h => h && breedById.has(h.winnerId) && breedById.has(h.loserId)) : [],
         hardFilters: { ...DEFAULT_STATE.hardFilters, ...(isPlainObject(incoming.hardFilters) ? incoming.hardFilters : {}) },
         sliders: { ...DEFAULT_STATE.sliders, ...(isPlainObject(incoming.sliders) ? incoming.sliders : {}) },
@@ -2071,4 +2166,11 @@ async function init() {
 init().catch(err => {
   console.error(err);
   document.getElementById("pool-status-text").textContent = "Error loading breed data: " + err.message;
+});
+
+// ==================== #7 DISLIKE BOTH BREEDS BUTTON ====================
+FEATURE_REGISTRY.push({
+  id: "dislikeboth",
+  title: "Dislike Both Breeds Button",
+  desc: "Adds a Dislike Both button (with the paw-over-the-snout pup photo, keyboard shortcut D) next to Skip. Both breeds on screen take an Elo loss against the current pool's average rating, and the matchup Undo button (Z) restores both breeds and the exact pair. Undo here hides the button and the D shortcut without touching your votes or rankings.",
 });

@@ -1706,3 +1706,89 @@ body.feat-off-stylepanel .style-panel-body { display: block; }
     height: calc(100dvh - 172px);
   }
 }
+
+
+/* ==================== #7 DISLIKE BOTH BREEDS BUTTON ==================== */
+.dislike-both-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 999px;
+  padding: 3px 10px 3px 3px;
+  border-color: rgba(239, 68, 68, 0.35);
+  white-space: nowrap;
+}
+.dislike-both-btn .dislike-pup {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex: 0 0 auto;
+  border: 1.5px solid rgba(252, 165, 165, 0.7);
+  background: #1c1f29;
+}
+.dislike-both-btn .dislike-kbd {
+  font-size: 0.66rem;
+  opacity: 0.6;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0 4px;
+  font-family: inherit;
+}
+.breed-card.disliked-both {
+  animation: dislike-shake 220ms ease-in-out;
+  filter: brightness(0.62) saturate(0.7);
+}
+@keyframes dislike-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+.dislike-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  z-index: 120;
+  max-width: min(92vw, 520px);
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(20, 22, 30, 0.94);
+  border: 1px solid rgba(252, 165, 165, 0.45);
+  color: #FDE2E2;
+  font-size: 0.8rem;
+  font-weight: 650;
+  text-align: center;
+  pointer-events: none;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+}
+.dislike-toast.show { animation: dislike-toast-in 180ms ease-out; }
+@keyframes dislike-toast-in {
+  from { opacity: 0; transform: translate(-50%, 8px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+body.feat-off-dislikeboth .dislike-both-btn { display: none !important; }
+
+@media (orientation: landscape) and (max-height: 560px) {
+  .dislike-both-btn { padding: 2px 8px 2px 2px; gap: 5px; }
+  .dislike-both-btn .dislike-pup { width: 24px; height: 24px; }
+  .dislike-both-btn .dislike-kbd { display: none; }
+  .dislike-toast { bottom: 8px; font-size: 0.74rem; padding: 5px 12px; }
+}
+@media (max-width: 420px) and (orientation: portrait) {
+  .dislike-both-btn .dislike-kbd { display: none; }
+  .dislike-both-btn { padding: 2px 8px 2px 2px; gap: 5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .breed-card.disliked-both { animation: none; }
+  .dislike-toast.show { animation: none; }
+}
+/* Landscape phones: keep the toolbar on one row so both full cards still fit */
+@media (orientation: landscape) and (max-height: 560px) and (max-width: 900px) {
+  .arena-toolbar { gap: 5px; }
+  .toolbar-group { gap: 4px; }
+  .action-btns { gap: 4px; }
+  .dislike-both-btn { padding: 2px 6px 2px 2px; gap: 4px; }
+  .dislike-both-btn .dislike-label { font-size: 0.7rem; }
+  .controls-group .ghost-btn:not(.dislike-both-btn), .controls-group .switch-btn { padding-left: 6px; padding-right: 6px; }
+}
