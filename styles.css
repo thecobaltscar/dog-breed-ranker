@@ -1392,3 +1392,80 @@ body.feat-off-aura .paw-pop { display: none !important; }
   .paw-pop.show { animation: none; opacity: 1; transform: translate(-50%, -50%) scale(1); }
   .breed-card.picked-snappy { animation: none; }
 }
+
+/* ==================== KNOCKOUT BRACKET ==================== */
+.mode-switch-row { display: flex; justify-content: center; margin: 0 0 10px; }
+.mode-switch-row[hidden] { display: none; }
+body.feat-off-bracket .mode-switch-row, body.feat-off-bracket .bracket-panel { display: none !important; }
+.bracket-hidden { display: none !important; }
+.mode-switch .switch-btn { padding: 7px 14px; }
+.bracket-panel { display: flex; flex-direction: column; gap: 12px; }
+.bracket-panel[hidden] { display: none; }
+.bracket-setup, .bracket-tree-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px;
+}
+.bracket-setup[hidden], .bracket-play[hidden], .bracket-champion[hidden], .bracket-tree-wrap[hidden] { display: none; }
+.bracket-options { display: flex; flex-wrap: wrap; gap: 12px 18px; margin: 10px 0; }
+.bracket-opt { display: flex; flex-direction: column; gap: 5px; }
+.bracket-opt .aura-label { padding-left: 2px; }
+.wrap-switch { flex-wrap: wrap; }
+.bracket-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.bracket-actions.center { justify-content: center; }
+.seed-badge {
+  position: absolute; top: 8px; left: 8px; z-index: 2;
+  font-size: 0.7rem; font-weight: 800; padding: 2px 7px; border-radius: 999px;
+  background: rgba(11, 11, 13, 0.78); border: 1px solid rgba(245, 166, 35, 0.5); color: #FFD166;
+}
+.seed-badge[hidden] { display: none; }
+.bracket-champion { display: flex; justify-content: center; }
+.champion-card {
+  width: min(520px, 100%);
+  text-align: center;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(245, 166, 35, 0.22) 0%, rgba(245, 166, 35, 0) 60%),
+    var(--surface);
+  border: 2px solid rgba(255, 209, 102, 0.7);
+  border-radius: 18px;
+  padding: 16px 14px 18px;
+  box-shadow: 0 0 34px rgba(245, 166, 35, 0.22), var(--shadow);
+  position: relative;
+}
+.champion-crown { font-size: 2.2rem; line-height: 1; animation: crown-bob 1.6s ease-in-out infinite; }
+@keyframes crown-bob { 0%, 100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-5px) rotate(4deg); } }
+.champion-kicker { margin: 4px 0 10px; font-weight: 800; color: #FFD166; letter-spacing: 0.03em; }
+.champion-photo {
+  width: min(300px, 80%);
+  aspect-ratio: 4 / 3;
+  margin: 0 auto 10px;
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  padding: 6px;
+  border: 1px solid rgba(255, 209, 102, 0.35);
+}
+.champion-photo img { width: 100%; height: 100%; object-fit: contain; }
+.champion-name { margin: 4px 0 8px; font-size: 1.4rem; }
+.pill-row.center { justify-content: center; }
+.bracket-tree {
+  display: flex; gap: 14px; overflow-x: auto; padding: 6px 2px 10px;
+}
+.btree-col { display: flex; flex-direction: column; justify-content: space-around; gap: 8px; min-width: 170px; flex: 1; }
+.btree-head { font-size: 0.74rem; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; text-align: center; }
+.btree-match { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: var(--surface-2); }
+.btree-match.champ { border-color: rgba(255, 209, 102, 0.6); }
+.btree-team { display: flex; align-items: center; gap: 7px; padding: 5px 7px; font-size: 0.78rem; border-bottom: 1px solid var(--border); }
+.btree-team:last-child { border-bottom: none; }
+.btree-team img { width: 30px; height: 24px; object-fit: contain; border-radius: 5px; flex-shrink: 0; }
+.btree-team span { min-width: 0; overflow-wrap: anywhere; }
+.btree-team i { margin-left: auto; font-style: normal; }
+.btree-team.won { color: #FFD166; font-weight: 700; background: rgba(245, 166, 35, 0.08); }
+.btree-team.lost { opacity: 0.5; }
+@media (prefers-reduced-motion: reduce) { .champion-crown { animation: none; } }
+@media (orientation: landscape) and (max-height: 560px) {
+  .mode-switch-row { margin-bottom: 5px; }
+  .mode-switch .switch-btn { padding: 3px 10px; }
+  .champion-photo { width: 200px; }
+}

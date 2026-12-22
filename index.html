@@ -130,6 +130,125 @@
         </article>
       </div>
 
+
+      <!-- ===== Knockout Bracket mode (addition #3, undoable) ===== -->
+      <div class="mode-switch-row" id="arena-mode-row">
+        <div class="backdrop-switch mode-switch" role="group" aria-label="Appearance mode">
+          <button type="button" class="switch-btn active" id="mode-elo-btn" data-mode="elo">⚔️ Elo Matchup</button>
+          <button type="button" class="switch-btn" id="mode-bracket-btn" data-mode="bracket">🏆 Knockout Bracket</button>
+        </div>
+      </div>
+
+      <section class="bracket-panel" id="bracket-panel" hidden aria-label="Best in Show Knockout Bracket">
+        <div class="bracket-setup" id="bracket-setup">
+          <div class="section-head wrap">
+            <div>
+              <h2>🏆 Best in Show Knockout Bracket</h2>
+              <p class="muted-note">Pick winners head-to-head until one breed is crowned Best in Show. Bracket picks don't change your Elo rankings.</p>
+            </div>
+          </div>
+          <div class="bracket-options">
+            <div class="bracket-opt">
+              <span class="aura-label">Bracket size</span>
+              <div class="backdrop-switch" role="group" aria-label="Bracket size">
+                <button type="button" class="switch-btn active" data-bsize="8">8 Breeds</button>
+                <button type="button" class="switch-btn" data-bsize="16">16 Breeds</button>
+              </div>
+            </div>
+            <div class="bracket-opt">
+              <span class="aura-label">Contenders</span>
+              <div class="backdrop-switch wrap-switch" role="group" aria-label="Bracket contenders source">
+                <button type="button" class="switch-btn active" data-bsource="top">My Top Rated</button>
+                <button type="button" class="switch-btn" data-bsource="random">Random from Current Filter</button>
+                <button type="button" class="switch-btn" data-bsource="weight">Weight Class Showdown</button>
+              </div>
+            </div>
+            <div class="bracket-opt" id="bracket-wc-opt" hidden>
+              <span class="aura-label">Weight class</span>
+              <label class="select-wrap">
+                <select id="bracket-wc-select" aria-label="Weight class for showdown">
+                  <option value="toy-small">Toy &amp; Small (&lt;25 lb)</option>
+                  <option value="medium">Medium (25–55 lb)</option>
+                  <option value="large">Large (55–90 lb)</option>
+                  <option value="giant">Giant (90+ lb)</option>
+                </select>
+              </label>
+            </div>
+          </div>
+          <p class="muted-note" id="bracket-setup-note"></p>
+          <div class="bracket-actions">
+            <button type="button" class="primary-btn" id="bracket-start-btn">🐾 Start Bracket</button>
+            <button type="button" class="ghost-btn" id="bracket-resume-btn" hidden>▶ Resume Current Bracket</button>
+          </div>
+        </div>
+
+        <div class="bracket-play" id="bracket-play" hidden>
+          <div class="matchup-meta">
+            <span id="bracket-round-label">Quarterfinals</span>
+            <span class="kbd-hint">Keys: ← / → or 1 / 2 to advance a breed</span>
+          </div>
+          <div class="matchup-grid bracket-grid" id="bracket-grid">
+            <article class="breed-card" id="bcard-left" tabindex="0" role="button" aria-label="Advance left breed">
+              <div class="photo-stage" id="bstage-left">
+                <span class="seed-badge" id="bseed-left">#1</span>
+                <img id="bimg-left" src="" alt="" decoding="async" />
+                <span class="paw-pop" id="bpaw-left" aria-hidden="true">🐾</span>
+              </div>
+              <div class="card-body">
+                <h2 class="breed-name" id="bname-left">—</h2>
+                <div class="pill-row">
+                  <span class="wc-pill" id="bwc-left">—</span>
+                  <span class="meta-pill" id="belo-left">Elo 1500</span>
+                </div>
+                <button type="button" class="pick-btn" id="bpick-left">Advance 🐾</button>
+              </div>
+            </article>
+            <article class="breed-card" id="bcard-right" tabindex="0" role="button" aria-label="Advance right breed">
+              <div class="photo-stage" id="bstage-right">
+                <span class="seed-badge" id="bseed-right">#2</span>
+                <img id="bimg-right" src="" alt="" decoding="async" />
+                <span class="paw-pop" id="bpaw-right" aria-hidden="true">🐾</span>
+              </div>
+              <div class="card-body">
+                <h2 class="breed-name" id="bname-right">—</h2>
+                <div class="pill-row">
+                  <span class="wc-pill" id="bwc-right">—</span>
+                  <span class="meta-pill" id="belo-right">Elo 1500</span>
+                </div>
+                <button type="button" class="pick-btn" id="bpick-right">Advance 🐾</button>
+              </div>
+            </article>
+          </div>
+          <div class="bracket-actions">
+            <button type="button" class="ghost-btn" id="bracket-tree-toggle-btn">🗺️ View Bracket Tree</button>
+            <button type="button" class="ghost-btn" id="bracket-new-btn">🔄 New Bracket</button>
+          </div>
+        </div>
+
+        <div class="bracket-champion" id="bracket-champion" hidden>
+          <div class="champion-card" id="champion-card">
+            <div class="champion-crown" aria-hidden="true">👑</div>
+            <p class="champion-kicker">🏆 Best in Show Champion 🏆</p>
+            <div class="champion-photo" id="champion-photo"><img id="champion-img" src="" alt="" /></div>
+            <h2 class="champion-name" id="champion-name">—</h2>
+            <div class="pill-row center" id="champion-pills"></div>
+            <div class="bracket-actions center">
+              <button type="button" class="primary-btn" id="champion-inspect-btn">ⓘ Inspect Champion</button>
+              <button type="button" class="ghost-btn" id="champion-tree-btn">🗺️ View Bracket Tree</button>
+              <button type="button" class="ghost-btn" id="champion-new-btn">🔄 Start a New Bracket</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="bracket-tree-wrap" id="bracket-tree-wrap" hidden>
+          <div class="section-head wrap">
+            <h3>🗺️ Bracket Tree</h3>
+            <button type="button" class="ghost-btn small" id="bracket-tree-close-btn">Hide Tree</button>
+          </div>
+          <div class="bracket-tree" id="bracket-tree"></div>
+        </div>
+      </section>
+
       <section class="mini-board-section">
         <div class="section-head">
           <h3>🏆 Current Appearance Leaders (in pool)</h3>

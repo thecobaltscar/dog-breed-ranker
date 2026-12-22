@@ -864,6 +864,7 @@ function renderAll() {
   renderWeightBreakdown(scored);
   renderScatter(scored);
   renderTable(scored);
+  renderBracket();
 }
 
 // ==================== WIRING ====================
@@ -1047,11 +1048,311 @@ function bindEvents() {
       return;
     }
     if (!document.getElementById("tab-matchup").classList.contains("active")) return;
+    if (isFeatureOn("bracket") && arenaMode === "bracket") {
+      const playing = bracket && !bracket.champion && !bracketForceSetup;
+      if (playing && (e.key === "ArrowLeft" || e.key === "1")) { e.preventDefault(); advanceBracket(0); }
+      else if (playing && (e.key === "ArrowRight" || e.key === "2")) { e.preventDefault(); advanceBracket(1); }
+      return;
+    }
     if (e.key === "ArrowLeft" || e.key === "1") { e.preventDefault(); recordVote(0); }
     else if (e.key === "ArrowRight" || e.key === "2") { e.preventDefault(); recordVote(1); }
     else if (e.key === "s" || e.key === "S" || e.key === "ArrowDown") { e.preventDefault(); pickSmartPair(); renderMatchup(); }
     else if (e.key === "z" || e.key === "Z" || e.key === "Backspace") { e.preventDefault(); undoLastVote(); }
   });
+}
+
+
+// ==================== BEST IN SHOW KNOCKOUT BRACKET ====================
+FEATURE_REGISTRY.push({
+  id: "bracket",
+  title: "Best in Show Knockout Bracket Mode",
+  desc: "Adds a Knockout Bracket mode to the Appearance tab: 8 or 16 breeds battle head-to-head through elimination rounds to crown a Best in Show champion.",
+});
+
+const BRACKET_KEY = "dog_breed_ranker_bracket_v1";
+let arenaMode = "elo";
+let bracketSetup = { size: 8, source: "top", weight: "medium" };
+let bracket = loadBracket();
+let bracketShowTree = false;
+let bracketAnimating = false;
+
+function loadBracket() {
+  try {
+    const raw = localStorage.getItem(BRACKET_KEY);
+    const b = raw ? JSON.parse(raw) : null;
+    return b && Array.isArray(b.rounds) ? b : null;
+  } catch {
+    return null;
+  }
+}
+function saveBracket() {
+  try {
+    if (bracket) localStorage.setItem(BRACKET_KEY, JSON.stringify(bracket));
+    else localStorage.removeItem(BRACKET_KEY);
+  } catch {}
+}
+
+function bracketRoundName(teamsInRound, size) {
+  if (teamsInRound === 2) return "Final";
+  if (teamsInRound === 4) return "Semifinals";
+  if (teamsInRound === 8) return "Quarterfinals";
+  if (teamsInRound === 16) return "Round of 16";
+  return "Round of " + teamsInRound;
+}
+
+function shuffleArr(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function bracketContenders() {
+  const n = bracketSetup.size;
+  let pool;
+  if (bracketSetup.source === "top") {
+    pool = [...breeds].sort((a, b) => getElo(b.id) - getElo(a.id) || getVotes(b.id) - getVotes(a.id)).slice(0, n);
+    // Seeded bracket: 1 vs n, etc. Shuffle positions a little by pairing seeds.
+    const seeds = pool.map(b => b.id);
+    const order = n === 8 ? [0, 7, 3, 4, 1, 6, 2, 5] : [0, 15, 7, 8, 3, 12, 4, 11, 1, 14, 6, 9, 2, 13, 5, 10];
+    return { ids: order.map(i => seeds[i]), seeds };
+  }
+  if (bracketSetup.source === "weight") {
+    pool = breeds.filter(b => b.weightClass === bracketSetup.weight);
+  } else {
+    pool = getMatchupPool();
+  }
+  const pick = shuffleArr(pool).slice(0, n);
+  return { ids: pick.map(b => b.id), seeds: null, short: pool.length < n };
+}
+
+function startBracket() {
+  const c = bracketContenders();
+  if (c.ids.length < bracketSetup.size) {
+    document.getElementById("bracket-setup-note").textContent =
+      "Only " + c.ids.length + " breeds available here — need " + bracketSetup.size + ". Try a smaller bracket or a wider filter.";
+    return;
+  }
+  const first = [];
+  for (let i = 0; i < c.ids.length; i += 2) first.push({ a: c.ids[i], b: c.ids[i + 1], winner: null });
+  bracket = {
+    size: bracketSetup.size,
+    source: bracketSetup.source,
+    weight: bracketSetup.weight,
+    seeds: c.seeds,
+    rounds: [first],
+    round: 0,
+    match: 0,
+    champion: null,
+  };
+  bracketShowTree = false;
+  saveBracket();
+  renderBracket();
+}
+
+function bracketSeedOf(id) {
+  if (!bracket || !bracket.seeds) return null;
+  const i = bracket.seeds.indexOf(id);
+  return i >= 0 ? i + 1 : null;
+}
+
+function advanceBracket(side) {
+  if (!bracket || bracket.champion || bracketAnimating) return;
+  const m = bracket.rounds[bracket.round][bracket.match];
+  if (!m) return;
+  m.winner = side === 0 ? m.a : m.b;
+  const finish = () => {
+    const cur = bracket.rounds[bracket.round];
+    bracket.match += 1;
+    if (bracket.match >= cur.length) {
+      if (cur.length === 1) {
+        bracket.champion = cur[0].winner;
+      } else {
+        const next = [];
+        for (let i = 0; i < cur.length; i += 2) next.push({ a: cur[i].winner, b: cur[i + 1].winner, winner: null });
+        bracket.rounds.push(next);
+        bracket.round += 1;
+        bracket.match = 0;
+      }
+    }
+    saveBracket();
+    renderBracket();
+  };
+  if (isFeatureOn("aura")) {
+    bracketAnimating = true;
+    const card = document.getElementById(side === 0 ? "bcard-left" : "bcard-right");
+    const paw = document.getElementById(side === 0 ? "bpaw-left" : "bpaw-right");
+    const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    card.classList.add("picked-snappy");
+    if (paw) paw.classList.add("show");
+    setTimeout(() => {
+      card.classList.remove("picked-snappy");
+      if (paw) paw.classList.remove("show");
+      bracketAnimating = false;
+      finish();
+    }, reduceMotion ? 60 : 180);
+  } else {
+    finish();
+  }
+}
+
+function fillBracketSide(prefix, id) {
+  const b = breedById.get(id);
+  const card = document.getElementById("bcard-" + prefix);
+  if (!b) { card.style.opacity = "0.5"; return; }
+  card.style.opacity = "1";
+  document.getElementById("bstage-" + prefix).style.background = getBackdropStyle(b);
+  const img = document.getElementById("bimg-" + prefix);
+  img.src = b.image;
+  img.alt = b.name;
+  document.getElementById("bname-" + prefix).textContent = b.name;
+  const wcEl = document.getElementById("bwc-" + prefix);
+  wcEl.textContent = WEIGHT_LABELS[b.weightClass] + " · " + b.weightMin + "–" + b.weightMax + " lb";
+  wcEl.className = "wc-pill wc-" + b.weightClass;
+  document.getElementById("belo-" + prefix).textContent = "Elo " + Math.round(getElo(b.id));
+  const seed = bracketSeedOf(id);
+  const seedEl = document.getElementById("bseed-" + prefix);
+  seedEl.hidden = seed === null;
+  seedEl.textContent = seed === null ? "" : "Seed #" + seed;
+}
+
+function renderBracketTree() {
+  const wrap = document.getElementById("bracket-tree-wrap");
+  wrap.hidden = !(bracket && bracketShowTree);
+  if (wrap.hidden) return;
+  const cols = [];
+  const totalRounds = Math.log2(bracket.size);
+  for (let r = 0; r < totalRounds; r++) {
+    const matches = bracket.rounds[r] || [];
+    const count = bracket.size / Math.pow(2, r + 1);
+    const teamsIn = bracket.size / Math.pow(2, r);
+    let html = '<div class="btree-col"><div class="btree-head">' + bracketRoundName(teamsIn) + '</div>';
+    for (let i = 0; i < count; i++) {
+      const m = matches[i];
+      html += '<div class="btree-match">';
+      for (const key of ["a", "b"]) {
+        const id = m ? m[key] : null;
+        const b = id ? breedById.get(id) : null;
+        const won = m && m.winner && m.winner === id;
+        const lost = m && m.winner && m.winner !== id;
+        html += '<div class="btree-team' + (won ? " won" : "") + (lost ? " lost" : "") + '">' +
+          (b ? '<img src="' + b.image + '" alt="" loading="lazy" style="background:' + getBackdropStyle(b) + '" /><span>' + b.name + '</span>' + (won ? '<i>🐾</i>' : '') : '<span class="muted-note">TBD</span>') +
+          '</div>';
+      }
+      html += '</div>';
+    }
+    html += '</div>';
+    cols.push(html);
+  }
+  const champ = bracket.champion ? breedById.get(bracket.champion) : null;
+  cols.push('<div class="btree-col"><div class="btree-head">Champion</div><div class="btree-match champ">' +
+    (champ ? '<div class="btree-team won"><img src="' + champ.image + '" alt="" loading="lazy" style="background:' + getBackdropStyle(champ) + '" /><span>👑 ' + champ.name + '</span></div>' : '<div class="btree-team"><span class="muted-note">TBD</span></div>') +
+    '</div></div>');
+  document.getElementById("bracket-tree").innerHTML = cols.join("");
+}
+
+function renderBracket() {
+  const on = isFeatureOn("bracket");
+  const row = document.getElementById("arena-mode-row");
+  if (!row) return;
+  row.hidden = !on;
+  if (!on) arenaMode = "elo";
+  const inBracket = on && arenaMode === "bracket";
+
+  document.getElementById("mode-elo-btn").classList.toggle("active", !inBracket);
+  document.getElementById("mode-bracket-btn").classList.toggle("active", inBracket);
+  document.getElementById("bracket-panel").hidden = !inBracket;
+
+  // Elo arena pieces
+  const eloPieces = [
+    document.querySelector("#tab-matchup .arena-toolbar .filters-group"),
+    document.querySelector("#tab-matchup .matchup-meta"),
+    document.getElementById("matchup-grid"),
+    document.getElementById("undo-btn"),
+    document.getElementById("skip-btn"),
+  ];
+  eloPieces.forEach(el => { if (el) el.classList.toggle("bracket-hidden", inBracket); });
+
+  if (!inBracket) return;
+
+  const playing = bracket && !bracket.champion;
+  const done = bracket && bracket.champion;
+  const showSetup = !bracket || bracketForceSetup;
+  document.getElementById("bracket-setup").hidden = !showSetup;
+  document.getElementById("bracket-play").hidden = !(playing && !showSetup);
+  document.getElementById("bracket-champion").hidden = !(done && !showSetup);
+
+  // setup controls state
+  document.querySelectorAll("[data-bsize]").forEach(b => b.classList.toggle("active", Number(b.dataset.bsize) === bracketSetup.size));
+  document.querySelectorAll("[data-bsource]").forEach(b => b.classList.toggle("active", b.dataset.bsource === bracketSetup.source));
+  document.getElementById("bracket-wc-opt").hidden = bracketSetup.source !== "weight";
+  document.getElementById("bracket-wc-select").value = bracketSetup.weight;
+  document.getElementById("bracket-resume-btn").hidden = !bracket;
+  document.getElementById("bracket-resume-btn").textContent = bracket && bracket.champion ? "🏆 View Last Champion" : "▶ Resume Current Bracket";
+  if (showSetup) {
+    const note = document.getElementById("bracket-setup-note");
+    if (bracketSetup.source === "random") note.textContent = "Draws from the current Appearance pool filters (weight class & AKC group above).";
+    else if (bracketSetup.source === "top") note.textContent = "Your " + bracketSetup.size + " highest Appearance-Elo breeds, seeded #1 vs #" + bracketSetup.size + ".";
+    else note.textContent = "Random " + bracketSetup.size + " breeds from the " + WEIGHT_LABELS[bracketSetup.weight] + " weight class.";
+  }
+
+  if (playing && !showSetup) {
+    const roundMatches = bracket.rounds[bracket.round];
+    const m = roundMatches[bracket.match];
+    const teamsIn = roundMatches.length * 2;
+    document.getElementById("bracket-round-label").textContent =
+      bracketRoundName(teamsIn) + " · Match " + (bracket.match + 1) + " of " + roundMatches.length;
+    fillBracketSide("left", m.a);
+    fillBracketSide("right", m.b);
+  }
+
+  if (done && !showSetup) {
+    const b = breedById.get(bracket.champion);
+    if (b) {
+      document.getElementById("champion-photo").style.background = getBackdropStyle(b);
+      const img = document.getElementById("champion-img");
+      img.src = b.image; img.alt = b.name;
+      document.getElementById("champion-name").textContent = b.name;
+      document.getElementById("champion-pills").innerHTML =
+        '<span class="wc-pill wc-' + b.weightClass + '">' + WEIGHT_LABELS[b.weightClass] + ' · ' + b.weightMin + '–' + b.weightMax + ' lb</span>' +
+        '<span class="meta-pill">' + b.group + ' Group</span>' +
+        '<span class="meta-pill">Elo ' + Math.round(getElo(b.id)) + '</span>' +
+        '<span class="meta-pill">' + bracket.size + '-breed bracket</span>';
+    }
+  }
+  renderBracketTree();
+}
+let bracketForceSetup = false;
+
+function bindBracket() {
+  document.getElementById("mode-elo-btn").addEventListener("click", () => { arenaMode = "elo"; renderBracket(); });
+  document.getElementById("mode-bracket-btn").addEventListener("click", () => {
+    arenaMode = "bracket";
+    bracketForceSetup = !bracket;
+    renderBracket();
+  });
+  document.querySelectorAll("[data-bsize]").forEach(b => b.addEventListener("click", () => { bracketSetup.size = Number(b.dataset.bsize); renderBracket(); }));
+  document.querySelectorAll("[data-bsource]").forEach(b => b.addEventListener("click", () => { bracketSetup.source = b.dataset.bsource; renderBracket(); }));
+  document.getElementById("bracket-wc-select").addEventListener("change", e => { bracketSetup.weight = e.target.value; renderBracket(); });
+  document.getElementById("bracket-start-btn").addEventListener("click", () => { bracketForceSetup = false; startBracket(); });
+  document.getElementById("bracket-resume-btn").addEventListener("click", () => { bracketForceSetup = false; renderBracket(); });
+  document.getElementById("bcard-left").addEventListener("click", () => advanceBracket(0));
+  document.getElementById("bcard-right").addEventListener("click", () => advanceBracket(1));
+  for (const id of ["bcard-left", "bcard-right"]) {
+    document.getElementById(id).addEventListener("keydown", e => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); advanceBracket(id === "bcard-left" ? 0 : 1); }
+    });
+  }
+  const newBracket = () => { bracketForceSetup = true; bracketShowTree = false; renderBracket(); };
+  document.getElementById("bracket-new-btn").addEventListener("click", newBracket);
+  document.getElementById("champion-new-btn").addEventListener("click", newBracket);
+  const toggleTree = () => { bracketShowTree = !bracketShowTree; renderBracket(); };
+  document.getElementById("bracket-tree-toggle-btn").addEventListener("click", toggleTree);
+  document.getElementById("champion-tree-btn").addEventListener("click", toggleTree);
+  document.getElementById("bracket-tree-close-btn").addEventListener("click", () => { bracketShowTree = false; renderBracket(); });
+  document.getElementById("champion-inspect-btn").addEventListener("click", () => { if (bracket && bracket.champion) openBreedModal(bracket.champion); });
 }
 
 async function init() {
@@ -1062,6 +1363,7 @@ async function init() {
   buildQualitySliders();
   bindEvents();
   bindChangesDrawer();
+  bindBracket();
   pickSmartPair();
   renderAll();
 }
