@@ -1037,6 +1037,7 @@ function openBreedModal(id) {
     </div>
   `).join("");
 
+  renderModalCoats(b);
   document.getElementById("breed-modal").hidden = false;
 }
 
@@ -2272,4 +2273,175 @@ FEATURE_REGISTRY.push({
   id: "tieboth",
   title: "Tie (Love Both) Button",
   desc: "Adds a Tie button (with the snoot-boop puppies photo, keyboard shortcut T) next to Skip and Dislike Both. Both breeds on screen gain Elo as a win against the current pool's average rating (the exact positive mirror of Dislike Both), and the matchup Undo button (Z) restores both breeds and the exact pair. Undo here hides the button and the T shortcut without touching your votes or rankings.",
+});
+
+// ==================== COAT VARIETIES GALLERY IN MORE INFO (addition #9, undoable) ====================
+let activeModalBreedObj = null;
+let activeModalPhotoCoats = [];
+let activeModalCoatIdx = 0;
+
+function coatSwatchStyle(coat) {
+  if (coat.swatch2) {
+    return "background:linear-gradient(135deg, " + coat.swatch + " 50%, " + coat.swatch2 + " 50%)";
+  }
+  return "background:" + (coat.swatch || "#888");
+}
+
+function setModalCoat(idx) {
+  if (!activeModalBreedObj || !activeModalPhotoCoats.length) return;
+  const n = activeModalPhotoCoats.length;
+  activeModalCoatIdx = ((idx % n) + n) % n;
+  const coat = activeModalPhotoCoats[activeModalCoatIdx];
+  const hero = document.getElementById("modal-hero");
+  const img = document.getElementById("modal-img");
+  if (img && coat.image) {
+    img.src = coat.image;
+    img.alt = activeModalBreedObj.name + " — " + coat.label + " coat";
+  }
+  if (hero) {
+    applyBackdrop(hero, {
+      ...activeModalBreedObj,
+      coatColors: coat.coatColors || activeModalBreedObj.coatColors,
+      backdropColor: coat.backdropColor || activeModalBreedObj.backdropColor,
+    });
+  }
+  const cap = document.getElementById("modal-coat-caption");
+  if (cap) {
+    cap.hidden = n <= 1;
+    cap.textContent = coat.label + " · " + (activeModalCoatIdx + 1) + " / " + n;
+  }
+  document.querySelectorAll("#modal-coat-dots .modal-coat-dot").forEach((dot, i) => {
+    dot.classList.toggle("active", i === activeModalCoatIdx);
+    dot.setAttribute("aria-pressed", String(i === activeModalCoatIdx));
+  });
+  document.querySelectorAll("#modal-coats-list button.coat-chip.has-photo").forEach(btn => {
+    const on = Number(btn.dataset.coatPhotoIdx) === activeModalCoatIdx;
+    btn.classList.toggle("active", on);
+    btn.setAttribute("aria-pressed", String(on));
+  });
+}
+
+function renderModalCoats(b) {
+  activeModalBreedObj = b;
+  const section = document.getElementById("modal-coats-section");
+  const list = document.getElementById("modal-coats-list");
+  const hint = document.getElementById("modal-coats-hint");
+  const prevBtn = document.getElementById("modal-coat-prev");
+  const nextBtn = document.getElementById("modal-coat-next");
+  const cap = document.getElementById("modal-coat-caption");
+  const dots = document.getElementById("modal-coat-dots");
+
+  const coats = Array.isArray(b.coatVarieties) ? b.coatVarieties : [];
+  if (!isFeatureOn("coatVarieties") || !coats.length) {
+    activeModalPhotoCoats = [];
+    activeModalCoatIdx = 0;
+    if (section) section.hidden = true;
+    if (prevBtn) prevBtn.hidden = true;
+    if (nextBtn) nextBtn.hidden = true;
+    if (cap) cap.hidden = true;
+    if (dots) dots.hidden = true;
+    applyBackdrop(document.getElementById("modal-hero"), b);
+    const img = document.getElementById("modal-img");
+    if (img) { img.src = b.image; img.alt = b.name; }
+    return;
+  }
+
+  activeModalPhotoCoats = coats.filter(c => Boolean(c.image));
+  const multiPhoto = activeModalPhotoCoats.length > 1;
+  if (prevBtn) prevBtn.hidden = !multiPhoto;
+  if (nextBtn) nextBtn.hidden = !multiPhoto;
+  if (cap) cap.hidden = !multiPhoto;
+  if (dots) {
+    dots.hidden = !multiPhoto;
+    dots.innerHTML = multiPhoto
+      ? activeModalPhotoCoats.map((c, i) =>
+          '<button type="button" class="modal-coat-dot' + (i === 0 ? " active" : "") + '" data-coat-dot="' + i + '" aria-label="Show ' + c.label + ' coat" aria-pressed="' + (i === 0) + '"></button>'
+        ).join("")
+      : "";
+  }
+
+  if (hint) {
+    hint.textContent = multiPhoto
+      ? "Swipe photo or tap a coat with 📷 (" + activeModalPhotoCoats.length + " photos)"
+      : (coats.length === 1 ? "Single signature AKC coat" : "AKC recognized coat colors");
+  }
+
+  let photoIdx = 0;
+  if (list) {
+    list.innerHTML = coats.map(c => {
+      const sw = '<span class="coat-swatch" style="' + coatSwatchStyle(c) + '"></span>';
+      if (c.image && multiPhoto) {
+        const pIdx = photoIdx++;
+        return '<button type="button" class="coat-chip has-photo' + (pIdx === 0 ? " active" : "") + '" data-coat-photo-idx="' + pIdx + '" aria-pressed="' + (pIdx === 0) + '">' + sw + "<span>" + c.label + '</span><span class="coat-photo-badge" aria-hidden="true">📷</span></button>';
+      }
+      if (c.image) photoIdx++;
+      return '<span class="coat-chip">' + sw + "<span>" + c.label + "</span></span>";
+    }).join("");
+  }
+
+  if (section) section.hidden = false;
+  if (multiPhoto) {
+    setModalCoat(0);
+  }
+}
+
+(function bindCoatGalleryControls() {
+  const prevBtn = document.getElementById("modal-coat-prev");
+  const nextBtn = document.getElementById("modal-coat-next");
+  const list = document.getElementById("modal-coats-list");
+  const dots = document.getElementById("modal-coat-dots");
+  const hero = document.getElementById("modal-hero");
+
+  if (prevBtn) prevBtn.addEventListener("click", e => { e.stopPropagation(); setModalCoat(activeModalCoatIdx - 1); });
+  if (nextBtn) nextBtn.addEventListener("click", e => { e.stopPropagation(); setModalCoat(activeModalCoatIdx + 1); });
+  if (list) {
+    list.addEventListener("click", e => {
+      const btn = e.target.closest("[data-coat-photo-idx]");
+      if (btn) setModalCoat(Number(btn.dataset.coatPhotoIdx));
+    });
+  }
+  if (dots) {
+    dots.addEventListener("click", e => {
+      const btn = e.target.closest("[data-coat-dot]");
+      if (btn) setModalCoat(Number(btn.dataset.coatDot));
+    });
+  }
+  if (hero) {
+    let sx = 0, sy = 0, tracking = false;
+    hero.addEventListener("touchstart", e => {
+      if (activeModalPhotoCoats.length <= 1 || e.touches.length !== 1) return;
+      sx = e.touches[0].clientX;
+      sy = e.touches[0].clientY;
+      tracking = true;
+    }, { passive: true });
+    hero.addEventListener("touchend", e => {
+      if (!tracking || activeModalPhotoCoats.length <= 1) return;
+      tracking = false;
+      const t = e.changedTouches[0];
+      if (!t) return;
+      const dx = t.clientX - sx;
+      const dy = t.clientY - sy;
+      if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy)) {
+        setModalCoat(activeModalCoatIdx + (dx < 0 ? 1 : -1));
+      }
+    }, { passive: true });
+  }
+  document.addEventListener("keydown", e => {
+    const modal = document.getElementById("breed-modal");
+    if (!modal || modal.hidden || activeModalPhotoCoats.length <= 1) return;
+    if (e.key === "ArrowLeft") { e.preventDefault(); setModalCoat(activeModalCoatIdx - 1); }
+    else if (e.key === "ArrowRight") { e.preventDefault(); setModalCoat(activeModalCoatIdx + 1); }
+  });
+})();
+
+FEATURE_REGISTRY.push({
+  id: "coatVarieties",
+  title: "Coat Varieties Gallery in More Info (ⓘ)",
+  desc: "Adds a swipeable coat-variety photo carousel (25 popular multi-coat breeds like Labrador Retriever, Golden Retriever, Poodle, French Bulldog, and Great Dane) plus AKC recognized coat color swatches for all 204 breeds inside the ⓘ More Info modal, with live coat-matched backdrop updates. Placed inside ⓘ so swiping never interferes with tapping matchup cards. Undo hides the coat gallery and swatches in ⓘ without touching your votes or rankings.",
+  apply() {
+    const modal = document.getElementById("breed-modal");
+    if (modal && !modal.hidden && activeModalBreedId) {
+      openBreedModal(activeModalBreedId);
+    }
+  },
 });

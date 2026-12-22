@@ -1883,3 +1883,141 @@ body.feat-off-tieboth .tie-both-btn { display: none !important; }
   .tie-both-btn, .dislike-both-btn { padding: 2px 5px 2px 2px; gap: 3px; }
   .tie-both-btn .tie-pup, .dislike-both-btn .dislike-pup { width: 22px; height: 22px; }
 }
+
+
+/* ==================== COAT VARIETIES GALLERY IN MORE INFO (#9) ==================== */
+.modal-hero {
+  position: relative;
+  touch-action: pan-y;
+  user-select: none;
+}
+.modal-coat-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(14, 16, 22, 0.72);
+  color: #fff;
+  font-size: 22px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 3;
+  backdrop-filter: blur(6px);
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+.modal-coat-nav[hidden] { display: none; }
+.modal-coat-nav:hover {
+  background: rgba(255, 255, 255, 0.22);
+  transform: translateY(-50%) scale(1.06);
+}
+.modal-coat-nav.prev { left: 12px; }
+.modal-coat-nav.next { right: 12px; }
+.modal-coat-caption {
+  position: absolute;
+  left: 12px;
+  bottom: 10px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(14, 16, 22, 0.76);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #f3f4f6;
+  font-size: 0.78rem;
+  font-weight: 600;
+  backdrop-filter: blur(6px);
+  z-index: 3;
+}
+.modal-coat-caption[hidden] { display: none; }
+.modal-coat-dots {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: flex;
+  gap: 6px;
+  z-index: 3;
+}
+.modal-coat-dots[hidden] { display: none; }
+.modal-coat-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  background: rgba(14, 16, 22, 0.55);
+  padding: 0;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+.modal-coat-dot.active {
+  background: #fff;
+  transform: scale(1.2);
+}
+.modal-coats-section {
+  margin: 12px 0 14px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+.modal-coats-section[hidden] { display: none; }
+.modal-coats-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.modal-coats-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text, #f3f4f6);
+}
+.modal-coats-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.coat-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: rgba(243, 244, 246, 0.88);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+button.coat-chip.has-photo {
+  cursor: pointer;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.24);
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+}
+button.coat-chip.has-photo:hover {
+  background: rgba(255, 255, 255, 0.18);
+  transform: translateY(-1px);
+}
+button.coat-chip.has-photo.active {
+  background: rgba(245, 158, 11, 0.22);
+  border-color: rgba(245, 158, 11, 0.78);
+  box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.35);
+}
+.coat-swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  flex-shrink: 0;
+}
+.coat-photo-badge {
+  font-size: 0.7rem;
+  opacity: 0.8;
+}

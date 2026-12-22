@@ -527,6 +527,10 @@
       <button type="button" class="modal-close" id="modal-close-btn" aria-label="Close profile">✕</button>
       <div class="modal-hero" id="modal-hero">
         <img id="modal-img" src="" alt="" />
+        <button type="button" class="modal-coat-nav prev" id="modal-coat-prev" aria-label="Previous coat photo" hidden>‹</button>
+        <button type="button" class="modal-coat-nav next" id="modal-coat-next" aria-label="Next coat photo" hidden>›</button>
+        <div class="modal-coat-caption" id="modal-coat-caption" hidden></div>
+        <div class="modal-coat-dots" id="modal-coat-dots" hidden></div>
       </div>
       <div class="modal-body">
         <div class="modal-title-row">
@@ -539,6 +543,13 @@
 
         <div class="modal-pills" id="modal-pills"></div>
         <p class="modal-temperament" id="modal-temperament"></p>
+        <div class="modal-coats-section" id="modal-coats-section" hidden>
+          <div class="modal-coats-head">
+            <span class="modal-coats-title">🎨 Recognized Coat Varieties</span>
+            <span class="muted-note" id="modal-coats-hint"></span>
+          </div>
+          <div class="modal-coats-list" id="modal-coats-list"></div>
+        </div>
         <div class="modal-stats-grid" id="modal-stats-grid"></div>
 
         <div class="modal-footer">

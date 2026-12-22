@@ -24,6 +24,33 @@
     "coatColors": [
       "#3C3C42",
       "#2A2A30"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Black",
+        "swatch": "#25272C"
+      },
+      {
+        "label": "Gray",
+        "swatch": "#7C8088"
+      },
+      {
+        "label": "Silver",
+        "swatch": "#A4A9B2"
+      },
+      {
+        "label": "Red",
+        "swatch": "#A8562E"
+      },
+      {
+        "label": "Black & Tan",
+        "swatch": "#28282D",
+        "swatch2": "#B87A42"
+      },
+      {
+        "label": "Belgian",
+        "swatch": "#5E432C"
+      }
     ]
   },
   {
@@ -52,6 +79,37 @@
       "#D8C9A8",
       "#E8DCC2",
       "#C49A66"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Cream",
+        "swatch": "#EFE5CE"
+      },
+      {
+        "label": "Black",
+        "swatch": "#25272C"
+      },
+      {
+        "label": "Red",
+        "swatch": "#A8562E"
+      },
+      {
+        "label": "Fawn",
+        "swatch": "#D4B382"
+      },
+      {
+        "label": "Blue",
+        "swatch": "#69717D"
+      },
+      {
+        "label": "Brindle",
+        "swatch": "#5C4735"
+      },
+      {
+        "label": "Black & Tan",
+        "swatch": "#28282D",
+        "swatch2": "#B87A42"
+      }
     ]
   },
   {
@@ -79,6 +137,17 @@
     "coatColors": [
       "#C49A66",
       "#3C3C42"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Black & Tan",
+        "swatch": "#28282D",
+        "swatch2": "#B87A42"
+      },
+      {
+        "label": "Grizzle",
+        "swatch": "#75726C"
+      }
     ]
   },
   {
@@ -107,6 +176,43 @@
       "#F1F0EB",
       "#A8562E",
       "#E8DCC2"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Red & White",
+        "swatch": "#B86636",
+        "swatch2": "#F0ECE6",
+        "image": "images/akita.webp",
+        "coatColors": [
+          "#B86636",
+          "#F0ECE6"
+        ],
+        "backdropColor": "#2b1d14"
+      },
+      {
+        "label": "White / Cream",
+        "swatch": "#F2F1EC",
+        "image": "images/coats/akita--white.webp",
+        "coatColors": [
+          "#F2F1EC",
+          "#D4D2CA"
+        ],
+        "backdropColor": "#272729"
+      },
+      {
+        "label": "Brindle",
+        "swatch": "#4A4642",
+        "swatch2": "#8A8278"
+      },
+      {
+        "label": "Pinto",
+        "swatch": "#EFECE6",
+        "swatch2": "#3B3936"
+      },
+      {
+        "label": "Fawn",
+        "swatch": "#D1A974"
+      }
     ]
   },
   {
@@ -135,6 +241,32 @@
       "#9A9DA4",
       "#C4C7CE",
       "#F1F0EB"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Gray & White",
+        "swatch": "#8A8E96",
+        "swatch2": "#F2F1EC"
+      },
+      {
+        "label": "Black & White",
+        "swatch": "#28292E",
+        "swatch2": "#F0F0EE"
+      },
+      {
+        "label": "Red & White",
+        "swatch": "#B56235",
+        "swatch2": "#F2EFE8"
+      },
+      {
+        "label": "Sable & White",
+        "swatch": "#C48446",
+        "swatch2": "#F2EFE8"
+      },
+      {
+        "label": "White",
+        "swatch": "#F2F1EC"
+      }
     ]
   },
   {
@@ -163,6 +295,33 @@
       "#F1F0EB",
       "#3C3C42",
       "#C49A66"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Redtick",
+        "swatch": "#9C5535",
+        "swatch2": "#EFEFEF"
+      },
+      {
+        "label": "Bluetick",
+        "swatch": "#525A68",
+        "swatch2": "#EFEFEF"
+      },
+      {
+        "label": "Tricolor",
+        "swatch": "#2B2B30",
+        "swatch2": "#C48042"
+      },
+      {
+        "label": "Red & White",
+        "swatch": "#B56235",
+        "swatch2": "#F2EFE8"
+      },
+      {
+        "label": "Black & White",
+        "swatch": "#28292E",
+        "swatch2": "#F0F0EE"
+      }
     ]
   },
   {
@@ -190,6 +349,16 @@
     "coatColors": [
       "#F1F0EB",
       "#E3E1D9"
+    ],
+    "coatVarieties": [
+      {
+        "label": "White",
+        "swatch": "#F2F1EC"
+      },
+      {
+        "label": "Biscuit",
+        "swatch": "#DEC496"
+      }
     ]
   },
   {
@@ -218,6 +387,28 @@
       "#F1F0EB",
       "#3C3C42",
       "#C49A66"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Tricolor",
+        "swatch": "#2B2B30",
+        "swatch2": "#C48042"
+      },
+      {
+        "label": "Red & White",
+        "swatch": "#B56235",
+        "swatch2": "#F2EFE8"
+      },
+      {
+        "label": "Lemon & White",
+        "swatch": "#E8D28B",
+        "swatch2": "#F2F1EC"
+      },
+      {
+        "label": "Black & Tan",
+        "swatch": "#28282D",
+        "swatch2": "#B87A42"
+      }
     ]
   },
   {
@@ -245,6 +436,33 @@
     "coatColors": [
       "#767C88",
       "#6A6C74"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Black",
+        "swatch": "#25272C"
+      },
+      {
+        "label": "White",
+        "swatch": "#F2F1EC"
+      },
+      {
+        "label": "Red",
+        "swatch": "#A8562E"
+      },
+      {
+        "label": "Blue",
+        "swatch": "#69717D"
+      },
+      {
+        "label": "Apricot",
+        "swatch": "#D49B62"
+      },
+      {
+        "label": "Spotted",
+        "swatch": "#EFEFEF",
+        "swatch2": "#25272C"
+      }
     ]
   },
   {
@@ -272,6 +490,34 @@
     "coatColors": [
       "#E8DCC2",
       "#E3E1D9"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Fawn & White",
+        "swatch": "#D4B382",
+        "swatch2": "#F2EFE8"
+      },
+      {
+        "label": "Blue",
+        "swatch": "#69717D"
+      },
+      {
+        "label": "Brindle",
+        "swatch": "#5C4735"
+      },
+      {
+        "label": "Black",
+        "swatch": "#25272C"
+      },
+      {
+        "label": "Red",
+        "swatch": "#A8562E"
+      },
+      {
+        "label": "Parti-Color",
+        "swatch": "#EFECE6",
+        "swatch2": "#63412B"
+      }
     ]
   },
   {
@@ -299,6 +545,20 @@
     "coatColors": [
       "#5E3C2A",
       "#6E4230"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Liver",
+        "swatch": "#663B26"
+      },
+      {
+        "label": "Brown",
+        "swatch": "#5E3B25"
+      },
+      {
+        "label": "Chocolate",
+        "swatch": "#5C3A24"
+      }
     ]
   },
   {
@@ -326,6 +586,29 @@
     "coatColors": [
       "#CBAE80",
       "#E8DCC2"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Fawn",
+        "swatch": "#D4B382"
+      },
+      {
+        "label": "Brindle",
+        "swatch": "#5C4735"
+      },
+      {
+        "label": "White",
+        "swatch": "#F2F1EC"
+      },
+      {
+        "label": "Pinto",
+        "swatch": "#EFECE6",
+        "swatch2": "#3B3936"
+      },
+      {
+        "label": "Red",
+        "swatch": "#A8562E"
+      }
     ]
   },
   {
@@ -354,6 +637,16 @@
       "#7E8A98",
       "#6A6C74",
       "#C49A66"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Blue",
+        "swatch": "#69717D"
+      },
+      {
+        "label": "Red",
+        "swatch": "#A8562E"
+      }
     ]
   },
   {
@@ -383,6 +676,41 @@
       "#F1F0EB",
       "#B0683A",
       "#3C3C42"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Blue Merle",
+        "swatch": "#8D949E",
+        "swatch2": "#363A42",
+        "image": "images/australian-shepherd.webp",
+        "coatColors": [
+          "#8D949E",
+          "#363A42",
+          "#C48A52"
+        ],
+        "backdropColor": "#212429"
+      },
+      {
+        "label": "Red Tri",
+        "swatch": "#9E5332",
+        "swatch2": "#EFEAE2",
+        "image": "images/coats/australian-shepherd--red-merle.webp",
+        "coatColors": [
+          "#9E5332",
+          "#EFEAE2"
+        ],
+        "backdropColor": "#2b1d15"
+      },
+      {
+        "label": "Black Tri",
+        "swatch": "#26282E",
+        "swatch2": "#B87A42"
+      },
+      {
+        "label": "Red Merle",
+        "swatch": "#B87A56",
+        "swatch2": "#E8D5C4"
+      }
     ]
   },
   {
@@ -410,6 +738,21 @@
     "coatColors": [
       "#A8562E",
       "#74503A"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Blue & Tan",
+        "swatch": "#636B78",
+        "swatch2": "#B87A42"
+      },
+      {
+        "label": "Red",
+        "swatch": "#A8562E"
+      },
+      {
+        "label": "Fawn",
+        "swatch": "#D4B382"
+      }
     ]
   },
   {
@@ -437,6 +780,32 @@
     "coatColors": [
       "#AC5E36",
       "#C49A66"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Fawn",
+        "swatch": "#D4B382"
+      },
+      {
+        "label": "Red",
+        "swatch": "#A8562E"
+      },
+      {
+        "label": "Brindle",
+        "swatch": "#5C4735"
+      },
+      {
+        "label": "Blue",
+        "swatch": "#69717D"
+      },
+      {
+        "label": "Black",
+        "swatch": "#25272C"
+      },
+      {
+        "label": "Grizzle",
+        "swatch": "#75726C"
+      }
     ]
   },
   {
@@ -464,6 +833,33 @@
     "coatColors": [
       "#3C3C42",
       "#2A2A30"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Black",
+        "swatch": "#25272C"
+      },
+      {
+        "label": "Brown",
+        "swatch": "#5E3B25"
+      },
+      {
+        "label": "Fawn",
+        "swatch": "#D4B382"
+      },
+      {
+        "label": "Gray",
+        "swatch": "#7C8088"
+      },
+      {
+        "label": "White",
+        "swatch": "#F2F1EC"
+      },
+      {
+        "label": "Parti-Color",
+        "swatch": "#EFECE6",
+        "swatch2": "#63412B"
+      }
     ]
   },
   {
@@ -491,6 +887,27 @@
     "coatColors": [
       "#A8562E",
       "#F1F0EB"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Red & White",
+        "swatch": "#B56235",
+        "swatch2": "#F2EFE8"
+      },
+      {
+        "label": "Black & White",
+        "swatch": "#28292E",
+        "swatch2": "#F0F0EE"
+      },
+      {
+        "label": "Tricolor",
+        "swatch": "#2B2B30",
+        "swatch2": "#C48042"
+      },
+      {
+        "label": "Brindle",
+        "swatch": "#5C4735"
+      }
     ]
   },
   {
@@ -519,6 +936,28 @@
       "#F1F0EB",
       "#3C3C42",
       "#C49A66"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Tricolor",
+        "swatch": "#2B2B30",
+        "swatch2": "#C48042"
+      },
+      {
+        "label": "Red & White",
+        "swatch": "#B56235",
+        "swatch2": "#F2EFE8"
+      },
+      {
+        "label": "Lemon & White",
+        "swatch": "#E8D28B",
+        "swatch2": "#F2F1EC"
+      },
+      {
+        "label": "Black & Tan",
+        "swatch": "#28282D",
+        "swatch2": "#B87A42"
+      }
     ]
   },
   {
@@ -547,6 +986,28 @@
       "#F1F0EB",
       "#3C3C42",
       "#C49A66"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Tricolor",
+        "swatch": "#2B2B30",
+        "swatch2": "#C48042"
+      },
+      {
+        "label": "Red & White",
+        "swatch": "#B56235",
+        "swatch2": "#F2EFE8"
+      },
+      {
+        "label": "Lemon & White",
+        "swatch": "#E8D28B",
+        "swatch2": "#F2F1EC"
+      },
+      {
+        "label": "Black & Tan",
+        "swatch": "#28282D",
+        "swatch2": "#B87A42"
+      }
     ]
   },
   {
@@ -574,6 +1035,24 @@
     "coatColors": [
       "#767C88",
       "#9A9DA4"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Black",
+        "swatch": "#25272C"
+      },
+      {
+        "label": "Blue",
+        "swatch": "#69717D"
+      },
+      {
+        "label": "Brown",
+        "swatch": "#5E3B25"
+      },
+      {
+        "label": "Fawn",
+        "swatch": "#D4B382"
+      }
     ]
   },
   {
@@ -601,6 +1080,18 @@
     "coatColors": [
       "#3C3C42",
       "#C49A66"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Black & Rust",
+        "swatch": "#25272C",
+        "swatch2": "#9E562C"
+      },
+      {
+        "label": "Harlequin",
+        "swatch": "#EFEFEF",
+        "swatch2": "#2A2B30"
+      }
     ]
   },
   {
@@ -628,6 +1119,25 @@
     "coatColors": [
       "#9A9DA4",
       "#C4C7CE"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Blue",
+        "swatch": "#69717D"
+      },
+      {
+        "label": "Liver",
+        "swatch": "#663B26"
+      },
+      {
+        "label": "Fawn",
+        "swatch": "#D4B382"
+      },
+      {
+        "label": "Blue & Tan",
+        "swatch": "#636B78",
+        "swatch2": "#B87A42"
+      }
     ]
   },
   {
@@ -651,10 +1161,25 @@
     "temperament": "Affectionate, Alert, Intelligent",
     "origin": "Belgium",
     "image": "images/belgian-laekenois.webp",
-    "backdropColor": "#302d1d",
+    "backdropColor": "#2d281f",
     "coatColors": [
-      "#CBAE80",
-      "#D4BC8C"
+      "#C8A97E",
+      "#8A765A",
+      "#4A4642"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Fawn",
+        "swatch": "#D4B382"
+      },
+      {
+        "label": "Red",
+        "swatch": "#A8562E"
+      },
+      {
+        "label": "Mahogany",
+        "swatch": "#783520"
+      }
     ]
   },
   {
@@ -682,6 +1207,20 @@
     "coatColors": [
       "#CBAE80",
       "#8C5E36"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Fawn",
+        "swatch": "#D4B382"
+      },
+      {
+        "label": "Mahogany",
+        "swatch": "#783520"
+      },
+      {
+        "label": "Red",
+        "swatch": "#A8562E"
+      }
     ]
   },
   {
@@ -705,10 +1244,16 @@
     "temperament": "Bright, Watchful, Serious-Minded",
     "origin": "Belgium",
     "image": "images/belgian-sheepdog.webp",
-    "backdropColor": "#302d1d",
+    "backdropColor": "#191b20",
     "coatColors": [
-      "#CBAE80",
-      "#8C5E36"
+      "#25272C",
+      "#3A3E46"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Black",
+        "swatch": "#25272C"
+      }
     ]
   },
   {
@@ -736,6 +1281,24 @@
     "coatColors": [
       "#9A9DA4",
       "#C4C7CE"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Fawn",
+        "swatch": "#D4B382"
+      },
+      {
+        "label": "Mahogany",
+        "swatch": "#783520"
+      },
+      {
+        "label": "Red",
+        "swatch": "#A8562E"
+      },
+      {
+        "label": "Gray",
+        "swatch": "#7C8088"
+      }
     ]
   },
   {
@@ -763,6 +1326,24 @@
     "coatColors": [
       "#4E3626",
       "#5E3C2A"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Gray",
+        "swatch": "#7C8088"
+      },
+      {
+        "label": "Black",
+        "swatch": "#25272C"
+      },
+      {
+        "label": "Merle",
+        "swatch": "#8D949E"
+      },
+      {
+        "label": "Fawn",
+        "swatch": "#D4B382"
+      }
     ]
   },
   {
@@ -790,6 +1371,16 @@
     "coatColors": [
       "#9A9DA4",
       "#D4BC8C"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Fawn",
+        "swatch": "#D4B382"
+      },
+      {
+        "label": "Brindle",
+        "swatch": "#5C4735"
+      }
     ]
   },
   {
@@ -818,6 +1409,13 @@
       "#3C3C42",
       "#AC5E36",
       "#F1F0EB"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Tricolor",
+        "swatch": "#2B2B30",
+        "swatch2": "#C48042"
+      }
     ]
   },
   {
@@ -845,6 +1443,24 @@
     "coatColors": [
       "#F1F0EB",
       "#E3E1D9"
+    ],
+    "coatVarieties": [
+      {
+        "label": "White",
+        "swatch": "#F2F1EC"
+      },
+      {
+        "label": "Buff",
+        "swatch": "#E2C088"
+      },
+      {
+        "label": "Cream",
+        "swatch": "#EFE5CE"
+      },
+      {
+        "label": "Apricot",
+        "swatch": "#D49B62"
+      }
     ]
   },
   {
@@ -873,6 +1489,18 @@
       "#F1F0EB",
       "#3C3C42",
       "#C49A66"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Tricolor",
+        "swatch": "#2B2B30",
+        "swatch2": "#C48042"
+      },
+      {
+        "label": "Black & Tan",
+        "swatch": "#28282D",
+        "swatch2": "#B87A42"
+      }
     ]
   },
   {
@@ -900,6 +1528,13 @@
     "coatColors": [
       "#3C3C42",
       "#C49A66"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Black & Tan",
+        "swatch": "#28282D",
+        "swatch2": "#B87A42"
+      }
     ]
   },
   {
@@ -927,6 +1562,17 @@
     "coatColors": [
       "#3C3C42",
       "#2A2A30"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Black",
+        "swatch": "#25272C"
+      },
+      {
+        "label": "Salt & Pepper",
+        "swatch": "#7C8088",
+        "swatch2": "#B4B8BF"
+      }
     ]
   },
   {
@@ -954,6 +1600,21 @@
     "coatColors": [
       "#6E4230",
       "#C49A66"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Black & Tan",
+        "swatch": "#28282D",
+        "swatch2": "#B87A42"
+      },
+      {
+        "label": "Liver",
+        "swatch": "#663B26"
+      },
+      {
+        "label": "Red",
+        "swatch": "#A8562E"
+      }
     ]
   },
   {
@@ -983,6 +1644,13 @@
       "#F1F0EB",
       "#3C3C42",
       "#C49A66"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Bluetick",
+        "swatch": "#525A68",
+        "swatch2": "#EFEFEF"
+      }
     ]
   },
   {
@@ -1010,6 +1678,28 @@
     "coatColors": [
       "#4E3626",
       "#74503A"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Fawn",
+        "swatch": "#D4B382"
+      },
+      {
+        "label": "Brindle",
+        "swatch": "#5C4735"
+      },
+      {
+        "label": "Red",
+        "swatch": "#A8562E"
+      },
+      {
+        "label": "Brown",
+        "swatch": "#5E3B25"
+      },
+      {
+        "label": "Black",
+        "swatch": "#25272C"
+      }
     ]
   },
   {
@@ -1037,6 +1727,36 @@
     "coatColors": [
       "#3C3C42",
       "#F1F0EB"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Black & White",
+        "swatch": "#28292E",
+        "swatch2": "#F0F0EE"
+      },
+      {
+        "label": "Red & White",
+        "swatch": "#B56235",
+        "swatch2": "#F2EFE8"
+      },
+      {
+        "label": "Blue Merle",
+        "swatch": "#8D95A2",
+        "swatch2": "#363A42"
+      },
+      {
+        "label": "Tricolor",
+        "swatch": "#2B2B30",
+        "swatch2": "#C48042"
+      },
+      {
+        "label": "Sable",
+        "swatch": "#B87A42"
+      },
+      {
+        "label": "Blue",
+        "swatch": "#69717D"
+      }
     ]
   },
   {
@@ -1064,6 +1784,25 @@
     "coatColors": [
       "#D4BC8C",
       "#9A9DA4"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Grizzle",
+        "swatch": "#75726C"
+      },
+      {
+        "label": "Red",
+        "swatch": "#A8562E"
+      },
+      {
+        "label": "Wheaten",
+        "swatch": "#DFC798"
+      },
+      {
+        "label": "Blue & Tan",
+        "swatch": "#636B78",
+        "swatch2": "#B87A42"
+      }
     ]
   },
   {
@@ -1091,6 +1830,36 @@
     "coatColors": [
       "#F1F0EB",
       "#D8C9A8"
+    ],
+    "coatVarieties": [
+      {
+        "label": "White",
+        "swatch": "#F2F1EC"
+      },
+      {
+        "label": "Black",
+        "swatch": "#25272C"
+      },
+      {
+        "label": "Red",
+        "swatch": "#A8562E"
+      },
+      {
+        "label": "Fawn",
+        "swatch": "#D4B382"
+      },
+      {
+        "label": "Sable",
+        "swatch": "#B87A42"
+      },
+      {
+        "label": "Brindle",
+        "swatch": "#5C4735"
+      },
+      {
+        "label": "Gray",
+        "swatch": "#7C8088"
+      }
     ]
   },
   {
@@ -1118,6 +1887,21 @@
     "coatColors": [
       "#3C3C42",
       "#F1F0EB"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Black & White",
+        "swatch": "#28292E",
+        "swatch2": "#F0F0EE"
+      },
+      {
+        "label": "Brindle",
+        "swatch": "#5C4735"
+      },
+      {
+        "label": "Seal",
+        "swatch": "#3A3634"
+      }
     ]
   },
   {
@@ -1145,6 +1929,29 @@
     "coatColors": [
       "#55565E",
       "#6A6C74"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Black",
+        "swatch": "#25272C"
+      },
+      {
+        "label": "Brindle",
+        "swatch": "#5C4735"
+      },
+      {
+        "label": "Fawn",
+        "swatch": "#D4B382"
+      },
+      {
+        "label": "Gray",
+        "swatch": "#7C8088"
+      },
+      {
+        "label": "Salt & Pepper",
+        "swatch": "#7C8088",
+        "swatch2": "#B4B8BF"
+      }
     ]
   },
   {
@@ -1172,6 +1979,38 @@
     "coatColors": [
       "#CBAE80",
       "#3C3C42"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Fawn",
+        "swatch": "#B87842",
+        "image": "images/boxer.webp",
+        "coatColors": [
+          "#B87842",
+          "#7E4C24"
+        ],
+        "backdropColor": "#2b1e13"
+      },
+      {
+        "label": "Brindle",
+        "swatch": "#5C432D",
+        "image": "images/coats/boxer--brindle.webp",
+        "coatColors": [
+          "#5C432D",
+          "#8A6646"
+        ],
+        "backdropColor": "#241d16"
+      },
+      {
+        "label": "Fawn & White",
+        "swatch": "#C98A50",
+        "swatch2": "#F2F1EC"
+      },
+      {
+        "label": "Brindle & White",
+        "swatch": "#5C432D",
+        "swatch2": "#F2F1EC"
+      }
     ]
   },
   {
@@ -1199,6 +2038,16 @@
     "coatColors": [
       "#6E4230",
       "#5E3C2A"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Liver",
+        "swatch": "#663B26"
+      },
+      {
+        "label": "Chocolate",
+        "swatch": "#5C3A24"
+      }
     ]
   },
   {
@@ -1226,6 +2075,26 @@
     "coatColors": [
       "#F1F0EB",
       "#C8703A"
+    ],
+    "coatVarieties": [
+      {
+        "label": "White & Orange",
+        "swatch": "#F2EFE8",
+        "swatch2": "#D98C45"
+      },
+      {
+        "label": "White & Liver",
+        "swatch": "#F0EDE6",
+        "swatch2": "#663B26"
+      },
+      {
+        "label": "Orange Roan",
+        "swatch": "#C98952"
+      },
+      {
+        "label": "Liver Roan",
+        "swatch": "#78533B"
+      }
     ]
   },
   {
@@ -1253,6 +2122,20 @@
     "coatColors": [
       "#3C3C42",
       "#2A2A30"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Fawn",
+        "swatch": "#D4B382"
+      },
+      {
+        "label": "Black",
+        "swatch": "#25272C"
+      },
+      {
+        "label": "Gray",
+        "swatch": "#7C8088"
+      }
     ]
   },
   {
@@ -1281,6 +2164,26 @@
       "#F1F0EB",
       "#C8703A",
       "#6E4230"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Orange & White",
+        "swatch": "#D98C45",
+        "swatch2": "#F2F1EC"
+      },
+      {
+        "label": "Liver & White",
+        "swatch": "#663B26",
+        "swatch2": "#F2F1EC"
+      },
+      {
+        "label": "Orange Roan",
+        "swatch": "#C98952"
+      },
+      {
+        "label": "Liver Roan",
+        "swatch": "#78533B"
+      }
     ]
   },
   {
@@ -1308,6 +2211,21 @@
     "coatColors": [
       "#A8562E",
       "#AC5E36"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Red",
+        "swatch": "#A8562E"
+      },
+      {
+        "label": "Black",
+        "swatch": "#25272C"
+      },
+      {
+        "label": "Black & Tan",
+        "swatch": "#28282D",
+        "swatch2": "#B87A42"
+      }
     ]
   },
   {
@@ -1335,6 +2253,33 @@
     "coatColors": [
       "#F1F0EB",
       "#E3E1D9"
+    ],
+    "coatVarieties": [
+      {
+        "label": "White",
+        "swatch": "#F2F1EC"
+      },
+      {
+        "label": "Brindle",
+        "swatch": "#5C4735"
+      },
+      {
+        "label": "Red",
+        "swatch": "#A8562E"
+      },
+      {
+        "label": "Fawn",
+        "swatch": "#D4B382"
+      },
+      {
+        "label": "Tricolor",
+        "swatch": "#2B2B30",
+        "swatch2": "#C48042"
+      },
+      {
+        "label": "Black",
+        "swatch": "#25272C"
+      }
     ]
   },
   {
@@ -1362,6 +2307,49 @@
     "coatColors": [
       "#F1F0EB",
       "#CBAE80"
+    ],
+    "coatVarieties": [
+      {
+        "label": "White & Fawn",
+        "swatch": "#EFECE4",
+        "swatch2": "#C9A578",
+        "image": "images/bulldog.webp",
+        "coatColors": [
+          "#EFECE4",
+          "#C9A578"
+        ],
+        "backdropColor": "#292622"
+      },
+      {
+        "label": "Red & Fawn",
+        "swatch": "#B56A3B",
+        "image": "images/coats/bulldog--red-white.webp",
+        "coatColors": [
+          "#B56A3B",
+          "#D9A87E"
+        ],
+        "backdropColor": "#2b1d14"
+      },
+      {
+        "label": "Brindle & White",
+        "swatch": "#5C4735",
+        "swatch2": "#EFECE6",
+        "image": "images/coats/bulldog--brindle.webp",
+        "coatColors": [
+          "#5C4735",
+          "#EFECE6"
+        ],
+        "backdropColor": "#241e19"
+      },
+      {
+        "label": "Fallow",
+        "swatch": "#DFC89E"
+      },
+      {
+        "label": "Piebald",
+        "swatch": "#F0EFEA",
+        "swatch2": "#A86638"
+      }
     ]
   },
   {
@@ -1389,6 +2377,20 @@
     "coatColors": [
       "#CBAE80",
       "#3C3C42"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Fawn",
+        "swatch": "#D4B382"
+      },
+      {
+        "label": "Red",
+        "swatch": "#A8562E"
+      },
+      {
+        "label": "Brindle",
+        "swatch": "#5C4735"
+      }
     ]
   },
   {
@@ -1416,6 +2418,32 @@
     "coatColors": [
       "#9A9DA4",
       "#D4BC8C"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Wheaten",
+        "swatch": "#DFC798"
+      },
+      {
+        "label": "Red",
+        "swatch": "#A8562E"
+      },
+      {
+        "label": "Gray",
+        "swatch": "#7C8088"
+      },
+      {
+        "label": "Brindle",
+        "swatch": "#5C4735"
+      },
+      {
+        "label": "Cream",
+        "swatch": "#EFE5CE"
+      },
+      {
+        "label": "Black",
+        "swatch": "#25272C"
+      }
     ]
   },
   {
@@ -1443,6 +2471,29 @@
     "coatColors": [
       "#E8DCC2",
       "#D4BC8C"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Fawn",
+        "swatch": "#D4B382"
+      },
+      {
+        "label": "Red",
+        "swatch": "#A8562E"
+      },
+      {
+        "label": "Cream",
+        "swatch": "#EFE5CE"
+      },
+      {
+        "label": "Black & White",
+        "swatch": "#28292E",
+        "swatch2": "#F0F0EE"
+      },
+      {
+        "label": "White",
+        "swatch": "#F2F1EC"
+      }
     ]
   },
   {
@@ -1470,6 +2521,28 @@
     "coatColors": [
       "#3C3C42",
       "#2A2A30"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Black",
+        "swatch": "#25272C"
+      },
+      {
+        "label": "Gray",
+        "swatch": "#7C8088"
+      },
+      {
+        "label": "Fawn",
+        "swatch": "#D4B382"
+      },
+      {
+        "label": "Red",
+        "swatch": "#A8562E"
+      },
+      {
+        "label": "Brindle",
+        "swatch": "#5C4735"
+      }
     ]
   },
   {
@@ -1497,6 +2570,32 @@
     "coatColors": [
       "#7E5C3A",
       "#F1F0EB"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Brindle",
+        "swatch": "#5C4735"
+      },
+      {
+        "label": "Red & White",
+        "swatch": "#B56235",
+        "swatch2": "#F2EFE8"
+      },
+      {
+        "label": "Sable & White",
+        "swatch": "#C48446",
+        "swatch2": "#F2EFE8"
+      },
+      {
+        "label": "Blue Merle",
+        "swatch": "#8D95A2",
+        "swatch2": "#363A42"
+      },
+      {
+        "label": "Tricolor",
+        "swatch": "#2B2B30",
+        "swatch2": "#C48042"
+      }
     ]
   },
   {
@@ -1524,6 +2623,27 @@
     "coatColors": [
       "#8E4E2C",
       "#F1F0EB"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Blenheim",
+        "swatch": "#F2EFE8",
+        "swatch2": "#A8562E"
+      },
+      {
+        "label": "Tricolor",
+        "swatch": "#2B2B30",
+        "swatch2": "#C48042"
+      },
+      {
+        "label": "Black & Tan",
+        "swatch": "#28282D",
+        "swatch2": "#B87A42"
+      },
+      {
+        "label": "Ruby",
+        "swatch": "#8F3B20"
+      }
     ]
   },
   {
@@ -1551,6 +2671,20 @@
     "coatColors": [
       "#9A9DA4",
       "#C4C7CE"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Gray",
+        "swatch": "#7C8088"
+      },
+      {
+        "label": "Silver",
+        "swatch": "#A4A9B2"
+      },
+      {
+        "label": "Brown",
+        "swatch": "#5E3B25"
+      }
     ]
   },
   {
@@ -1578,6 +2712,24 @@
     "coatColors": [
       "#74503A",
       "#C49A66"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Brown",
+        "swatch": "#5E3B25"
+      },
+      {
+        "label": "Sedge",
+        "swatch": "#B57848"
+      },
+      {
+        "label": "Deadgrass",
+        "swatch": "#A89878"
+      },
+      {
+        "label": "Dark Brown",
+        "swatch": "#452C1C"
+      }
     ]
   },
   {
@@ -1605,6 +2757,46 @@
     "coatColors": [
       "#CBAE80",
       "#E8DCC2"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Red / Fawn",
+        "swatch": "#BA7E48",
+        "image": "images/chihuahua.webp",
+        "coatColors": [
+          "#BA7E48",
+          "#8C582B"
+        ],
+        "backdropColor": "#2b1f14"
+      },
+      {
+        "label": "Cream / White",
+        "swatch": "#EFE6D4",
+        "image": "images/coats/chihuahua--cream.webp",
+        "coatColors": [
+          "#EFE6D4",
+          "#D1C1A3"
+        ],
+        "backdropColor": "#2a2722"
+      },
+      {
+        "label": "Black",
+        "swatch": "#28282D",
+        "image": "images/coats/chihuahua--black-tan.webp",
+        "coatColors": [
+          "#28282D",
+          "#45474F"
+        ],
+        "backdropColor": "#1b1c20"
+      },
+      {
+        "label": "Chocolate",
+        "swatch": "#5C3A24"
+      },
+      {
+        "label": "Blue",
+        "swatch": "#6E7580"
+      }
     ]
   },
   {
@@ -1632,6 +2824,33 @@
     "coatColors": [
       "#C9A29A",
       "#9A9DA4"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Black",
+        "swatch": "#25272C"
+      },
+      {
+        "label": "White",
+        "swatch": "#F2F1EC"
+      },
+      {
+        "label": "Cream",
+        "swatch": "#EFE5CE"
+      },
+      {
+        "label": "Apricot",
+        "swatch": "#D49B62"
+      },
+      {
+        "label": "Blue",
+        "swatch": "#69717D"
+      },
+      {
+        "label": "Spotted",
+        "swatch": "#EFEFEF",
+        "swatch2": "#25272C"
+      }
     ]
   },
   {
@@ -1659,6 +2878,32 @@
     "coatColors": [
       "#CBAE80",
       "#C49A66"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Red",
+        "swatch": "#A8562E"
+      },
+      {
+        "label": "Fawn",
+        "swatch": "#D4B382"
+      },
+      {
+        "label": "Black",
+        "swatch": "#25272C"
+      },
+      {
+        "label": "Cream",
+        "swatch": "#EFE5CE"
+      },
+      {
+        "label": "Blue",
+        "swatch": "#69717D"
+      },
+      {
+        "label": "Chocolate",
+        "swatch": "#5C3A24"
+      }
     ]
   },
   {
@@ -1686,6 +2931,16 @@
     "coatColors": [
       "#9A9DA4",
       "#C4C7CE"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Fawn",
+        "swatch": "#D4B382"
+      },
+      {
+        "label": "Tan",
+        "swatch": "#C49558"
+      }
     ]
   },
   {
@@ -1713,11 +2968,45 @@
     "coatColors": [
       "#A8562E",
       "#AC5E36"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Red",
+        "swatch": "#C47D3E",
+        "image": "images/chow-chow.webp",
+        "coatColors": [
+          "#C47D3E",
+          "#E6B478"
+        ],
+        "backdropColor": "#2d1f12"
+      },
+      {
+        "label": "Cream",
+        "swatch": "#F0E5CE",
+        "image": "images/coats/chow-chow--cream.webp",
+        "coatColors": [
+          "#F0E5CE",
+          "#D4C29E"
+        ],
+        "backdropColor": "#2b2822"
+      },
+      {
+        "label": "Black",
+        "swatch": "#24262B"
+      },
+      {
+        "label": "Blue",
+        "swatch": "#69717D"
+      },
+      {
+        "label": "Cinnamon",
+        "swatch": "#B8845A"
+      }
     ]
   },
   {
     "id": "cirneco-delletna",
-    "name": "Cirneco dell’Etna",
+    "name": "Cirneco dell\u2019Etna",
     "group": "Hound",
     "weightMin": 17,
     "weightMax": 26,
@@ -1740,6 +3029,20 @@
     "coatColors": [
       "#C49A66",
       "#AC5E36"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Tan",
+        "swatch": "#C49558"
+      },
+      {
+        "label": "Fawn",
+        "swatch": "#D4B382"
+      },
+      {
+        "label": "Chestnut",
+        "swatch": "#8A4628"
+      }
     ]
   },
   {
@@ -1767,6 +3070,18 @@
     "coatColors": [
       "#F1F0EB",
       "#E2D2A0"
+    ],
+    "coatVarieties": [
+      {
+        "label": "White & Orange",
+        "swatch": "#F2EFE8",
+        "swatch2": "#D98C45"
+      },
+      {
+        "label": "Lemon & White",
+        "swatch": "#E8D28B",
+        "swatch2": "#F2F1EC"
+      }
     ]
   },
   {
@@ -1794,6 +3109,48 @@
     "coatColors": [
       "#D8BE8E",
       "#C49A4A"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Parti-Color",
+        "swatch": "#EFEAE0",
+        "swatch2": "#A66A3E",
+        "image": "images/cocker-spaniel.webp",
+        "coatColors": [
+          "#EFEAE0",
+          "#A66A3E"
+        ],
+        "backdropColor": "#29231d"
+      },
+      {
+        "label": "Black",
+        "swatch": "#24262B",
+        "image": "images/coats/cocker-spaniel--black.webp",
+        "coatColors": [
+          "#24262B",
+          "#3C404A"
+        ],
+        "backdropColor": "#191b20"
+      },
+      {
+        "label": "Buff / Golden",
+        "swatch": "#E2C088",
+        "image": "images/coats/cocker-spaniel--buff.webp",
+        "coatColors": [
+          "#E2C088",
+          "#C49958"
+        ],
+        "backdropColor": "#2e2619"
+      },
+      {
+        "label": "Chocolate / Brown",
+        "swatch": "#5E3B25"
+      },
+      {
+        "label": "Black & Tan",
+        "swatch": "#26282E",
+        "swatch2": "#B87A42"
+      }
     ]
   },
   {
@@ -1821,6 +3178,27 @@
     "coatColors": [
       "#8C5E36",
       "#F1F0EB"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Sable & White",
+        "swatch": "#C48446",
+        "swatch2": "#F2EFE8"
+      },
+      {
+        "label": "Tricolor",
+        "swatch": "#2B2B30",
+        "swatch2": "#C48042"
+      },
+      {
+        "label": "Blue Merle",
+        "swatch": "#8D95A2",
+        "swatch2": "#363A42"
+      },
+      {
+        "label": "White",
+        "swatch": "#F2F1EC"
+      }
     ]
   },
   {
@@ -1848,6 +3226,22 @@
     "coatColors": [
       "#F1F0EB",
       "#E3E1D9"
+    ],
+    "coatVarieties": [
+      {
+        "label": "White",
+        "swatch": "#F2F1EC"
+      },
+      {
+        "label": "White & Black",
+        "swatch": "#EFEFEF",
+        "swatch2": "#28292E"
+      },
+      {
+        "label": "White & Tan",
+        "swatch": "#F2EFE8",
+        "swatch2": "#C49558"
+      }
     ]
   },
   {
@@ -1875,6 +3269,16 @@
     "coatColors": [
       "#3C3C42",
       "#2A2A30"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Black",
+        "swatch": "#25272C"
+      },
+      {
+        "label": "Liver",
+        "swatch": "#663B26"
+      }
     ]
   },
   {
@@ -1902,6 +3306,49 @@
     "coatColors": [
       "#A8562E",
       "#AC5E36"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Red",
+        "swatch": "#A8562E",
+        "image": "images/dachshund.webp",
+        "coatColors": [
+          "#A8562E",
+          "#7A3B1D"
+        ],
+        "backdropColor": "#2c1b12"
+      },
+      {
+        "label": "Black & Tan",
+        "swatch": "#28282D",
+        "swatch2": "#A86C3B",
+        "image": "images/coats/dachshund--black-tan.webp",
+        "coatColors": [
+          "#28282D",
+          "#A86C3B"
+        ],
+        "backdropColor": "#1d1b1a"
+      },
+      {
+        "label": "Chocolate & Tan",
+        "swatch": "#5E3A26",
+        "swatch2": "#9E6B43",
+        "image": "images/coats/dachshund--chocolate.webp",
+        "coatColors": [
+          "#5E3A26",
+          "#9E6B43"
+        ],
+        "backdropColor": "#261b14"
+      },
+      {
+        "label": "Cream",
+        "swatch": "#EFE2C4"
+      },
+      {
+        "label": "Dapple",
+        "swatch": "#7D7670",
+        "swatch2": "#C9B9A6"
+      }
     ]
   },
   {
@@ -1929,6 +3376,17 @@
     "coatColors": [
       "#F1F0EB",
       "#3C3C42"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Spotted",
+        "swatch": "#EFEFEF",
+        "swatch2": "#25272C"
+      },
+      {
+        "label": "Liver",
+        "swatch": "#663B26"
+      }
     ]
   },
   {
@@ -1956,6 +3414,16 @@
     "coatColors": [
       "#C4C7CE",
       "#D8C9A8"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Pepper",
+        "swatch": "#6B6E75"
+      },
+      {
+        "label": "Mustard",
+        "swatch": "#C9A15C"
+      }
     ]
   },
   {
@@ -1983,6 +3451,40 @@
     "coatColors": [
       "#CBAE80",
       "#C49A66"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Black & Rust",
+        "swatch": "#25272C",
+        "swatch2": "#9E562C",
+        "image": "images/doberman-pinscher.webp",
+        "coatColors": [
+          "#25272C",
+          "#9E562C"
+        ],
+        "backdropColor": "#1b1a1c"
+      },
+      {
+        "label": "Red & Rust",
+        "swatch": "#8C4728",
+        "swatch2": "#B86E42",
+        "image": "images/coats/doberman-pinscher--red-rust.webp",
+        "coatColors": [
+          "#8C4728",
+          "#B86E42"
+        ],
+        "backdropColor": "#2a1912"
+      },
+      {
+        "label": "Blue & Rust",
+        "swatch": "#636B78",
+        "swatch2": "#A8683C"
+      },
+      {
+        "label": "Fawn (Isabella) & Rust",
+        "swatch": "#B89B78",
+        "swatch2": "#C48A54"
+      }
     ]
   },
   {
@@ -2010,6 +3512,12 @@
     "coatColors": [
       "#F1F0EB",
       "#E3E1D9"
+    ],
+    "coatVarieties": [
+      {
+        "label": "White",
+        "swatch": "#F2F1EC"
+      }
     ]
   },
   {
@@ -2037,6 +3545,20 @@
     "coatColors": [
       "#7C4028",
       "#AC5E36"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Fawn",
+        "swatch": "#D4B382"
+      },
+      {
+        "label": "Mahogany",
+        "swatch": "#783520"
+      },
+      {
+        "label": "Red",
+        "swatch": "#A8562E"
+      }
     ]
   },
   {
@@ -2064,6 +3586,33 @@
     "coatColors": [
       "#3C3C42",
       "#C49A66"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Black",
+        "swatch": "#25272C"
+      },
+      {
+        "label": "Blue Roan",
+        "swatch": "#707885"
+      },
+      {
+        "label": "Liver Roan",
+        "swatch": "#78533B"
+      },
+      {
+        "label": "Red",
+        "swatch": "#A8562E"
+      },
+      {
+        "label": "Golden",
+        "swatch": "#D9A84E"
+      },
+      {
+        "label": "Parti-Color",
+        "swatch": "#EFECE6",
+        "swatch2": "#63412B"
+      }
     ]
   },
   {
@@ -2092,6 +3641,23 @@
       "#F1F0EB",
       "#3C3C42",
       "#C49A66"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Tricolor",
+        "swatch": "#2B2B30",
+        "swatch2": "#C48042"
+      },
+      {
+        "label": "Red & White",
+        "swatch": "#B56235",
+        "swatch2": "#F2EFE8"
+      },
+      {
+        "label": "Lemon & White",
+        "swatch": "#E8D28B",
+        "swatch2": "#F2F1EC"
+      }
     ]
   },
   {
@@ -2119,6 +3685,25 @@
     "coatColors": [
       "#F1F0EB",
       "#7E8A98"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Blue Belton",
+        "swatch": "#8D949E"
+      },
+      {
+        "label": "Orange Belton",
+        "swatch": "#D99B58"
+      },
+      {
+        "label": "Liver Belton",
+        "swatch": "#78533B"
+      },
+      {
+        "label": "Tricolor",
+        "swatch": "#2B2B30",
+        "swatch2": "#C48042"
+      }
     ]
   },
   {
@@ -2146,6 +3731,23 @@
     "coatColors": [
       "#6E4230",
       "#F1F0EB"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Liver & White",
+        "swatch": "#663B26",
+        "swatch2": "#F2F1EC"
+      },
+      {
+        "label": "Black & White",
+        "swatch": "#28292E",
+        "swatch2": "#F0F0EE"
+      },
+      {
+        "label": "Tricolor",
+        "swatch": "#2B2B30",
+        "swatch2": "#C48042"
+      }
     ]
   },
   {
@@ -2173,6 +3775,27 @@
     "coatColors": [
       "#3C3C42",
       "#C49A66"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Blenheim",
+        "swatch": "#F2EFE8",
+        "swatch2": "#A8562E"
+      },
+      {
+        "label": "Prince Charles",
+        "swatch": "#2A2B30",
+        "swatch2": "#F2EFE8"
+      },
+      {
+        "label": "Black & Tan",
+        "swatch": "#28282D",
+        "swatch2": "#B87A42"
+      },
+      {
+        "label": "Ruby",
+        "swatch": "#8F3B20"
+      }
     ]
   },
   {
@@ -2201,6 +3824,13 @@
       "#3C3C42",
       "#C49A66",
       "#F1F0EB"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Tricolor",
+        "swatch": "#2B2B30",
+        "swatch2": "#C48042"
+      }
     ]
   },
   {
@@ -2228,6 +3858,24 @@
     "coatColors": [
       "#6E4230",
       "#5E3C2A"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Black",
+        "swatch": "#25272C"
+      },
+      {
+        "label": "Liver",
+        "swatch": "#663B26"
+      },
+      {
+        "label": "Blue Roan",
+        "swatch": "#707885"
+      },
+      {
+        "label": "Liver Roan",
+        "swatch": "#78533B"
+      }
     ]
   },
   {
@@ -2255,6 +3903,33 @@
     "coatColors": [
       "#3C3C42",
       "#C49A66"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Black & Tan",
+        "swatch": "#28282D",
+        "swatch2": "#B87A42"
+      },
+      {
+        "label": "Brown",
+        "swatch": "#5E3B25"
+      },
+      {
+        "label": "Cream",
+        "swatch": "#EFE5CE"
+      },
+      {
+        "label": "Sable",
+        "swatch": "#B87A42"
+      },
+      {
+        "label": "Red",
+        "swatch": "#A8562E"
+      },
+      {
+        "label": "Wolf Gray",
+        "swatch": "#7D8085"
+      }
     ]
   },
   {
@@ -2282,6 +3957,16 @@
     "coatColors": [
       "#AC5E36",
       "#C49A4A"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Red",
+        "swatch": "#A8562E"
+      },
+      {
+        "label": "Golden",
+        "swatch": "#D9A84E"
+      }
     ]
   },
   {
@@ -2309,6 +3994,16 @@
     "coatColors": [
       "#3C3C42",
       "#2A2A30"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Black",
+        "swatch": "#25272C"
+      },
+      {
+        "label": "Liver",
+        "swatch": "#663B26"
+      }
     ]
   },
   {
@@ -2336,6 +4031,47 @@
     "coatColors": [
       "#3C3C42",
       "#55565E"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Brindle",
+        "swatch": "#4A433C",
+        "image": "images/french-bulldog.webp",
+        "coatColors": [
+          "#4A433C",
+          "#786A5B"
+        ],
+        "backdropColor": "#22201d"
+      },
+      {
+        "label": "Fawn",
+        "swatch": "#D4B382",
+        "image": "images/coats/french-bulldog--fawn.webp",
+        "coatColors": [
+          "#D4B382",
+          "#A88759"
+        ],
+        "backdropColor": "#2b2419"
+      },
+      {
+        "label": "Pied (White & Brindle)",
+        "swatch": "#EFECE6",
+        "swatch2": "#3B3938",
+        "image": "images/coats/french-bulldog--pied.webp",
+        "coatColors": [
+          "#EFECE6",
+          "#3B3938"
+        ],
+        "backdropColor": "#252528"
+      },
+      {
+        "label": "Cream",
+        "swatch": "#EFE6D4"
+      },
+      {
+        "label": "White",
+        "swatch": "#F4F3EE"
+      }
     ]
   },
   {
@@ -2363,6 +4099,26 @@
     "coatColors": [
       "#3C3C42",
       "#AC5E36"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Red",
+        "swatch": "#A8562E"
+      },
+      {
+        "label": "Black & Tan",
+        "swatch": "#28282D",
+        "swatch2": "#B87A42"
+      },
+      {
+        "label": "Fawn",
+        "swatch": "#D4B382"
+      },
+      {
+        "label": "Blue & Tan",
+        "swatch": "#636B78",
+        "swatch2": "#B87A42"
+      }
     ]
   },
   {
@@ -2390,6 +4146,30 @@
     "coatColors": [
       "#3C3C42",
       "#C49A66"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Black & Tan",
+        "swatch": "#28282D",
+        "swatch2": "#B87A42"
+      },
+      {
+        "label": "Sable",
+        "swatch": "#B87A42"
+      },
+      {
+        "label": "Black",
+        "swatch": "#25272C"
+      },
+      {
+        "label": "Bi-Black",
+        "swatch": "#25272C",
+        "swatch2": "#F0F0EE"
+      },
+      {
+        "label": "Gray",
+        "swatch": "#7C8088"
+      }
     ]
   },
   {
@@ -2417,6 +4197,26 @@
     "coatColors": [
       "#6E4230",
       "#F1F0EB"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Liver & White",
+        "swatch": "#663B26",
+        "swatch2": "#F2F1EC"
+      },
+      {
+        "label": "Liver",
+        "swatch": "#663B26"
+      },
+      {
+        "label": "Black & White",
+        "swatch": "#28292E",
+        "swatch2": "#F0F0EE"
+      },
+      {
+        "label": "Liver Roan",
+        "swatch": "#78533B"
+      }
     ]
   },
   {
@@ -2444,6 +4244,21 @@
     "coatColors": [
       "#6E4230",
       "#F1F0EB"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Liver & White",
+        "swatch": "#663B26",
+        "swatch2": "#F2F1EC"
+      },
+      {
+        "label": "Liver Roan",
+        "swatch": "#78533B"
+      },
+      {
+        "label": "Liver",
+        "swatch": "#663B26"
+      }
     ]
   },
   {
@@ -2471,6 +4286,17 @@
     "coatColors": [
       "#3C3C42",
       "#2A2A30"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Black",
+        "swatch": "#25272C"
+      },
+      {
+        "label": "Salt & Pepper",
+        "swatch": "#7C8088",
+        "swatch2": "#B4B8BF"
+      }
     ]
   },
   {
@@ -2498,6 +4324,20 @@
     "coatColors": [
       "#D4BC8C",
       "#9A9DA4"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Wheaten",
+        "swatch": "#DFC798"
+      },
+      {
+        "label": "Brindle",
+        "swatch": "#5C4735"
+      },
+      {
+        "label": "Blue",
+        "swatch": "#69717D"
+      }
     ]
   },
   {
@@ -2525,6 +4365,38 @@
     "coatColors": [
       "#C89A52",
       "#9E7432"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Golden",
+        "swatch": "#E2C37E",
+        "image": "images/golden-retriever.webp",
+        "coatColors": [
+          "#E2C37E",
+          "#C9A152"
+        ],
+        "backdropColor": "#2e281a"
+      },
+      {
+        "label": "Dark Golden",
+        "swatch": "#B87A35",
+        "image": "images/coats/golden-retriever--dark-golden.webp",
+        "coatColors": [
+          "#B87A35",
+          "#945B22"
+        ],
+        "backdropColor": "#2c1e12"
+      },
+      {
+        "label": "Light / Cream",
+        "swatch": "#F2E9D5",
+        "image": "images/coats/golden-retriever--cream.webp",
+        "coatColors": [
+          "#F2E9D5",
+          "#D8CCB2"
+        ],
+        "backdropColor": "#2b2924"
+      }
     ]
   },
   {
@@ -2552,11 +4424,18 @@
     "coatColors": [
       "#3C3C42",
       "#C49A66"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Black & Tan",
+        "swatch": "#28282D",
+        "swatch2": "#B87A42"
+      }
     ]
   },
   {
     "id": "grand-basset-griffon-vendeen",
-    "name": "Grand Basset Griffon Vendéen",
+    "name": "Grand Basset Griffon Vend\u00e9en",
     "group": "Hound",
     "weightMin": 40,
     "weightMax": 45,
@@ -2580,6 +4459,27 @@
       "#F1F0EB",
       "#3C3C42",
       "#C49A66"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Tricolor",
+        "swatch": "#2B2B30",
+        "swatch2": "#C48042"
+      },
+      {
+        "label": "White & Orange",
+        "swatch": "#F2EFE8",
+        "swatch2": "#D98C45"
+      },
+      {
+        "label": "White & Black",
+        "swatch": "#EFEFEF",
+        "swatch2": "#28292E"
+      },
+      {
+        "label": "Grizzle",
+        "swatch": "#75726C"
+      }
     ]
   },
   {
@@ -2607,6 +4507,51 @@
     "coatColors": [
       "#CBAE80",
       "#C49A66"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Fawn",
+        "swatch": "#D1AF7D",
+        "image": "images/great-dane.webp",
+        "coatColors": [
+          "#D1AF7D",
+          "#3E3831"
+        ],
+        "backdropColor": "#2b241a"
+      },
+      {
+        "label": "Black / Mantle",
+        "swatch": "#25272C",
+        "image": "images/coats/great-dane--black.webp",
+        "coatColors": [
+          "#25272C",
+          "#424650"
+        ],
+        "backdropColor": "#191b20"
+      },
+      {
+        "label": "Harlequin",
+        "swatch": "#EFEFEF",
+        "swatch2": "#2A2B30",
+        "image": "images/coats/great-dane--harlequin.webp",
+        "coatColors": [
+          "#EFEFEF",
+          "#2A2B30"
+        ],
+        "backdropColor": "#242529"
+      },
+      {
+        "label": "Blue",
+        "swatch": "#69717D"
+      },
+      {
+        "label": "Brindle",
+        "swatch": "#6E5538"
+      },
+      {
+        "label": "Merle",
+        "swatch": "#8D949E"
+      }
     ]
   },
   {
@@ -2634,6 +4579,20 @@
     "coatColors": [
       "#F1F0EB",
       "#E3E1D9"
+    ],
+    "coatVarieties": [
+      {
+        "label": "White",
+        "swatch": "#F2F1EC"
+      },
+      {
+        "label": "Gray",
+        "swatch": "#7C8088"
+      },
+      {
+        "label": "Tan",
+        "swatch": "#C49558"
+      }
     ]
   },
   {
@@ -2662,6 +4621,13 @@
       "#3C3C42",
       "#AC5E36",
       "#F1F0EB"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Tricolor",
+        "swatch": "#2B2B30",
+        "swatch2": "#C48042"
+      }
     ]
   },
   {
@@ -2689,6 +4655,37 @@
     "coatColors": [
       "#F1F0EB",
       "#E8DCC2"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Brindle",
+        "swatch": "#5C4735"
+      },
+      {
+        "label": "Fawn",
+        "swatch": "#D4B382"
+      },
+      {
+        "label": "Black",
+        "swatch": "#25272C"
+      },
+      {
+        "label": "White",
+        "swatch": "#F2F1EC"
+      },
+      {
+        "label": "Blue",
+        "swatch": "#69717D"
+      },
+      {
+        "label": "Red",
+        "swatch": "#A8562E"
+      },
+      {
+        "label": "Parti-Color",
+        "swatch": "#EFECE6",
+        "swatch2": "#63412B"
+      }
     ]
   },
   {
@@ -2717,6 +4714,23 @@
       "#F1F0EB",
       "#3C3C42",
       "#C49A66"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Tricolor",
+        "swatch": "#2B2B30",
+        "swatch2": "#C48042"
+      },
+      {
+        "label": "Red & White",
+        "swatch": "#B56235",
+        "swatch2": "#F2EFE8"
+      },
+      {
+        "label": "Lemon & White",
+        "swatch": "#E8D28B",
+        "swatch2": "#F2F1EC"
+      }
     ]
   },
   {
@@ -2744,6 +4758,45 @@
     "coatColors": [
       "#D9A86A",
       "#C89A52"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Gold / Red",
+        "swatch": "#D99B58",
+        "image": "images/havanese.webp",
+        "coatColors": [
+          "#D99B58",
+          "#F0C892"
+        ],
+        "backdropColor": "#2e2215"
+      },
+      {
+        "label": "White",
+        "swatch": "#F2F0EA",
+        "image": "images/coats/havanese--white.webp",
+        "coatColors": [
+          "#F2F0EA",
+          "#D8D4CA"
+        ],
+        "backdropColor": "#272726"
+      },
+      {
+        "label": "Black",
+        "swatch": "#26282E"
+      },
+      {
+        "label": "Chocolate",
+        "swatch": "#63412B"
+      },
+      {
+        "label": "Silver",
+        "swatch": "#9FA4AE"
+      },
+      {
+        "label": "Parti-Color",
+        "swatch": "#F2F0EA",
+        "swatch2": "#5E432C"
+      }
     ]
   },
   {
@@ -2771,6 +4824,21 @@
     "coatColors": [
       "#C49A66",
       "#E8DCC2"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Red & White",
+        "swatch": "#B56235",
+        "swatch2": "#F2EFE8"
+      },
+      {
+        "label": "Red",
+        "swatch": "#A8562E"
+      },
+      {
+        "label": "White",
+        "swatch": "#F2F1EC"
+      }
     ]
   },
   {
@@ -2799,6 +4867,29 @@
       "#C49A66",
       "#E8DCC2",
       "#F1F0EB"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Fawn",
+        "swatch": "#D4B382"
+      },
+      {
+        "label": "Red",
+        "swatch": "#A8562E"
+      },
+      {
+        "label": "Cream",
+        "swatch": "#EFE5CE"
+      },
+      {
+        "label": "Black & Tan",
+        "swatch": "#28282D",
+        "swatch2": "#B87A42"
+      },
+      {
+        "label": "Chocolate",
+        "swatch": "#5C3A24"
+      }
     ]
   },
   {
@@ -2826,6 +4917,13 @@
     "coatColors": [
       "#F1F0EB",
       "#A8562E"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Red & White",
+        "swatch": "#B56235",
+        "swatch2": "#F2EFE8"
+      }
     ]
   },
   {
@@ -2853,6 +4951,20 @@
     "coatColors": [
       "#7C4028",
       "#A8562E"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Mahogany",
+        "swatch": "#783520"
+      },
+      {
+        "label": "Chestnut",
+        "swatch": "#8A4628"
+      },
+      {
+        "label": "Red",
+        "swatch": "#A8562E"
+      }
     ]
   },
   {
@@ -2880,6 +4992,16 @@
     "coatColors": [
       "#A8562E",
       "#AC5E36"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Red",
+        "swatch": "#A8562E"
+      },
+      {
+        "label": "Wheaten",
+        "swatch": "#DFC798"
+      }
     ]
   },
   {
@@ -2907,6 +5029,12 @@
     "coatColors": [
       "#6E4230",
       "#5E3C2A"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Liver",
+        "swatch": "#663B26"
+      }
     ]
   },
   {
@@ -2934,6 +5062,36 @@
     "coatColors": [
       "#9A9DA4",
       "#6A6C74"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Gray",
+        "swatch": "#7C8088"
+      },
+      {
+        "label": "Brindle",
+        "swatch": "#5C4735"
+      },
+      {
+        "label": "Red",
+        "swatch": "#A8562E"
+      },
+      {
+        "label": "Black",
+        "swatch": "#25272C"
+      },
+      {
+        "label": "White",
+        "swatch": "#F2F1EC"
+      },
+      {
+        "label": "Fawn",
+        "swatch": "#D4B382"
+      },
+      {
+        "label": "Wheaten",
+        "swatch": "#DFC798"
+      }
     ]
   },
   {
@@ -2961,6 +5119,41 @@
     "coatColors": [
       "#CBAE80",
       "#C49A66"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Blue / Gray",
+        "swatch": "#6E737D",
+        "image": "images/italian-greyhound.webp",
+        "coatColors": [
+          "#6E737D",
+          "#9A9FA8"
+        ],
+        "backdropColor": "#212328"
+      },
+      {
+        "label": "Black & White",
+        "swatch": "#2A2C32",
+        "swatch2": "#EAEAEA",
+        "image": "images/coats/italian-greyhound--black.webp",
+        "coatColors": [
+          "#2A2C32",
+          "#EAEAEA"
+        ],
+        "backdropColor": "#1c1d22"
+      },
+      {
+        "label": "Fawn",
+        "swatch": "#C99A64"
+      },
+      {
+        "label": "Red",
+        "swatch": "#A85E36"
+      },
+      {
+        "label": "Seal",
+        "swatch": "#3D3834"
+      }
     ]
   },
   {
@@ -2988,6 +5181,23 @@
     "coatColors": [
       "#F1F0EB",
       "#3C3C42"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Black & White",
+        "swatch": "#28292E",
+        "swatch2": "#F0F0EE"
+      },
+      {
+        "label": "Red & White",
+        "swatch": "#B56235",
+        "swatch2": "#F2EFE8"
+      },
+      {
+        "label": "Tricolor",
+        "swatch": "#2B2B30",
+        "swatch2": "#C48042"
+      }
     ]
   },
   {
@@ -3016,6 +5226,20 @@
       "#C4C7CE",
       "#55565E",
       "#E8DCC2"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Gray",
+        "swatch": "#7C8088"
+      },
+      {
+        "label": "Silver",
+        "swatch": "#A4A9B2"
+      },
+      {
+        "label": "Black",
+        "swatch": "#25272C"
+      }
     ]
   },
   {
@@ -3043,6 +5267,16 @@
     "coatColors": [
       "#9A9DA4",
       "#C4C7CE"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Blue",
+        "swatch": "#69717D"
+      },
+      {
+        "label": "Silver",
+        "swatch": "#A4A9B2"
+      }
     ]
   },
   {
@@ -3070,6 +5304,12 @@
     "coatColors": [
       "#E8DCC2",
       "#D4BC8C"
+    ],
+    "coatVarieties": [
+      {
+        "label": "White",
+        "swatch": "#F2F1EC"
+      }
     ]
   },
   {
@@ -3097,6 +5337,12 @@
     "coatColors": [
       "#F1F0EB",
       "#E3E1D9"
+    ],
+    "coatVarieties": [
+      {
+        "label": "White",
+        "swatch": "#F2F1EC"
+      }
     ]
   },
   {
@@ -3124,6 +5370,38 @@
     "coatColors": [
       "#E2D2A0",
       "#D8BE8E"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Yellow",
+        "swatch": "#E6CF9B",
+        "image": "images/labrador-retriever.webp",
+        "coatColors": [
+          "#E6CF9B",
+          "#D1B376"
+        ],
+        "backdropColor": "#2f2a1d"
+      },
+      {
+        "label": "Black",
+        "swatch": "#25272C",
+        "image": "images/coats/labrador-retriever--black.webp",
+        "coatColors": [
+          "#25272C",
+          "#3D414A"
+        ],
+        "backdropColor": "#191b20"
+      },
+      {
+        "label": "Chocolate",
+        "swatch": "#5C3A24",
+        "image": "images/coats/labrador-retriever--chocolate.webp",
+        "coatColors": [
+          "#5C3A24",
+          "#7D5236"
+        ],
+        "backdropColor": "#281c14"
+      }
     ]
   },
   {
@@ -3151,6 +5429,29 @@
     "coatColors": [
       "#74503A",
       "#5E3C2A"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Brown",
+        "swatch": "#5E3B25"
+      },
+      {
+        "label": "White",
+        "swatch": "#F2F1EC"
+      },
+      {
+        "label": "Orange",
+        "swatch": "#D98C45"
+      },
+      {
+        "label": "Brown & White",
+        "swatch": "#5E3B25",
+        "swatch2": "#F2EFE8"
+      },
+      {
+        "label": "Orange Roan",
+        "swatch": "#C98952"
+      }
     ]
   },
   {
@@ -3178,6 +5479,33 @@
     "coatColors": [
       "#D4BC8C",
       "#C49A66"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Black & Tan",
+        "swatch": "#28282D",
+        "swatch2": "#B87A42"
+      },
+      {
+        "label": "Red",
+        "swatch": "#A8562E"
+      },
+      {
+        "label": "Wheaten",
+        "swatch": "#DFC798"
+      },
+      {
+        "label": "Black",
+        "swatch": "#25272C"
+      },
+      {
+        "label": "Blue",
+        "swatch": "#69717D"
+      },
+      {
+        "label": "Liver",
+        "swatch": "#663B26"
+      }
     ]
   },
   {
@@ -3205,6 +5533,17 @@
     "coatColors": [
       "#3C3C42",
       "#C49A66"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Black & Tan",
+        "swatch": "#28282D",
+        "swatch2": "#B87A42"
+      },
+      {
+        "label": "Liver",
+        "swatch": "#663B26"
+      }
     ]
   },
   {
@@ -3232,6 +5571,24 @@
     "coatColors": [
       "#C49A4A",
       "#8C5E36"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Golden",
+        "swatch": "#D9A84E"
+      },
+      {
+        "label": "Red",
+        "swatch": "#A8562E"
+      },
+      {
+        "label": "Mahogany",
+        "swatch": "#783520"
+      },
+      {
+        "label": "Fawn",
+        "swatch": "#D4B382"
+      }
     ]
   },
   {
@@ -3259,11 +5616,38 @@
     "coatColors": [
       "#C89A52",
       "#C49A4A"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Golden",
+        "swatch": "#D9A84E"
+      },
+      {
+        "label": "Cream",
+        "swatch": "#EFE5CE"
+      },
+      {
+        "label": "Black",
+        "swatch": "#25272C"
+      },
+      {
+        "label": "White",
+        "swatch": "#F2F1EC"
+      },
+      {
+        "label": "Grizzle",
+        "swatch": "#75726C"
+      },
+      {
+        "label": "Parti-Color",
+        "swatch": "#EFECE6",
+        "swatch2": "#63412B"
+      }
     ]
   },
   {
     "id": "lowchen",
-    "name": "Löwchen",
+    "name": "L\u00f6wchen",
     "group": "Non-Sporting",
     "weightMin": 10,
     "weightMax": 15,
@@ -3286,6 +5670,33 @@
     "coatColors": [
       "#74503A",
       "#5E3C2A"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Black",
+        "swatch": "#25272C"
+      },
+      {
+        "label": "Cream",
+        "swatch": "#EFE5CE"
+      },
+      {
+        "label": "Silver",
+        "swatch": "#A4A9B2"
+      },
+      {
+        "label": "Red",
+        "swatch": "#A8562E"
+      },
+      {
+        "label": "Chocolate",
+        "swatch": "#5C3A24"
+      },
+      {
+        "label": "Parti-Color",
+        "swatch": "#EFECE6",
+        "swatch2": "#63412B"
+      }
     ]
   },
   {
@@ -3313,6 +5724,12 @@
     "coatColors": [
       "#F1F0EB",
       "#E3E1D9"
+    ],
+    "coatVarieties": [
+      {
+        "label": "White",
+        "swatch": "#F2F1EC"
+      }
     ]
   },
   {
@@ -3340,6 +5757,13 @@
     "coatColors": [
       "#3C3C42",
       "#C49A66"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Black & Tan",
+        "swatch": "#28282D",
+        "swatch2": "#B87A42"
+      }
     ]
   },
   {
@@ -3367,6 +5791,13 @@
     "coatColors": [
       "#3C3C42",
       "#C49A66"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Black & Tan",
+        "swatch": "#28282D",
+        "swatch2": "#B87A42"
+      }
     ]
   },
   {
@@ -3394,6 +5825,20 @@
     "coatColors": [
       "#CBAE80",
       "#3C3C42"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Fawn",
+        "swatch": "#D4B382"
+      },
+      {
+        "label": "Apricot",
+        "swatch": "#D49B62"
+      },
+      {
+        "label": "Brindle",
+        "swatch": "#5C4735"
+      }
     ]
   },
   {
@@ -3423,6 +5868,31 @@
       "#8E96A2",
       "#B0683A",
       "#F1F0EB"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Blue Merle",
+        "swatch": "#8D95A2",
+        "swatch2": "#363A42"
+      },
+      {
+        "label": "Red Merle",
+        "swatch": "#B87A56",
+        "swatch2": "#E8D5C4"
+      },
+      {
+        "label": "Black",
+        "swatch": "#25272C"
+      },
+      {
+        "label": "Red",
+        "swatch": "#A8562E"
+      },
+      {
+        "label": "Tricolor",
+        "swatch": "#2B2B30",
+        "swatch2": "#C48042"
+      }
     ]
   },
   {
@@ -3450,6 +5920,33 @@
     "coatColors": [
       "#F1F0EB",
       "#E3E1D9"
+    ],
+    "coatVarieties": [
+      {
+        "label": "White",
+        "swatch": "#F2F1EC"
+      },
+      {
+        "label": "Brindle",
+        "swatch": "#5C4735"
+      },
+      {
+        "label": "Red",
+        "swatch": "#A8562E"
+      },
+      {
+        "label": "Fawn",
+        "swatch": "#D4B382"
+      },
+      {
+        "label": "Tricolor",
+        "swatch": "#2B2B30",
+        "swatch2": "#C48042"
+      },
+      {
+        "label": "Black",
+        "swatch": "#25272C"
+      }
     ]
   },
   {
@@ -3477,6 +5974,25 @@
     "coatColors": [
       "#74503A",
       "#C49A66"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Red",
+        "swatch": "#A8562E"
+      },
+      {
+        "label": "Stag Red",
+        "swatch": "#9E532E"
+      },
+      {
+        "label": "Black & Rust",
+        "swatch": "#25272C",
+        "swatch2": "#9E562C"
+      },
+      {
+        "label": "Chocolate",
+        "swatch": "#5C3A24"
+      }
     ]
   },
   {
@@ -3504,6 +6020,44 @@
     "coatColors": [
       "#B9BCC2",
       "#C4C7CE"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Salt & Pepper",
+        "swatch": "#7C8088",
+        "swatch2": "#B4B8BF",
+        "image": "images/miniature-schnauzer.webp",
+        "coatColors": [
+          "#7C8088",
+          "#B4B8BF"
+        ],
+        "backdropColor": "#222429"
+      },
+      {
+        "label": "Black",
+        "swatch": "#25272C",
+        "image": "images/coats/miniature-schnauzer--black.webp",
+        "coatColors": [
+          "#25272C",
+          "#424650"
+        ],
+        "backdropColor": "#191b20"
+      },
+      {
+        "label": "White",
+        "swatch": "#F0EFEA",
+        "image": "images/coats/miniature-schnauzer--white.webp",
+        "coatColors": [
+          "#F0EFEA",
+          "#CFD0D4"
+        ],
+        "backdropColor": "#26272b"
+      },
+      {
+        "label": "Black & Silver",
+        "swatch": "#2A2B30",
+        "swatch2": "#B8BCC4"
+      }
     ]
   },
   {
@@ -3531,6 +6085,33 @@
     "coatColors": [
       "#3C3C42",
       "#2A2A30"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Black",
+        "swatch": "#25272C"
+      },
+      {
+        "label": "White",
+        "swatch": "#F2F1EC"
+      },
+      {
+        "label": "Fawn",
+        "swatch": "#D4B382"
+      },
+      {
+        "label": "Brown",
+        "swatch": "#5E3B25"
+      },
+      {
+        "label": "Gray",
+        "swatch": "#7C8088"
+      },
+      {
+        "label": "Blue Merle",
+        "swatch": "#8D95A2",
+        "swatch2": "#363A42"
+      }
     ]
   },
   {
@@ -3558,6 +6139,24 @@
     "coatColors": [
       "#9A9DA4",
       "#8C94A0"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Gray",
+        "swatch": "#7C8088"
+      },
+      {
+        "label": "Black",
+        "swatch": "#25272C"
+      },
+      {
+        "label": "Mahogany",
+        "swatch": "#783520"
+      },
+      {
+        "label": "Fawn",
+        "swatch": "#D4B382"
+      }
     ]
   },
   {
@@ -3585,6 +6184,18 @@
     "coatColors": [
       "#F1F0EB",
       "#A8562E"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Orange & White",
+        "swatch": "#D98C45",
+        "swatch2": "#F2F1EC"
+      },
+      {
+        "label": "Red & White",
+        "swatch": "#B56235",
+        "swatch2": "#F2EFE8"
+      }
     ]
   },
   {
@@ -3612,6 +6223,37 @@
     "coatColors": [
       "#74503A",
       "#5E3C2A"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Brown",
+        "swatch": "#593B27",
+        "image": "images/newfoundland.webp",
+        "coatColors": [
+          "#593B27",
+          "#7A543A"
+        ],
+        "backdropColor": "#251b14"
+      },
+      {
+        "label": "Black",
+        "swatch": "#23252A",
+        "image": "images/coats/newfoundland--black.webp",
+        "coatColors": [
+          "#23252A",
+          "#3B3E47"
+        ],
+        "backdropColor": "#181a1f"
+      },
+      {
+        "label": "Landseer (White & Black)",
+        "swatch": "#EFEFEF",
+        "swatch2": "#2A2C32"
+      },
+      {
+        "label": "Gray",
+        "swatch": "#6E737C"
+      }
     ]
   },
   {
@@ -3639,6 +6281,25 @@
     "coatColors": [
       "#A8562E",
       "#D4BC8C"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Red",
+        "swatch": "#A8562E"
+      },
+      {
+        "label": "Wheaten",
+        "swatch": "#DFC798"
+      },
+      {
+        "label": "Black & Tan",
+        "swatch": "#28282D",
+        "swatch2": "#B87A42"
+      },
+      {
+        "label": "Grizzle",
+        "swatch": "#75726C"
+      }
     ]
   },
   {
@@ -3666,6 +6327,16 @@
     "coatColors": [
       "#D4BC8C",
       "#E8DCC2"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Wheaten",
+        "swatch": "#DFC798"
+      },
+      {
+        "label": "Black",
+        "swatch": "#25272C"
+      }
     ]
   },
   {
@@ -3694,6 +6365,16 @@
       "#9A9DA4",
       "#C4C7CE",
       "#3C3C42"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Gray",
+        "swatch": "#7C8088"
+      },
+      {
+        "label": "Silver",
+        "swatch": "#A4A9B2"
+      }
     ]
   },
   {
@@ -3721,6 +6402,24 @@
     "coatColors": [
       "#9A9DA4",
       "#D4BC8C"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Red",
+        "swatch": "#A8562E"
+      },
+      {
+        "label": "Fawn",
+        "swatch": "#D4B382"
+      },
+      {
+        "label": "White",
+        "swatch": "#F2F1EC"
+      },
+      {
+        "label": "Black",
+        "swatch": "#25272C"
+      }
     ]
   },
   {
@@ -3748,6 +6447,25 @@
     "coatColors": [
       "#A8562E",
       "#D4BC8C"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Red",
+        "swatch": "#A8562E"
+      },
+      {
+        "label": "Wheaten",
+        "swatch": "#DFC798"
+      },
+      {
+        "label": "Black & Tan",
+        "swatch": "#28282D",
+        "swatch2": "#B87A42"
+      },
+      {
+        "label": "Grizzle",
+        "swatch": "#75726C"
+      }
     ]
   },
   {
@@ -3775,6 +6493,16 @@
     "coatColors": [
       "#B0683A",
       "#A8562E"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Red",
+        "swatch": "#A8562E"
+      },
+      {
+        "label": "Orange",
+        "swatch": "#D98C45"
+      }
     ]
   },
   {
@@ -3802,6 +6530,21 @@
     "coatColors": [
       "#74503A",
       "#9A9DA4"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Gray & White",
+        "swatch": "#8A8E96",
+        "swatch2": "#F2F1EC"
+      },
+      {
+        "label": "Blue",
+        "swatch": "#69717D"
+      },
+      {
+        "label": "Grizzle",
+        "swatch": "#75726C"
+      }
     ]
   },
   {
@@ -3829,6 +6572,29 @@
     "coatColors": [
       "#9A9DA4",
       "#D4BC8C"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Grizzle",
+        "swatch": "#75726C"
+      },
+      {
+        "label": "Black & Tan",
+        "swatch": "#28282D",
+        "swatch2": "#B87A42"
+      },
+      {
+        "label": "Wheaten",
+        "swatch": "#DFC798"
+      },
+      {
+        "label": "Red",
+        "swatch": "#A8562E"
+      },
+      {
+        "label": "Blue",
+        "swatch": "#69717D"
+      }
     ]
   },
   {
@@ -3857,6 +6623,28 @@
       "#F1F0EB",
       "#3C3C42",
       "#C49A66"
+    ],
+    "coatVarieties": [
+      {
+        "label": "White & Black",
+        "swatch": "#EFEFEF",
+        "swatch2": "#28292E"
+      },
+      {
+        "label": "White & Red",
+        "swatch": "#F2EFE8",
+        "swatch2": "#B56235"
+      },
+      {
+        "label": "Tricolor",
+        "swatch": "#2B2B30",
+        "swatch2": "#C48042"
+      },
+      {
+        "label": "Sable & White",
+        "swatch": "#C48446",
+        "swatch2": "#F2EFE8"
+      }
     ]
   },
   {
@@ -3885,6 +6673,27 @@
       "#F1F0EB",
       "#C49A66",
       "#3C3C42"
+    ],
+    "coatVarieties": [
+      {
+        "label": "White",
+        "swatch": "#F2F1EC"
+      },
+      {
+        "label": "White & Tan",
+        "swatch": "#F2EFE8",
+        "swatch2": "#C49558"
+      },
+      {
+        "label": "White & Black",
+        "swatch": "#EFEFEF",
+        "swatch2": "#28292E"
+      },
+      {
+        "label": "Tricolor",
+        "swatch": "#2B2B30",
+        "swatch2": "#C48042"
+      }
     ]
   },
   {
@@ -3912,6 +6721,37 @@
     "coatColors": [
       "#E8DCC2",
       "#D4BC8C"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Red",
+        "swatch": "#A8562E"
+      },
+      {
+        "label": "Fawn",
+        "swatch": "#D4B382"
+      },
+      {
+        "label": "Black",
+        "swatch": "#25272C"
+      },
+      {
+        "label": "Cream",
+        "swatch": "#EFE5CE"
+      },
+      {
+        "label": "White",
+        "swatch": "#F2F1EC"
+      },
+      {
+        "label": "Sable",
+        "swatch": "#B87A42"
+      },
+      {
+        "label": "Parti-Color",
+        "swatch": "#EFECE6",
+        "swatch2": "#63412B"
+      }
     ]
   },
   {
@@ -3939,11 +6779,52 @@
     "coatColors": [
       "#8C5E36",
       "#F1F0EB"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Red & White",
+        "swatch": "#C48042",
+        "swatch2": "#F2EFEA",
+        "image": "images/pembroke-welsh-corgi.webp",
+        "coatColors": [
+          "#C48042",
+          "#F2EFEA"
+        ],
+        "backdropColor": "#2d2014"
+      },
+      {
+        "label": "Tricolor",
+        "swatch": "#2B2B30",
+        "swatch2": "#C48042",
+        "image": "images/coats/pembroke-welsh-corgi--tricolor.webp",
+        "coatColors": [
+          "#2B2B30",
+          "#C48042",
+          "#F2EFEA"
+        ],
+        "backdropColor": "#1f1e1d"
+      },
+      {
+        "label": "Fawn & White",
+        "swatch": "#D6A86E",
+        "swatch2": "#F2EFEA",
+        "image": "images/coats/pembroke-welsh-corgi--fawn.webp",
+        "coatColors": [
+          "#D6A86E",
+          "#F2EFEA"
+        ],
+        "backdropColor": "#2e2519"
+      },
+      {
+        "label": "Sable & White",
+        "swatch": "#A86E3B",
+        "swatch2": "#F2EFEA"
+      }
     ]
   },
   {
     "id": "petit-basset-griffon-vendeen",
-    "name": "Petit Basset Griffon Vendéen",
+    "name": "Petit Basset Griffon Vend\u00e9en",
     "group": "Hound",
     "weightMin": 25,
     "weightMax": 40,
@@ -3967,6 +6848,27 @@
       "#F1F0EB",
       "#3C3C42",
       "#C49A66"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Tricolor",
+        "swatch": "#2B2B30",
+        "swatch2": "#C48042"
+      },
+      {
+        "label": "White & Orange",
+        "swatch": "#F2EFE8",
+        "swatch2": "#D98C45"
+      },
+      {
+        "label": "White & Black",
+        "swatch": "#EFEFEF",
+        "swatch2": "#28292E"
+      },
+      {
+        "label": "Grizzle",
+        "swatch": "#75726C"
+      }
     ]
   },
   {
@@ -3994,6 +6896,20 @@
     "coatColors": [
       "#C49A66",
       "#AC5E36"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Chestnut",
+        "swatch": "#8A4628"
+      },
+      {
+        "label": "Tan",
+        "swatch": "#C49558"
+      },
+      {
+        "label": "Red",
+        "swatch": "#A8562E"
+      }
     ]
   },
   {
@@ -4021,6 +6937,20 @@
     "coatColors": [
       "#7E5C3A",
       "#3C3C42"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Brindle",
+        "swatch": "#5C4735"
+      },
+      {
+        "label": "Black",
+        "swatch": "#25272C"
+      },
+      {
+        "label": "Fawn",
+        "swatch": "#D4B382"
+      }
     ]
   },
   {
@@ -4048,6 +6978,28 @@
     "coatColors": [
       "#F1F0EB",
       "#C8703A"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Liver & White",
+        "swatch": "#663B26",
+        "swatch2": "#F2F1EC"
+      },
+      {
+        "label": "Orange & White",
+        "swatch": "#D98C45",
+        "swatch2": "#F2F1EC"
+      },
+      {
+        "label": "Black & White",
+        "swatch": "#28292E",
+        "swatch2": "#F0F0EE"
+      },
+      {
+        "label": "Lemon & White",
+        "swatch": "#E8D28B",
+        "swatch2": "#F2F1EC"
+      }
     ]
   },
   {
@@ -4075,6 +7027,26 @@
     "coatColors": [
       "#74503A",
       "#5E3C2A"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Black & White",
+        "swatch": "#28292E",
+        "swatch2": "#F0F0EE"
+      },
+      {
+        "label": "Gray & White",
+        "swatch": "#8A8E96",
+        "swatch2": "#F2F1EC"
+      },
+      {
+        "label": "Brown",
+        "swatch": "#5E3B25"
+      },
+      {
+        "label": "Wheaten",
+        "swatch": "#DFC798"
+      }
     ]
   },
   {
@@ -4102,6 +7074,45 @@
     "coatColors": [
       "#C8703A",
       "#AC5E36"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Orange",
+        "swatch": "#D98C45",
+        "image": "images/pomeranian.webp",
+        "coatColors": [
+          "#D98C45",
+          "#F0C890"
+        ],
+        "backdropColor": "#2e2013"
+      },
+      {
+        "label": "White / Cream",
+        "swatch": "#F4F1E8",
+        "image": "images/coats/pomeranian--white-clean.webp",
+        "coatColors": [
+          "#F4F1E8",
+          "#D9D2C0"
+        ],
+        "backdropColor": "#292825"
+      },
+      {
+        "label": "Black",
+        "swatch": "#25272C"
+      },
+      {
+        "label": "Red Sable",
+        "swatch": "#B86634"
+      },
+      {
+        "label": "Blue Merle",
+        "swatch": "#8A929E"
+      },
+      {
+        "label": "Parti-Color",
+        "swatch": "#F2F0EA",
+        "swatch2": "#C98548"
+      }
     ]
   },
   {
@@ -4129,6 +7140,36 @@
     "coatColors": [
       "#3C3C42",
       "#2A2A30"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Black",
+        "swatch": "#25272C"
+      },
+      {
+        "label": "White",
+        "swatch": "#F2F1EC"
+      },
+      {
+        "label": "Apricot",
+        "swatch": "#D49B62"
+      },
+      {
+        "label": "Brown",
+        "swatch": "#5E3B25"
+      },
+      {
+        "label": "Silver",
+        "swatch": "#A4A9B2"
+      },
+      {
+        "label": "Cream",
+        "swatch": "#EFE5CE"
+      },
+      {
+        "label": "Red",
+        "swatch": "#A8562E"
+      }
     ]
   },
   {
@@ -4156,6 +7197,54 @@
     "coatColors": [
       "#3C3C42",
       "#2A2A30"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Black",
+        "swatch": "#25272C",
+        "image": "images/poodle-standard.webp",
+        "coatColors": [
+          "#25272C",
+          "#3D414A"
+        ],
+        "backdropColor": "#191b20"
+      },
+      {
+        "label": "White",
+        "swatch": "#F2F1EC",
+        "image": "images/coats/poodle-standard--white.webp",
+        "coatColors": [
+          "#F2F1EC",
+          "#D5D4CE"
+        ],
+        "backdropColor": "#26272b"
+      },
+      {
+        "label": "Cream",
+        "swatch": "#EFE4CA",
+        "image": "images/coats/poodle-standard--apricot.webp",
+        "coatColors": [
+          "#EFE4CA",
+          "#D4C29E"
+        ],
+        "backdropColor": "#2b271f"
+      },
+      {
+        "label": "Apricot",
+        "swatch": "#D49B62"
+      },
+      {
+        "label": "Brown",
+        "swatch": "#63412B"
+      },
+      {
+        "label": "Silver",
+        "swatch": "#A4A9B2"
+      },
+      {
+        "label": "Red",
+        "swatch": "#A8522A"
+      }
     ]
   },
   {
@@ -4183,6 +7272,50 @@
     "coatColors": [
       "#F1F0EB",
       "#E3E1D9"
+    ],
+    "coatVarieties": [
+      {
+        "label": "White",
+        "swatch": "#F2F1EC",
+        "image": "images/poodle-toy.webp",
+        "coatColors": [
+          "#F2F1EC",
+          "#D5D4CE"
+        ],
+        "backdropColor": "#26272b"
+      },
+      {
+        "label": "Apricot / Red",
+        "swatch": "#C98952",
+        "image": "images/coats/poodle-toy--apricot.webp",
+        "coatColors": [
+          "#C98952",
+          "#9E6334"
+        ],
+        "backdropColor": "#2b1f14"
+      },
+      {
+        "label": "Black",
+        "swatch": "#25272C",
+        "image": "images/coats/poodle-toy--black.webp",
+        "coatColors": [
+          "#25272C",
+          "#3D414A"
+        ],
+        "backdropColor": "#191b20"
+      },
+      {
+        "label": "Brown",
+        "swatch": "#63412B"
+      },
+      {
+        "label": "Silver",
+        "swatch": "#A4A9B2"
+      },
+      {
+        "label": "Cream",
+        "swatch": "#EFE4CA"
+      }
     ]
   },
   {
@@ -4210,6 +7343,28 @@
     "coatColors": [
       "#CBAE80",
       "#E8DCC2"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Yellow",
+        "swatch": "#E6CF9B"
+      },
+      {
+        "label": "Fawn",
+        "swatch": "#D4B382"
+      },
+      {
+        "label": "Red",
+        "swatch": "#A8562E"
+      },
+      {
+        "label": "Black",
+        "swatch": "#25272C"
+      },
+      {
+        "label": "White",
+        "swatch": "#F2F1EC"
+      }
     ]
   },
   {
@@ -4237,6 +7392,30 @@
     "coatColors": [
       "#3C3C42",
       "#2A2A30"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Black",
+        "swatch": "#25272C"
+      },
+      {
+        "label": "Brown",
+        "swatch": "#5E3B25"
+      },
+      {
+        "label": "White",
+        "swatch": "#F2F1EC"
+      },
+      {
+        "label": "Black & White",
+        "swatch": "#28292E",
+        "swatch2": "#F0F0EE"
+      },
+      {
+        "label": "Brown & White",
+        "swatch": "#5E3B25",
+        "swatch2": "#F2EFE8"
+      }
     ]
   },
   {
@@ -4264,6 +7443,28 @@
     "coatColors": [
       "#CBAE80",
       "#3C3C42"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Fawn",
+        "swatch": "#D9C398",
+        "image": "images/pug.webp",
+        "coatColors": [
+          "#D9C398",
+          "#35312D"
+        ],
+        "backdropColor": "#2c261c"
+      },
+      {
+        "label": "Black",
+        "swatch": "#25272C",
+        "image": "images/coats/pug--black.webp",
+        "coatColors": [
+          "#25272C",
+          "#3D414A"
+        ],
+        "backdropColor": "#191b20"
+      }
     ]
   },
   {
@@ -4291,6 +7492,24 @@
     "coatColors": [
       "#3C3C42",
       "#2A2A30"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Black",
+        "swatch": "#25272C"
+      },
+      {
+        "label": "White",
+        "swatch": "#F2F1EC"
+      },
+      {
+        "label": "Gray",
+        "swatch": "#7C8088"
+      },
+      {
+        "label": "Fawn",
+        "swatch": "#D4B382"
+      }
     ]
   },
   {
@@ -4318,6 +7537,24 @@
     "coatColors": [
       "#9A9DA4",
       "#C4C7CE"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Gray",
+        "swatch": "#7C8088"
+      },
+      {
+        "label": "Black",
+        "swatch": "#25272C"
+      },
+      {
+        "label": "White",
+        "swatch": "#F2F1EC"
+      },
+      {
+        "label": "Fawn",
+        "swatch": "#D4B382"
+      }
     ]
   },
   {
@@ -4345,6 +7582,29 @@
     "coatColors": [
       "#9A9DA4",
       "#D4BC8C"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Fawn",
+        "swatch": "#D4B382"
+      },
+      {
+        "label": "Gray",
+        "swatch": "#7C8088"
+      },
+      {
+        "label": "Blue Merle",
+        "swatch": "#8D95A2",
+        "swatch2": "#363A42"
+      },
+      {
+        "label": "Brindle",
+        "swatch": "#5C4735"
+      },
+      {
+        "label": "Black",
+        "swatch": "#25272C"
+      }
     ]
   },
   {
@@ -4373,6 +7633,31 @@
       "#F1F0EB",
       "#3C3C42",
       "#C49A66"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Tricolor",
+        "swatch": "#2B2B30",
+        "swatch2": "#C48042"
+      },
+      {
+        "label": "Black & White",
+        "swatch": "#28292E",
+        "swatch2": "#F0F0EE"
+      },
+      {
+        "label": "Red & White",
+        "swatch": "#B56235",
+        "swatch2": "#F2EFE8"
+      },
+      {
+        "label": "Blue",
+        "swatch": "#69717D"
+      },
+      {
+        "label": "Fawn",
+        "swatch": "#D4B382"
+      }
     ]
   },
   {
@@ -4400,6 +7685,12 @@
     "coatColors": [
       "#A8562E",
       "#AC5E36"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Red",
+        "swatch": "#A8562E"
+      }
     ]
   },
   {
@@ -4427,6 +7718,16 @@
     "coatColors": [
       "#D4BC8C",
       "#C49A66"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Wheaten",
+        "swatch": "#DFC798"
+      },
+      {
+        "label": "Red",
+        "swatch": "#A8562E"
+      }
     ]
   },
   {
@@ -4454,6 +7755,18 @@
     "coatColors": [
       "#3C3C42",
       "#C49A66"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Black & Rust",
+        "swatch": "#25272C",
+        "swatch2": "#9E562C"
+      },
+      {
+        "label": "Black & Tan",
+        "swatch": "#28282D",
+        "swatch2": "#B87A42"
+      }
     ]
   },
   {
@@ -4481,6 +7794,27 @@
     "coatColors": [
       "#F1F0EB",
       "#C49A66"
+    ],
+    "coatVarieties": [
+      {
+        "label": "White",
+        "swatch": "#F2F1EC"
+      },
+      {
+        "label": "White & Tan",
+        "swatch": "#F2EFE8",
+        "swatch2": "#C49558"
+      },
+      {
+        "label": "White & Black",
+        "swatch": "#EFEFEF",
+        "swatch2": "#28292E"
+      },
+      {
+        "label": "Tricolor",
+        "swatch": "#2B2B30",
+        "swatch2": "#C48042"
+      }
     ]
   },
   {
@@ -4508,6 +7842,26 @@
     "coatColors": [
       "#A8562E",
       "#AC5E36"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Red",
+        "swatch": "#A8562E"
+      },
+      {
+        "label": "Black & Tan",
+        "swatch": "#28282D",
+        "swatch2": "#B87A42"
+      },
+      {
+        "label": "Brown",
+        "swatch": "#5E3B25"
+      },
+      {
+        "label": "Blue & Tan",
+        "swatch": "#636B78",
+        "swatch2": "#B87A42"
+      }
     ]
   },
   {
@@ -4535,6 +7889,21 @@
     "coatColors": [
       "#F1F0EB",
       "#A8562E"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Red & White",
+        "swatch": "#B56235",
+        "swatch2": "#F2EFE8"
+      },
+      {
+        "label": "Mahogany",
+        "swatch": "#783520"
+      },
+      {
+        "label": "Brindle",
+        "swatch": "#5C4735"
+      }
     ]
   },
   {
@@ -4562,6 +7931,38 @@
     "coatColors": [
       "#9A9DA4",
       "#A8562E"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Cream",
+        "swatch": "#EFE5CE"
+      },
+      {
+        "label": "Fawn",
+        "swatch": "#D4B382"
+      },
+      {
+        "label": "Red",
+        "swatch": "#A8562E"
+      },
+      {
+        "label": "Grizzle",
+        "swatch": "#75726C"
+      },
+      {
+        "label": "Black & Tan",
+        "swatch": "#28282D",
+        "swatch2": "#B87A42"
+      },
+      {
+        "label": "White",
+        "swatch": "#F2F1EC"
+      },
+      {
+        "label": "Parti-Color",
+        "swatch": "#EFECE6",
+        "swatch2": "#63412B"
+      }
     ]
   },
   {
@@ -4589,6 +7990,20 @@
     "coatColors": [
       "#F1F0EB",
       "#E3E1D9"
+    ],
+    "coatVarieties": [
+      {
+        "label": "White",
+        "swatch": "#F2F1EC"
+      },
+      {
+        "label": "Cream",
+        "swatch": "#EFE5CE"
+      },
+      {
+        "label": "Biscuit",
+        "swatch": "#DEC496"
+      }
     ]
   },
   {
@@ -4616,6 +8031,12 @@
     "coatColors": [
       "#3C3C42",
       "#2A2A30"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Black",
+        "swatch": "#25272C"
+      }
     ]
   },
   {
@@ -4643,6 +8064,28 @@
     "coatColors": [
       "#7E8A98",
       "#6A6C74"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Gray",
+        "swatch": "#7C8088"
+      },
+      {
+        "label": "Blue",
+        "swatch": "#69717D"
+      },
+      {
+        "label": "Brindle",
+        "swatch": "#5C4735"
+      },
+      {
+        "label": "Fawn",
+        "swatch": "#D4B382"
+      },
+      {
+        "label": "Wheaten",
+        "swatch": "#DFC798"
+      }
     ]
   },
   {
@@ -4670,6 +8113,20 @@
     "coatColors": [
       "#3C3C42",
       "#2A2A30"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Black",
+        "swatch": "#25272C"
+      },
+      {
+        "label": "Wheaten",
+        "swatch": "#DFC798"
+      },
+      {
+        "label": "Brindle",
+        "swatch": "#5C4735"
+      }
     ]
   },
   {
@@ -4697,6 +8154,17 @@
     "coatColors": [
       "#F1F0EB",
       "#E3E1D9"
+    ],
+    "coatVarieties": [
+      {
+        "label": "White",
+        "swatch": "#F2F1EC"
+      },
+      {
+        "label": "White & Tan",
+        "swatch": "#F2EFE8",
+        "swatch2": "#C49558"
+      }
     ]
   },
   {
@@ -4724,6 +8192,47 @@
     "coatColors": [
       "#8C5E36",
       "#F1F0EB"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Sable & White",
+        "swatch": "#C48446",
+        "swatch2": "#F0ECE6",
+        "image": "images/shetland-sheepdog.webp",
+        "coatColors": [
+          "#C48446",
+          "#F0ECE6",
+          "#423226"
+        ],
+        "backdropColor": "#2c2015"
+      },
+      {
+        "label": "Blue Merle",
+        "swatch": "#8A929E",
+        "swatch2": "#383D47",
+        "image": "images/coats/shetland-sheepdog--blue-merle.webp",
+        "coatColors": [
+          "#8A929E",
+          "#383D47",
+          "#F0ECE6"
+        ],
+        "backdropColor": "#21242a"
+      },
+      {
+        "label": "Tricolor",
+        "swatch": "#28292E",
+        "swatch2": "#C48446"
+      },
+      {
+        "label": "Bi-Black",
+        "swatch": "#25272C",
+        "swatch2": "#F0F0EE"
+      },
+      {
+        "label": "Bi-Blue",
+        "swatch": "#8D95A2",
+        "swatch2": "#F0F0EE"
+      }
     ]
   },
   {
@@ -4751,6 +8260,38 @@
     "coatColors": [
       "#A8562E",
       "#E8DCC2"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Red",
+        "swatch": "#C98548",
+        "image": "images/shiba-inu.webp",
+        "coatColors": [
+          "#C98548",
+          "#F0E5D3"
+        ],
+        "backdropColor": "#2d2014"
+      },
+      {
+        "label": "Black & Tan",
+        "swatch": "#2A2B30",
+        "swatch2": "#C98C54",
+        "image": "images/coats/shiba-inu--black-tan.webp",
+        "coatColors": [
+          "#2A2B30",
+          "#C98C54"
+        ],
+        "backdropColor": "#1d1d1f"
+      },
+      {
+        "label": "Red Sesame",
+        "swatch": "#9C673E",
+        "swatch2": "#3B3835"
+      },
+      {
+        "label": "Cream",
+        "swatch": "#F0E8D8"
+      }
     ]
   },
   {
@@ -4778,6 +8319,36 @@
     "coatColors": [
       "#F1F0EB",
       "#C49A4A"
+    ],
+    "coatVarieties": [
+      {
+        "label": "White & Liver",
+        "swatch": "#F0EDE6",
+        "swatch2": "#663B26"
+      },
+      {
+        "label": "Black & White",
+        "swatch": "#28292E",
+        "swatch2": "#F0F0EE"
+      },
+      {
+        "label": "Red & White",
+        "swatch": "#B56235",
+        "swatch2": "#F2EFE8"
+      },
+      {
+        "label": "Gold & White",
+        "swatch": "#D4A366",
+        "swatch2": "#F2EFE8"
+      },
+      {
+        "label": "Black",
+        "swatch": "#25272C"
+      },
+      {
+        "label": "Brindle",
+        "swatch": "#5C4735"
+      }
     ]
   },
   {
@@ -4806,6 +8377,36 @@
       "#55565E",
       "#C4C7CE",
       "#F1F0EB"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Gray & White",
+        "swatch": "#8A8E96",
+        "swatch2": "#F2F1EC"
+      },
+      {
+        "label": "Black & White",
+        "swatch": "#28292E",
+        "swatch2": "#F0F0EE"
+      },
+      {
+        "label": "Red & White",
+        "swatch": "#B56235",
+        "swatch2": "#F2EFE8"
+      },
+      {
+        "label": "White",
+        "swatch": "#F2F1EC"
+      },
+      {
+        "label": "Sable & White",
+        "swatch": "#C48446",
+        "swatch2": "#F2EFE8"
+      },
+      {
+        "label": "Agouti",
+        "swatch": "#7A746B"
+      }
     ]
   },
   {
@@ -4833,6 +8434,17 @@
     "coatColors": [
       "#7E8A98",
       "#C49A66"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Blue & Tan",
+        "swatch": "#636B78",
+        "swatch2": "#B87A42"
+      },
+      {
+        "label": "Silver",
+        "swatch": "#A4A9B2"
+      }
     ]
   },
   {
@@ -4860,6 +8472,28 @@
     "coatColors": [
       "#D8C9A8",
       "#C4C7CE"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Gray",
+        "swatch": "#7C8088"
+      },
+      {
+        "label": "Silver",
+        "swatch": "#A4A9B2"
+      },
+      {
+        "label": "Black",
+        "swatch": "#25272C"
+      },
+      {
+        "label": "Cream",
+        "swatch": "#EFE5CE"
+      },
+      {
+        "label": "Fawn",
+        "swatch": "#D4B382"
+      }
     ]
   },
   {
@@ -4887,6 +8521,20 @@
     "coatColors": [
       "#C8A878",
       "#C49A66"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Fawn",
+        "swatch": "#D4B382"
+      },
+      {
+        "label": "Red",
+        "swatch": "#A8562E"
+      },
+      {
+        "label": "Brindle",
+        "swatch": "#5C4735"
+      }
     ]
   },
   {
@@ -4915,6 +8563,23 @@
       "#F1F0EB",
       "#3C3C42",
       "#C49A66"
+    ],
+    "coatVarieties": [
+      {
+        "label": "White & Black",
+        "swatch": "#EFEFEF",
+        "swatch2": "#28292E"
+      },
+      {
+        "label": "White & Tan",
+        "swatch": "#F2EFE8",
+        "swatch2": "#C49558"
+      },
+      {
+        "label": "Tricolor",
+        "swatch": "#2B2B30",
+        "swatch2": "#C48042"
+      }
     ]
   },
   {
@@ -4942,6 +8607,12 @@
     "coatColors": [
       "#D4BC8C",
       "#E8DCC2"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Wheaten",
+        "swatch": "#DFC798"
+      }
     ]
   },
   {
@@ -4969,6 +8640,30 @@
     "coatColors": [
       "#74503A",
       "#5E3C2A"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Black",
+        "swatch": "#25272C"
+      },
+      {
+        "label": "Brown",
+        "swatch": "#5E3B25"
+      },
+      {
+        "label": "White",
+        "swatch": "#F2F1EC"
+      },
+      {
+        "label": "Black & White",
+        "swatch": "#28292E",
+        "swatch2": "#F0F0EE"
+      },
+      {
+        "label": "Brown & White",
+        "swatch": "#5E3B25",
+        "swatch2": "#F2EFE8"
+      }
     ]
   },
   {
@@ -4996,6 +8691,25 @@
     "coatColors": [
       "#F1F0EB",
       "#C8703A"
+    ],
+    "coatVarieties": [
+      {
+        "label": "White & Orange",
+        "swatch": "#F2EFE8",
+        "swatch2": "#D98C45"
+      },
+      {
+        "label": "Orange Roan",
+        "swatch": "#C98952"
+      },
+      {
+        "label": "Brown Roan",
+        "swatch": "#78533B"
+      },
+      {
+        "label": "White",
+        "swatch": "#F2F1EC"
+      }
     ]
   },
   {
@@ -5023,6 +8737,32 @@
     "coatColors": [
       "#7E8A98",
       "#8C94A0"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Brindle",
+        "swatch": "#5C4735"
+      },
+      {
+        "label": "Black",
+        "swatch": "#25272C"
+      },
+      {
+        "label": "Red",
+        "swatch": "#A8562E"
+      },
+      {
+        "label": "Fawn",
+        "swatch": "#D4B382"
+      },
+      {
+        "label": "Blue",
+        "swatch": "#69717D"
+      },
+      {
+        "label": "White",
+        "swatch": "#F2F1EC"
+      }
     ]
   },
   {
@@ -5050,6 +8790,17 @@
     "coatColors": [
       "#3C3C42",
       "#2A2A30"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Salt & Pepper",
+        "swatch": "#7C8088",
+        "swatch2": "#B4B8BF"
+      },
+      {
+        "label": "Black",
+        "swatch": "#25272C"
+      }
     ]
   },
   {
@@ -5077,6 +8828,12 @@
     "coatColors": [
       "#C49A4A",
       "#6E4230"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Liver",
+        "swatch": "#663B26"
+      }
     ]
   },
   {
@@ -5104,6 +8861,20 @@
     "coatColors": [
       "#9A9DA4",
       "#D4BC8C"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Gray",
+        "swatch": "#7C8088"
+      },
+      {
+        "label": "Red",
+        "swatch": "#A8562E"
+      },
+      {
+        "label": "Sable",
+        "swatch": "#B87A42"
+      }
     ]
   },
   {
@@ -5131,6 +8902,30 @@
     "coatColors": [
       "#3C3C42",
       "#C49A66"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Black & Tan",
+        "swatch": "#28282D",
+        "swatch2": "#B87A42"
+      },
+      {
+        "label": "Black",
+        "swatch": "#25272C"
+      },
+      {
+        "label": "Red",
+        "swatch": "#A8562E"
+      },
+      {
+        "label": "Blue & Tan",
+        "swatch": "#636B78",
+        "swatch2": "#B87A42"
+      },
+      {
+        "label": "Sable",
+        "swatch": "#B87A42"
+      }
     ]
   },
   {
@@ -5158,6 +8953,33 @@
     "coatColors": [
       "#C49A4A",
       "#E8DCC2"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Red",
+        "swatch": "#A8562E"
+      },
+      {
+        "label": "Fawn",
+        "swatch": "#D4B382"
+      },
+      {
+        "label": "Sable",
+        "swatch": "#B87A42"
+      },
+      {
+        "label": "Black",
+        "swatch": "#25272C"
+      },
+      {
+        "label": "Cream",
+        "swatch": "#EFE5CE"
+      },
+      {
+        "label": "Parti-Color",
+        "swatch": "#EFECE6",
+        "swatch2": "#63412B"
+      }
     ]
   },
   {
@@ -5185,6 +9007,34 @@
     "coatColors": [
       "#3C3C42",
       "#2A2A30"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Black",
+        "swatch": "#25272C"
+      },
+      {
+        "label": "White",
+        "swatch": "#F2F1EC"
+      },
+      {
+        "label": "Gray",
+        "swatch": "#7C8088"
+      },
+      {
+        "label": "Sable",
+        "swatch": "#B87A42"
+      },
+      {
+        "label": "Tricolor",
+        "swatch": "#2B2B30",
+        "swatch2": "#C48042"
+      },
+      {
+        "label": "Parti-Color",
+        "swatch": "#EFECE6",
+        "swatch2": "#63412B"
+      }
     ]
   },
   {
@@ -5213,6 +9063,23 @@
       "#F1F0EB",
       "#3C3C42",
       "#C49A66"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Tricolor",
+        "swatch": "#2B2B30",
+        "swatch2": "#C48042"
+      },
+      {
+        "label": "White & Black",
+        "swatch": "#EFEFEF",
+        "swatch2": "#28292E"
+      },
+      {
+        "label": "White & Tan",
+        "swatch": "#F2EFE8",
+        "swatch2": "#C49558"
+      }
     ]
   },
   {
@@ -5241,6 +9108,23 @@
       "#F1F0EB",
       "#3C3C42",
       "#C49A66"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Tricolor",
+        "swatch": "#2B2B30",
+        "swatch2": "#C48042"
+      },
+      {
+        "label": "Black & White",
+        "swatch": "#28292E",
+        "swatch2": "#F0F0EE"
+      },
+      {
+        "label": "Red & White",
+        "swatch": "#B56235",
+        "swatch2": "#F2EFE8"
+      }
     ]
   },
   {
@@ -5268,6 +9152,12 @@
     "coatColors": [
       "#B0683A",
       "#AC5E36"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Golden Rust",
+        "swatch": "#B86B32"
+      }
     ]
   },
   {
@@ -5295,6 +9185,16 @@
     "coatColors": [
       "#9A9DA4",
       "#C4C7CE"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Gray",
+        "swatch": "#7C8088"
+      },
+      {
+        "label": "Silver",
+        "swatch": "#A4A9B2"
+      }
     ]
   },
   {
@@ -5322,6 +9222,13 @@
     "coatColors": [
       "#F1F0EB",
       "#A8562E"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Red & White",
+        "swatch": "#B56235",
+        "swatch2": "#F2EFE8"
+      }
     ]
   },
   {
@@ -5349,6 +9256,13 @@
     "coatColors": [
       "#3C3C42",
       "#C49A66"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Black & Tan",
+        "swatch": "#28282D",
+        "swatch2": "#B87A42"
+      }
     ]
   },
   {
@@ -5376,6 +9290,12 @@
     "coatColors": [
       "#F1F0EB",
       "#E3E1D9"
+    ],
+    "coatVarieties": [
+      {
+        "label": "White",
+        "swatch": "#F2F1EC"
+      }
     ]
   },
   {
@@ -5403,6 +9323,41 @@
     "coatColors": [
       "#9A9DA4",
       "#8C94A0"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Brindle",
+        "swatch": "#6E655A",
+        "image": "images/whippet.webp",
+        "coatColors": [
+          "#6E655A",
+          "#A89E90"
+        ],
+        "backdropColor": "#24221f"
+      },
+      {
+        "label": "White & Fawn Parti",
+        "swatch": "#EFECE6",
+        "swatch2": "#C49A64",
+        "image": "images/coats/whippet--white-parti.webp",
+        "coatColors": [
+          "#EFECE6",
+          "#C49A64"
+        ],
+        "backdropColor": "#282520"
+      },
+      {
+        "label": "Fawn",
+        "swatch": "#D4B07A"
+      },
+      {
+        "label": "Black",
+        "swatch": "#25272C"
+      },
+      {
+        "label": "Blue",
+        "swatch": "#6E7580"
+      }
     ]
   },
   {
@@ -5431,6 +9386,23 @@
       "#F1F0EB",
       "#3C3C42",
       "#C49A66"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Tricolor",
+        "swatch": "#2B2B30",
+        "swatch2": "#C48042"
+      },
+      {
+        "label": "White & Tan",
+        "swatch": "#F2EFE8",
+        "swatch2": "#C49558"
+      },
+      {
+        "label": "White & Black",
+        "swatch": "#EFEFEF",
+        "swatch2": "#28292E"
+      }
     ]
   },
   {
@@ -5458,6 +9430,22 @@
     "coatColors": [
       "#9A9DA4",
       "#74503A"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Steel Blue & Tan",
+        "swatch": "#667080",
+        "swatch2": "#C49558"
+      },
+      {
+        "label": "Brown & White",
+        "swatch": "#5E3B25",
+        "swatch2": "#F2EFE8"
+      },
+      {
+        "label": "Liver Roan",
+        "swatch": "#78533B"
+      }
     ]
   },
   {
@@ -5485,6 +9473,12 @@
     "coatColors": [
       "#B0683A",
       "#AC5E36"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Golden Rust",
+        "swatch": "#B86B32"
+      }
     ]
   },
   {
@@ -5512,6 +9506,28 @@
     "coatColors": [
       "#AC5E36",
       "#74503A"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Black",
+        "swatch": "#25272C"
+      },
+      {
+        "label": "Gray",
+        "swatch": "#7C8088"
+      },
+      {
+        "label": "Bronze",
+        "swatch": "#8C5E36"
+      },
+      {
+        "label": "Fawn",
+        "swatch": "#D4B382"
+      },
+      {
+        "label": "Red",
+        "swatch": "#A8562E"
+      }
     ]
   },
   {
@@ -5539,6 +9555,23 @@
     "coatColors": [
       "#7E8A98",
       "#C49A66"
+    ],
+    "coatVarieties": [
+      {
+        "label": "Blue & Gold",
+        "swatch": "#69717D",
+        "swatch2": "#D4A048"
+      },
+      {
+        "label": "Black & Gold",
+        "swatch": "#26282E",
+        "swatch2": "#D4A048"
+      },
+      {
+        "label": "Black & Tan",
+        "swatch": "#28282D",
+        "swatch2": "#B87A42"
+      }
     ]
   }
 ]
