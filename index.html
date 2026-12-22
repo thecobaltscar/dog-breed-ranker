@@ -85,6 +85,9 @@
             <button type="button" class="switch-btn active" id="bg-coat-btn" data-bg="coat">Coat-Matched</button>
             <button type="button" class="switch-btn" id="bg-black-btn" data-bg="black">Pure Black</button>
           </div>
+          <button type="button" class="style-toggle-btn" id="style-toggle-btn" aria-expanded="false" aria-controls="style-panel" title="Show or hide backdrop Style, Mix and Aura options" hidden>
+            <span aria-hidden="true">🎨</span> Style <span class="style-caret" aria-hidden="true">▾</span><span class="style-dot" id="style-dot" aria-hidden="true" hidden></span>
+          </button>
           <div class="backdrop-switch aura-switch" id="aura-switch" role="group" aria-label="Coat aura intensity" hidden>
             <span class="aura-label">Aura</span>
             <button type="button" class="switch-btn" data-aura="subtle">Subtle</button>
@@ -100,6 +103,13 @@
       </div>
 
       <!-- Mix-and-Match Coat Backdrop bar (shown when Coat-Matched is active) -->
+      <!-- Collapsible Style panel: holds Style, Mix and Aura controls (collapsed by default) -->
+      <div class="style-panel" id="style-panel" hidden>
+        <div class="style-panel-head">
+          <span class="style-panel-title">🎨 Backdrop Style</span>
+          <button type="button" class="style-panel-close" id="style-panel-close" aria-label="Close backdrop style options">✕ Close</button>
+        </div>
+        <div class="style-panel-body" id="style-panel-body">
       <div class="coat-mix-bar" id="coat-mix-bar" role="group" aria-label="Mix-and-match coat backdrop options" hidden>
         <div class="backdrop-switch coat-base-switch" role="group" aria-label="Coat backdrop base style">
           <span class="aura-label">Style</span>
@@ -112,6 +122,8 @@
           <span class="aura-label">Mix</span>
           <button type="button" class="switch-btn" data-bd-layer="rim" aria-pressed="false" title="Add a coat-matched rim glow around the frame">+ Rim Glow</button>
           <button type="button" class="switch-btn" data-bd-layer="vignette" aria-pressed="false" title="Add soft dark-edge shading">+ Vignette</button>
+        </div>
+      </div>
         </div>
       </div>
 

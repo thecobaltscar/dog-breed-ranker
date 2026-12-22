@@ -1592,3 +1592,117 @@ img.bd-vig::after { display: none; }
   .coat-mix-bar .switch-btn { padding: 2px 7px; font-size: 0.7rem; }
   .coat-mix-bar .aura-label { font-size: 0.64rem; }
 }
+
+/* ==================== #6 COLLAPSIBLE BACKDROP STYLE BUTTON ==================== */
+.style-toggle-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 6px 10px;
+  font-size: 0.78rem;
+  font-weight: 650;
+  color: var(--text);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+.style-toggle-btn[hidden] { display: none; }
+.style-toggle-btn:hover { border-color: var(--accent); }
+.style-toggle-btn[aria-expanded="true"] {
+  background: rgba(245, 166, 35, 0.18);
+  border-color: rgba(245, 166, 35, 0.7);
+  color: #FFD166;
+}
+.style-caret { display: inline-block; font-size: 0.7rem; transition: transform 0.18s ease; }
+.style-toggle-btn[aria-expanded="true"] .style-caret { transform: rotate(180deg); }
+.style-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #FFD166;
+  box-shadow: 0 0 0 2px rgba(245, 166, 35, 0.25);
+  margin-left: 1px;
+}
+.style-dot[hidden] { display: none; }
+
+.style-panel {
+  margin: 0 0 8px;
+  padding: 8px 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  animation: stylePanelIn 0.18s ease-out;
+}
+.style-panel[hidden] { display: none; }
+@keyframes stylePanelIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.style-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.style-panel-title { font-size: 0.76rem; font-weight: 700; color: var(--muted); letter-spacing: 0.02em; }
+.style-panel-close {
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 650;
+  padding: 2px 9px;
+  cursor: pointer;
+}
+.style-panel-close:hover { color: var(--text); border-color: var(--accent); }
+.style-panel-body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.style-panel .coat-mix-bar { margin: 0; }
+.style-panel .aura-switch { align-items: center; }
+
+/* Undo #6: back to the always-expanded rows (Aura in toolbar, Style/Mix bar below) */
+body.feat-off-stylepanel .style-toggle-btn,
+body.feat-off-stylepanel .style-panel-head { display: none !important; }
+body.feat-off-stylepanel .style-panel {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  animation: none;
+}
+body.feat-off-stylepanel .style-panel-body { display: block; }
+
+@media (max-width: 600px) {
+  .style-toggle-btn { padding: 5px 8px; font-size: 0.74rem; }
+  .style-panel { padding: 6px 8px; margin-bottom: 6px; }
+  .style-panel-body { gap: 4px; }
+}
+@media (orientation: landscape) and (max-height: 560px) {
+  .style-toggle-btn { padding: 3px 8px; font-size: 0.72rem; }
+  .style-panel { padding: 4px 8px; margin-bottom: 4px; }
+  .style-panel-head { margin-bottom: 3px; }
+  .style-panel-title, .style-panel-close { font-size: 0.68rem; }
+  .style-panel-body { gap: 4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .style-panel { animation: none; }
+  .style-caret { transition: none; }
+}
+
+/* Landscape phones: with the Style panel tucked away, size the cards so both full cards + Pick buttons fit in view */
+@media (orientation: landscape) and (max-height: 560px) {
+  body.style-panel-tucked .breed-card {
+    height: calc(100dvh - 172px);
+  }
+}

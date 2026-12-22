@@ -449,6 +449,7 @@ function renderMatchup() {
   if (auraSwitch) {
     auraSwitch.hidden = !(isFeatureOn("aura") && state.backdrop === "coat");
     renderCoatMixBar();
+    renderStylePanel();
     auraSwitch.querySelectorAll("[data-aura]").forEach(btn => {
       btn.classList.toggle("active", btn.dataset.aura === (state.aura || "medium"));
     });
@@ -1948,6 +1949,103 @@ function bindCoatMixBar() {
   });
 }
 
+
+// ==================== #6 COLLAPSIBLE BACKDROP STYLE BUTTON ====================
+FEATURE_REGISTRY.push({
+  id: "stylepanel",
+  title: "Collapsible Backdrop Style Button",
+  desc: "Tucks the backdrop Style, Mix and Aura controls behind a compact \ud83c\udfa8 Style \u25be button next to Coat-Matched | Pure Black, collapsed by default so the matchup cards jump right up into view. Undo brings the always-visible Style, Mix and Aura rows back without touching your votes or settings.",
+});
+
+let stylePanelOpen = false; // collapsed by default on every load
+
+function stylePanelCollapsible() {
+  return isFeatureOn("stylepanel");
+}
+
+function placeAuraSwitch(inPanel) {
+  const aura = document.getElementById("aura-switch");
+  if (!aura) return;
+  if (inPanel) {
+    const body = document.getElementById("style-panel-body");
+    if (body && aura.parentElement !== body) body.appendChild(aura);
+  } else {
+    const group = document.querySelector(".controls-group");
+    const actions = group && group.querySelector(".action-btns");
+    if (group && aura.parentElement !== group) group.insertBefore(aura, actions || null);
+  }
+}
+
+function renderStylePanel() {
+  const toggle = document.getElementById("style-toggle-btn");
+  const panel = document.getElementById("style-panel");
+  if (!toggle || !panel) return;
+  const coat = state.backdrop === "coat";
+  document.body.classList.remove("style-panel-tucked");
+  const mixOn = coatMixActive();
+  const auraOn = isFeatureOn("aura") && coat;
+  const hasControls = coat && (mixOn || auraOn);
+  const collapsible = stylePanelCollapsible();
+
+  placeAuraSwitch(collapsible);
+
+  if (!collapsible) {
+    toggle.hidden = true;
+    toggle.setAttribute("aria-expanded", "false");
+    panel.hidden = !hasControls; // always-expanded rows, exactly as before
+    return;
+  }
+  toggle.hidden = !hasControls;
+  if (!hasControls) stylePanelOpen = false;
+  const open = hasControls && stylePanelOpen;
+  document.body.classList.toggle("style-panel-tucked", !open);
+  toggle.setAttribute("aria-expanded", String(open));
+  panel.hidden = !open;
+
+  const dot = document.getElementById("style-dot");
+  if (dot) {
+    const custom = mixOn && ((state.bdBase && state.bdBase !== "gradient") || state.bdRim || state.bdVignette);
+    dot.hidden = !custom;
+  }
+}
+
+function setStylePanelOpen(open) {
+  stylePanelOpen = Boolean(open);
+  renderStylePanel();
+}
+
+function bindStylePanel() {
+  const toggle = document.getElementById("style-toggle-btn");
+  const panel = document.getElementById("style-panel");
+  const close = document.getElementById("style-panel-close");
+  if (!toggle || !panel) return;
+  toggle.addEventListener("click", e => {
+    e.stopPropagation();
+    setStylePanelOpen(!stylePanelOpen);
+  });
+  if (close) close.addEventListener("click", () => {
+    setStylePanelOpen(false);
+    toggle.focus({ preventScroll: true });
+  });
+  document.addEventListener("pointerdown", e => {
+    if (!stylePanelOpen || !stylePanelCollapsible()) return;
+    if (panel.contains(e.target) || toggle.contains(e.target)) return;
+    setStylePanelOpen(false);
+    // If the outside tap lands on a breed card, just tuck the panel away — never count it as a pick.
+    if (e.target.closest && e.target.closest(".breed-card")) {
+      const swallow = ev => { ev.stopPropagation(); ev.preventDefault(); };
+      document.addEventListener("click", swallow, { capture: true, once: true });
+      setTimeout(() => document.removeEventListener("click", swallow, { capture: true }), 500);
+    }
+  });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && stylePanelOpen && stylePanelCollapsible()) {
+      setStylePanelOpen(false);
+      toggle.focus({ preventScroll: true });
+    }
+  });
+}
+
 async function init() {
   const resp = await fetch("data/breeds.json");
   if (!resp.ok) throw new Error(`Failed to load breeds.json (${resp.status})`);
@@ -1960,6 +2058,7 @@ async function init() {
   bindLifestyle();
   bindBackupShare();
   bindCoatMixBar();
+  bindStylePanel();
   pickSmartPair();
   renderAll();
 }
