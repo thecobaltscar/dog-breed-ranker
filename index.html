@@ -76,6 +76,12 @@
             <button type="button" class="switch-btn active" id="bg-coat-btn" data-bg="coat">Coat-Matched</button>
             <button type="button" class="switch-btn" id="bg-black-btn" data-bg="black">Pure Black</button>
           </div>
+          <div class="backdrop-switch aura-switch" id="aura-switch" role="group" aria-label="Coat aura intensity" hidden>
+            <span class="aura-label">Aura</span>
+            <button type="button" class="switch-btn" data-aura="subtle">Subtle</button>
+            <button type="button" class="switch-btn active" data-aura="medium">Medium</button>
+            <button type="button" class="switch-btn" data-aura="vivid">Vivid</button>
+          </div>
           <div class="action-btns">
             <button type="button" class="ghost-btn" id="undo-btn" title="Undo last pick (Z or Backspace)" disabled>↩ Undo</button>
             <button type="button" class="ghost-btn" id="skip-btn" title="Skip matchup (S or ↓)">Skip ⏭</button>
@@ -94,6 +100,7 @@
         <article class="breed-card" id="card-left" tabindex="0" role="button" aria-label="Pick left breed">
           <div class="photo-stage" id="stage-left">
             <img id="img-left" src="" alt="" decoding="async" />
+            <span class="paw-pop" id="paw-left" aria-hidden="true">🐾</span>
             <button type="button" class="info-fab" id="info-left" title="Inspect breed profile" aria-label="Inspect left breed">ⓘ</button>
           </div>
           <div class="card-body">
@@ -109,6 +116,7 @@
         <article class="breed-card" id="card-right" tabindex="0" role="button" aria-label="Pick right breed">
           <div class="photo-stage" id="stage-right">
             <img id="img-right" src="" alt="" decoding="async" />
+            <span class="paw-pop" id="paw-right" aria-hidden="true">🐾</span>
             <button type="button" class="info-fab" id="info-right" title="Inspect breed profile" aria-label="Inspect right breed">ⓘ</button>
           </div>
           <div class="card-body">

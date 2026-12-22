@@ -1347,3 +1347,48 @@ input[type="range"] {
   .changes-btn { padding: 2px 8px; font-size: 0.72rem; }
   .changes-drawer-panel { padding: 10px 14px; }
 }
+
+
+/* ==================== AURA INTENSITY + SNAPPY PICK ANIMATION ==================== */
+.aura-switch { align-items: center; }
+.aura-switch[hidden] { display: none; }
+.aura-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--muted);
+  padding: 0 4px 0 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+body.feat-off-aura .aura-switch { display: none !important; }
+.paw-pop {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) scale(0.4);
+  font-size: 2.4rem;
+  opacity: 0;
+  pointer-events: none;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.7));
+  z-index: 3;
+}
+.paw-pop.show { animation: paw-pop 180ms ease-out forwards; }
+@keyframes paw-pop {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.4); }
+  45% { opacity: 1; transform: translate(-50%, -60%) scale(1.15); }
+  100% { opacity: 0.9; transform: translate(-50%, -70%) scale(1); }
+}
+.breed-card.picked-snappy {
+  border-color: #FFD166;
+  box-shadow: 0 0 0 3px rgba(255, 209, 102, 0.55), 0 0 22px rgba(245, 166, 35, 0.35);
+  animation: gold-pulse 180ms ease-out;
+}
+@keyframes gold-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(255, 209, 102, 0.8); }
+  100% { box-shadow: 0 0 0 4px rgba(255, 209, 102, 0.45), 0 0 22px rgba(245, 166, 35, 0.35); }
+}
+body.feat-off-aura .paw-pop { display: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .paw-pop.show { animation: none; opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  .breed-card.picked-snappy { animation: none; }
+}

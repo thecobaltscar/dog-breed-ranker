@@ -57,6 +57,7 @@ const DEFAULT_STATE = {
   radarIds: [],
   barMode: "overall",
   scatterMode: "lifeWeight",
+  aura: "medium",
   tableSort: { key: "overallScore", dir: "desc" },
 };
 
@@ -64,6 +65,11 @@ const DEFAULT_STATE = {
 const FEATURES_KEY = "dog_breed_ranker_feature_flags_v1";
 // Each later addition registers itself here so it can be undone with one click.
 const FEATURE_REGISTRY = [];
+FEATURE_REGISTRY.push({
+  id: "aura",
+  title: "Coat Aura Intensity + Snappy Pick Animations",
+  desc: "Adds a Subtle / Medium / Vivid Aura control for the dark Coat-Matched backdrops and a quick gold-border pick pulse with a paw pop when you choose a breed.",
+});
 let featureFlags = loadFeatureFlags();
 
 function loadFeatureFlags() {
@@ -205,8 +211,31 @@ function getBackdropStyle(breed) {
   if (state.backdrop === "black") {
     return "#0B0B0D";
   }
-  const c = breed.backdropColor || "#1c1f29";
-  return `radial-gradient(circle at 50% 45%, ${c} 0%, #0B0B0D 100%)`;
+  let c = breed.backdropColor || "#1c1f29";
+  let stop = 100;
+  if (isFeatureOn("aura")) {
+    const lvl = AURA_LEVELS[state.aura] || AURA_LEVELS.medium;
+    c = scaleHexDark(c, lvl.mult, lvl.maxLum);
+    stop = lvl.stop;
+  }
+  return "radial-gradient(circle at 50% 45%, " + c + " 0%, #0B0B0D " + stop + "%)";
+}
+
+// Aura intensity: multiplies the (already dark) coat color; result luminance is always capped well below "bright".
+const AURA_LEVELS = {
+  subtle: { mult: 0.62, stop: 78, maxLum: 40 },
+  medium: { mult: 1.0, stop: 100, maxLum: 60 },
+  vivid: { mult: 1.5, stop: 100, maxLum: 82 },
+};
+
+function scaleHexDark(hex, mult, maxLum) {
+  const m = /^#?([0-9a-f]{6})$/i.exec(hex || "");
+  if (!m) return hex;
+  const n = parseInt(m[1], 16);
+  let rgb = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map(v => v * mult);
+  const lum = 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2];
+  if (lum > maxLum) rgb = rgb.map(v => v * (maxLum / lum));
+  return "#" + rgb.map(v => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, "0")).join("");
 }
 
 // ==================== SCORING ENGINE ====================
@@ -323,6 +352,7 @@ function pickSmartPair() {
 }
 
 function recordVote(winnerIdx) {
+  if (pickAnimating) return;
   const winner = currentPair[winnerIdx];
   const loser = currentPair[1 - winnerIdx];
   if (!winner || !loser) return;
@@ -353,12 +383,32 @@ function recordVote(winnerIdx) {
 
   // Brief visual pulse on picked card
   const cardEl = document.getElementById(winnerIdx === 0 ? "card-left" : "card-right");
+
+  if (isFeatureOn("aura")) {
+    // Snappy winner feedback (~180ms) BEFORE advancing to the next pair
+    pickAnimating = true;
+    const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    cardEl.classList.add("picked-snappy");
+    const paw = document.getElementById(winnerIdx === 0 ? "paw-left" : "paw-right");
+    if (paw) paw.classList.add("show");
+    renderHeaderStats();
+    setTimeout(() => {
+      cardEl.classList.remove("picked-snappy");
+      if (paw) paw.classList.remove("show");
+      pickAnimating = false;
+      pickSmartPair();
+      renderAll();
+    }, reduceMotion ? 60 : 180);
+    return;
+  }
+
   cardEl.classList.add("picked");
   setTimeout(() => cardEl.classList.remove("picked"), 160);
 
   pickSmartPair();
   renderAll();
 }
+let pickAnimating = false;
 
 function undoLastVote() {
   const last = state.history.pop();
@@ -390,6 +440,14 @@ function renderMatchup() {
 
   document.getElementById("bg-coat-btn").classList.toggle("active", state.backdrop === "coat");
   document.getElementById("bg-black-btn").classList.toggle("active", state.backdrop === "black");
+
+  const auraSwitch = document.getElementById("aura-switch");
+  if (auraSwitch) {
+    auraSwitch.hidden = !(isFeatureOn("aura") && state.backdrop === "coat");
+    auraSwitch.querySelectorAll("[data-aura]").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.aura === (state.aura || "medium"));
+    });
+  }
 
   const sides = [
     { idx: 0, prefix: "left" },
@@ -866,6 +924,11 @@ function bindEvents() {
   });
   document.getElementById("bg-black-btn").addEventListener("click", () => {
     state.backdrop = "black"; saveState(); renderAll();
+  });
+  document.querySelectorAll("#aura-switch [data-aura]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.aura = btn.dataset.aura; saveState(); renderAll();
+    });
   });
 
   document.getElementById("pool-weight-select").value = state.poolWeight;
