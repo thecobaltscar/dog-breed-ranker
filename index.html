@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B0B0D" />
+  <title>All-Breeds Dog Breed Ranker — Appearance Elo, Owner Qualities &amp; Charts</title>
+  <meta name="description" content="Rank all 204 AKC-recognized dog breeds by appearance with Elo either-or matchups, filter by owner qualities, and explore interactive radar, bar, and scatter charts." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="paw-badge" aria-hidden="true">🐾</span>
+        <div class="brand-text">
+          <h1>Dog Breed Ranker</h1>
+          <p class="subtitle">All <span id="hdr-breed-count">204</span> AKC Breeds · Appearance Elo &amp; Owner Match</p>
+        </div>
+      </div>
+      <div class="header-stats">
+        <span class="stat-pill" id="hdr-vote-pill">0 votes</span>
+        <span class="stat-pill accent" id="hdr-rated-pill">0 rated</span>
+      </div>
+    </div>
+
+    <nav class="tab-nav" role="tablist" aria-label="Main sections">
+      <button class="tab-btn active" role="tab" aria-selected="true" data-tab="matchup" id="tab-btn-matchup">
+        <span class="tab-icon" aria-hidden="true">⚔️</span>
+        <span>Appearance Matchup</span>
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="qualities" id="tab-btn-qualities">
+        <span class="tab-icon" aria-hidden="true">🎛️</span>
+        <span>Owner Qualities</span>
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="charts" id="tab-btn-charts">
+        <span class="tab-icon" aria-hidden="true">📊</span>
+        <span>Data &amp; Radar</span>
+      </button>
+    </nav>
+  </header>
+
+  <main class="app-main">
+    <!-- ==================== TAB 1: APPEARANCE MATCHUP ==================== -->
+    <section id="tab-matchup" class="tab-panel active" role="tabpanel" aria-labelledby="tab-btn-matchup">
+      <div class="arena-toolbar">
+        <div class="toolbar-group filters-group">
+          <label class="select-wrap" aria-label="Filter by weight class">
+            <select id="pool-weight-select">
+              <option value="all">All Weight Classes</option>
+              <option value="toy-small">Toy &amp; Small (&lt;25 lb)</option>
+              <option value="medium">Medium (25–55 lb)</option>
+              <option value="large">Large (55–90 lb)</option>
+              <option value="giant">Giant (90+ lb)</option>
+            </select>
+          </label>
+          <label class="select-wrap" aria-label="Filter by AKC group">
+            <select id="pool-group-select">
+              <option value="all">All AKC Groups</option>
+              <option value="Sporting">Sporting</option>
+              <option value="Hound">Hound</option>
+              <option value="Working">Working</option>
+              <option value="Terrier">Terrier</option>
+              <option value="Toy">Toy</option>
+              <option value="Non-Sporting">Non-Sporting</option>
+              <option value="Herding">Herding</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="toolbar-group controls-group">
+          <div class="backdrop-switch" role="group" aria-label="Photo backdrop style">
+            <button type="button" class="switch-btn active" id="bg-coat-btn" data-bg="coat">Coat-Matched</button>
+            <button type="button" class="switch-btn" id="bg-black-btn" data-bg="black">Pure Black</button>
+          </div>
+          <div class="action-btns">
+            <button type="button" class="ghost-btn" id="undo-btn" title="Undo last pick (Z or Backspace)" disabled>↩ Undo</button>
+            <button type="button" class="ghost-btn" id="skip-btn" title="Skip matchup (S or ↓)">Skip ⏭</button>
+            <button type="button" class="ghost-btn danger" id="reset-btn" title="Reset all Elo votes">Reset</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="matchup-meta">
+        <span id="pool-status-text">Pool: 204 breeds</span>
+        <span class="kbd-hint">Keys: ← / → or 1 / 2 to pick · S skip · Z undo</span>
+      </div>
+
+      <!-- ALWAYS 2-column side-by-side grid (portrait, landscape, desktop) -->
+      <div class="matchup-grid" id="matchup-grid">
+        <article class="breed-card" id="card-left" tabindex="0" role="button" aria-label="Pick left breed">
+          <div class="photo-stage" id="stage-left">
+            <img id="img-left" src="" alt="" decoding="async" />
+            <button type="button" class="info-fab" id="info-left" title="Inspect breed profile" aria-label="Inspect left breed">ⓘ</button>
+          </div>
+          <div class="card-body">
+            <h2 class="breed-name" id="name-left">Loading…</h2>
+            <div class="pill-row">
+              <span class="wc-pill" id="wc-left">—</span>
+              <span class="meta-pill" id="elo-left">Elo 1500</span>
+            </div>
+            <button type="button" class="pick-btn" id="pick-left">Pick 🐾</button>
+          </div>
+        </article>
+
+        <article class="breed-card" id="card-right" tabindex="0" role="button" aria-label="Pick right breed">
+          <div class="photo-stage" id="stage-right">
+            <img id="img-right" src="" alt="" decoding="async" />
+            <button type="button" class="info-fab" id="info-right" title="Inspect breed profile" aria-label="Inspect right breed">ⓘ</button>
+          </div>
+          <div class="card-body">
+            <h2 class="breed-name" id="name-right">Loading…</h2>
+            <div class="pill-row">
+              <span class="wc-pill" id="wc-right">—</span>
+              <span class="meta-pill" id="elo-right">Elo 1500</span>
+            </div>
+            <button type="button" class="pick-btn" id="pick-right">Pick 🐾</button>
+          </div>
+        </article>
+      </div>
+
+      <section class="mini-board-section">
+        <div class="section-head">
+          <h3>🏆 Current Appearance Leaders (in pool)</h3>
+          <span class="muted-note" id="mini-board-note">Tap any breed to inspect its full profile</span>
+        </div>
+        <div class="mini-board-grid" id="mini-board-grid"></div>
+      </section>
+    </section>
+
+    <!-- ==================== TAB 2: OWNER QUALITIES ==================== -->
+    <section id="tab-qualities" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-qualities">
+      <div class="qualities-layout">
+        <aside class="controls-card">
+          <div class="section-head">
+            <h2>🎛️ Tune Your Ideal Dog</h2>
+            <button type="button" class="ghost-btn small" id="clear-qualities-btn">Reset Filters</button>
+          </div>
+
+          <div class="blend-box">
+            <div class="blend-header">
+              <strong>Overall Score Blend</strong>
+              <span id="blend-label" class="accent-text">50% Appearance · 50% Qualities</span>
+            </div>
+            <input type="range" id="blend-slider" min="0" max="100" step="5" value="50" />
+            <div class="blend-ends">
+              <span>100% Owner Qualities</span>
+              <span>100% Appearance Elo</span>
+            </div>
+          </div>
+
+          <div class="filter-block">
+            <h3>Pool Filters</h3>
+            <div class="dual-selects">
+              <label class="select-wrap">
+                <select id="q-weight-select">
+                  <option value="all">All Weight Classes</option>
+                  <option value="toy-small">Toy &amp; Small (&lt;25 lb)</option>
+                  <option value="medium">Medium (25–55 lb)</option>
+                  <option value="large">Large (55–90 lb)</option>
+                  <option value="giant">Giant (90+ lb)</option>
+                </select>
+              </label>
+              <label class="select-wrap">
+                <select id="q-group-select">
+                  <option value="all">All AKC Groups</option>
+                  <option value="Sporting">Sporting</option>
+                  <option value="Hound">Hound</option>
+                  <option value="Working">Working</option>
+                  <option value="Terrier">Terrier</option>
+                  <option value="Toy">Toy</option>
+                  <option value="Non-Sporting">Non-Sporting</option>
+                  <option value="Herding">Herding</option>
+                </select>
+              </label>
+            </div>
+          </div>
+
+          <div class="filter-block">
+            <h3>Hard-Filter Toggles</h3>
+            <div class="chip-grid" id="hard-filter-chips">
+              <button type="button" class="chip-btn" data-filter="lowShedding">Low Shedding (≤2)</button>
+              <button type="button" class="chip-btn" data-filter="apartment">Apartment Friendly (≥4)</button>
+              <button type="button" class="chip-btn" data-filter="longLife">Long Lifespan (≥12 yr)</button>
+              <button type="button" class="chip-btn" data-filter="trainable">High Trainability (≥4)</button>
+              <button type="button" class="chip-btn" data-filter="family">Family Friendly (≥4)</button>
+              <button type="button" class="chip-btn" data-filter="quiet">Quiet (Barking ≤2)</button>
+            </div>
+          </div>
+
+          <div class="filter-block">
+            <h3>Target &amp; Priority Sliders (1–5)</h3>
+            <div class="sliders-list" id="quality-sliders"></div>
+          </div>
+        </aside>
+
+        <div class="shortlist-pane">
+          <div class="section-head">
+            <h2>🐾 Matching Breeds <span class="count-badge" id="shortlist-count">204</span></h2>
+            <span class="muted-note">Sorted by Overall Blended Score</span>
+          </div>
+          <div class="shortlist-grid" id="shortlist-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: DATA, GRAPHS & RADAR ==================== -->
+    <section id="tab-charts" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-charts">
+      <div class="charts-grid">
+        <!-- Radar / Web Chart -->
+        <section class="chart-card span-2">
+          <div class="section-head wrap">
+            <div>
+              <h2>🕸️ 7-Axis Breed Comparison Radar ("Web" Chart)</h2>
+              <p class="muted-note">Compare up to 3 breeds across Energy, Trainability, Friendliness, Low Shedding, Low Grooming, Apartment Fit &amp; Lifespan</p>
+            </div>
+            <button type="button" class="primary-btn small" id="compare-top3-btn">✨ Compare My Top 3</button>
+          </div>
+          <div class="radar-controls">
+            <label class="radar-pick p1"><span class="dot c1"></span><select id="radar-select-0" aria-label="Compare breed 1"></select></label>
+            <label class="radar-pick p2"><span class="dot c2"></span><select id="radar-select-1" aria-label="Compare breed 2"></select></label>
+            <label class="radar-pick p3"><span class="dot c3"></span><select id="radar-select-2" aria-label="Compare breed 3"></select></label>
+          </div>
+          <div class="radar-wrap" id="radar-chart-wrap"></div>
+        </section>
+
+        <!-- Top 15 Horizontal Bar Chart -->
+        <section class="chart-card">
+          <div class="section-head wrap">
+            <h2>🏆 Top 15 Ranked Breeds</h2>
+            <div class="mini-toggle" role="group" aria-label="Top 15 metric">
+              <button type="button" class="switch-btn active" id="bar-overall-btn" data-mode="overall">Overall</button>
+              <button type="button" class="switch-btn" id="bar-elo-btn" data-mode="elo">Appearance Elo</button>
+            </div>
+          </div>
+          <div class="bar-chart-list" id="top15-chart"></div>
+        </section>
+
+        <!-- Weight Class Breakdown -->
+        <section class="chart-card">
+          <div class="section-head">
+            <h2>⚖️ Weight Class Breakdown</h2>
+            <span class="muted-note">Average Overall Score &amp; breed count</span>
+          </div>
+          <div class="wc-breakdown-list" id="wc-breakdown-chart"></div>
+        </section>
+
+        <!-- Interactive Scatter Plot -->
+        <section class="chart-card span-2">
+          <div class="section-head wrap">
+            <div>
+              <h2>📈 Interactive Breed Scatter Plot</h2>
+              <p class="muted-note">Hover or tap any dot for details; click to inspect its profile</p>
+            </div>
+            <div class="mini-toggle" role="group" aria-label="Scatter axes">
+              <button type="button" class="switch-btn active" id="scat-lw-btn" data-mode="lifeWeight">Lifespan vs. Weight</button>
+              <button type="button" class="switch-btn" id="scat-es-btn" data-mode="energyShed">Energy vs. Shedding</button>
+            </div>
+          </div>
+          <div class="scatter-legend">
+            <span><i class="dot wc-toy-small"></i>Toy &amp; Small (&lt;25 lb)</span>
+            <span><i class="dot wc-medium"></i>Medium (25–55 lb)</span>
+            <span><i class="dot wc-large"></i>Large (55–90 lb)</span>
+            <span><i class="dot wc-giant"></i>Giant (90+ lb)</span>
+          </div>
+          <div class="scatter-wrap" id="scatter-chart-wrap">
+            <div class="scatter-tooltip" id="scatter-tooltip" hidden></div>
+          </div>
+        </section>
+
+        <!-- Full Breed Table -->
+        <section class="chart-card span-2">
+          <div class="section-head wrap">
+            <h2>📋 Full All-Breeds Directory</h2>
+            <input type="search" id="table-search" class="search-input" placeholder="Search breed, group, temperament, origin…" aria-label="Search breeds" />
+          </div>
+          <div class="table-scroll">
+            <table class="breed-table" id="breed-table">
+              <thead>
+                <tr>
+                  <th data-sort="rank">#</th>
+                  <th data-sort="name">Breed</th>
+                  <th data-sort="group">AKC Group</th>
+                  <th data-sort="avgWeight">Weight</th>
+                  <th data-sort="avgLifespan">Lifespan</th>
+                  <th data-sort="elo">Elo</th>
+                  <th data-sort="qualityScore">Quality %</th>
+                  <th data-sort="overallScore" class="sorted-desc">Overall</th>
+                </tr>
+              </thead>
+              <tbody id="breed-table-body"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== BREED PROFILE MODAL ==================== -->
+  <div class="modal-backdrop" id="breed-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="modal-close-btn" aria-label="Close profile">✕</button>
+      <div class="modal-hero" id="modal-hero">
+        <img id="modal-img" src="" alt="" />
+      </div>
+      <div class="modal-body">
+        <div class="modal-title-row">
+          <div>
+            <h2 id="modal-title">Breed Name</h2>
+            <p class="muted-note" id="modal-sub">Group · Origin</p>
+          </div>
+          <span class="score-badge large" id="modal-overall-badge">85</span>
+        </div>
+
+        <div class="modal-pills" id="modal-pills"></div>
+        <p class="modal-temperament" id="modal-temperament"></p>
+        <div class="modal-stats-grid" id="modal-stats-grid"></div>
+
+        <div class="modal-footer">
+          <button type="button" class="primary-btn" id="modal-radar-btn">🕸️ Add to Radar Chart</button>
+          <button type="button" class="ghost-btn" id="modal-done-btn">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CONFIRM RESET MODAL ==================== -->
+  <div class="modal-backdrop" id="reset-modal" hidden role="dialog" aria-modal="true" aria-labelledby="reset-modal-title">
+    <div class="modal-card compact">
+      <h2 id="reset-modal-title">Reset All Appearance Rankings?</h2>
+      <p class="muted-note">This clears all your Elo ratings, wins/losses, and vote history back to 1500. Your saved owner-quality sliders stay intact.</p>
+      <div class="modal-footer">
+        <button type="button" class="ghost-btn" id="reset-cancel-btn">Cancel</button>
+        <button type="button" class="danger-btn" id="reset-confirm-btn">Yes, Reset Votes</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="app-footer">
+    <span>🐾 Built for dog lovers · All photos self-hosted · Rankings saved automatically in your browser</span>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

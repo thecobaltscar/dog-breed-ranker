@@ -1,0 +1,907 @@
+const STORAGE_KEY = "dog_breed_ranker_v2_state";
+
+const WEIGHT_LABELS = {
+  "toy-small": "Toy & Small",
+  "medium": "Medium",
+  "large": "Large",
+  "giant": "Giant",
+};
+
+const WEIGHT_COLORS = {
+  "toy-small": "#60A5FA",
+  "medium": "#34D399",
+  "large": "#FBBF24",
+  "giant": "#FB7185",
+};
+
+const SLIDER_DEFS = [
+  { key: "shedding", label: "Shedding Tolerance", low: "Low shed only", high: "Heavy okay", type: "tolerance" },
+  { key: "energy", label: "Ideal Energy Level", low: "Chill / calm", high: "High energy", type: "target" },
+  { key: "trainability", label: "Trainability Priority", low: "Flexible", high: "Must be easy", type: "priority" },
+  { key: "friendliness", label: "Friendliness Priority", low: "Aloof okay", high: "Super social", type: "priority" },
+  { key: "grooming", label: "Grooming Tolerance", low: "Low upkeep", high: "High upkeep ok", type: "tolerance" },
+  { key: "barking", label: "Barking Tolerance", low: "Quiet please", high: "Vocal is fine", type: "tolerance" },
+  { key: "apartmentFit", label: "Apartment Fit Priority", low: "Have big yard", high: "Small space", type: "priority" },
+  { key: "lifespan", label: "Long Lifespan Priority", low: "Any lifespan", high: "Longest life", type: "priority" },
+];
+
+const DEFAULT_STATE = {
+  elo: {},
+  wins: {},
+  losses: {},
+  history: [],
+  backdrop: "coat",
+  poolWeight: "all",
+  poolGroup: "all",
+  qWeight: "all",
+  qGroup: "all",
+  blend: 50,
+  hardFilters: {
+    lowShedding: false,
+    apartment: false,
+    longLife: false,
+    trainable: false,
+    family: false,
+    quiet: false,
+  },
+  sliders: {
+    shedding: 3,
+    energy: 3,
+    trainability: 4,
+    friendliness: 4,
+    grooming: 3,
+    barking: 3,
+    apartmentFit: 3,
+    lifespan: 4,
+  },
+  radarIds: [],
+  barMode: "overall",
+  scatterMode: "lifeWeight",
+  tableSort: { key: "overallScore", dir: "desc" },
+};
+
+let breeds = [];
+let breedById = new Map();
+let state = loadState();
+let currentPair = [null, null];
+let lastPairKey = "";
+let activeModalBreedId = null;
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return structuredClone(DEFAULT_STATE);
+    const parsed = JSON.parse(raw);
+    return {
+      ...structuredClone(DEFAULT_STATE),
+      ...parsed,
+      hardFilters: { ...DEFAULT_STATE.hardFilters, ...(parsed.hardFilters || {}) },
+      sliders: { ...DEFAULT_STATE.sliders, ...(parsed.sliders || {}) },
+      tableSort: { ...DEFAULT_STATE.tableSort, ...(parsed.tableSort || {}) },
+    };
+  } catch {
+    return structuredClone(DEFAULT_STATE);
+  }
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch {
+    // ignore quota errors
+  }
+}
+
+function getElo(id) {
+  return state.elo[id] ?? 1500;
+}
+
+function getVotes(id) {
+  return (state.wins[id] || 0) + (state.losses[id] || 0);
+}
+
+function getBackdropStyle(breed) {
+  if (state.backdrop === "black") {
+    return "#0B0B0D";
+  }
+  const c = breed.backdropColor || "#1c1f29";
+  return `radial-gradient(circle at 50% 45%, ${c} 0%, #0B0B0D 100%)`;
+}
+
+// ==================== SCORING ENGINE ====================
+function computeQualityScore(b) {
+  const s = state.sliders;
+  let total = 0;
+  let maxTotal = 0;
+
+  // Tolerance metrics: if breed <= tolerance, full score; if above, penalized proportionally
+  const tolKeys = ["shedding", "grooming", "barking"];
+  for (const k of tolKeys) {
+    const tol = s[k];
+    const weight = 6 - tol; // stricter tolerance = higher weight
+    const diff = Math.max(0, b[k] - tol);
+    const score = Math.max(0, 1 - diff / 4);
+    total += score * weight;
+    maxTotal += weight;
+  }
+
+  // Target metric: energy
+  const eDiff = Math.abs(b.energy - s.energy);
+  const eScore = Math.max(0, 1 - eDiff / 4);
+  total += eScore * 3.5;
+  maxTotal += 3.5;
+
+  // Priority metrics: higher breed stat = better, weighted by user priority
+  const prioKeys = ["trainability", "friendliness", "apartmentFit"];
+  for (const k of prioKeys) {
+    const w = s[k];
+    const score = (b[k] - 1) / 4;
+    total += score * w;
+    maxTotal += w;
+  }
+
+  // Lifespan priority (normalize avgLifespan 7..16 yrs -> 0..1)
+  const lNorm = Math.max(0, Math.min(1, (b.avgLifespan - 7) / 9));
+  total += lNorm * s.lifespan;
+  maxTotal += s.lifespan;
+
+  return Math.round((total / (maxTotal || 1)) * 100);
+}
+
+function computeAllScores() {
+  const elos = breeds.map(b => getElo(b.id));
+  const minElo = Math.min(...elos);
+  const maxElo = Math.max(...elos);
+  const span = Math.max(120, maxElo - minElo);
+  const appWeight = state.blend / 100;
+  const qualWeight = 1 - appWeight;
+
+  return breeds.map(b => {
+    const elo = Math.round(getElo(b.id));
+    const appNorm = maxElo === minElo ? 50 : Math.round(((elo - minElo) / span) * 100);
+    const qualityScore = computeQualityScore(b);
+    const overallScore = Math.round(appNorm * appWeight + qualityScore * qualWeight);
+    return {
+      ...b,
+      elo,
+      wins: state.wins[b.id] || 0,
+      losses: state.losses[b.id] || 0,
+      votes: getVotes(b.id),
+      appNorm,
+      qualityScore,
+      overallScore,
+    };
+  });
+}
+
+// ==================== ELO MATCHUP ENGINE ====================
+function getMatchupPool() {
+  return breeds.filter(b => {
+    if (state.poolWeight !== "all" && b.weightClass !== state.poolWeight) return false;
+    if (state.poolGroup !== "all" && b.group !== state.poolGroup) return false;
+    return true;
+  });
+}
+
+function pickSmartPair() {
+  const pool = getMatchupPool();
+  if (pool.length < 2) {
+    currentPair = [pool[0] || null, null];
+    return;
+  }
+
+  // Prefer under-voted breeds first, then pair with similar Elo
+  const sortedByVotes = [...pool].sort((a, b) => getVotes(a.id) - getVotes(b.id));
+  const minVotes = getVotes(sortedByVotes[0].id);
+  const lowVoted = sortedByVotes.filter(b => getVotes(b.id) <= minVotes + 1);
+  const candidatePool = lowVoted.length >= 2 ? lowVoted : pool;
+
+  let bestA = candidatePool[Math.floor(Math.random() * candidatePool.length)];
+  const eloA = getElo(bestA.id);
+
+  // Pick B with similar Elo (weighted random among closest 12 opponents)
+  const opponents = pool
+    .filter(b => b.id !== bestA.id)
+    .sort((a, b) => {
+      const diffA = Math.abs(getElo(a.id) - eloA) + getVotes(a.id) * 8;
+      const diffB = Math.abs(getElo(b.id) - eloA) + getVotes(b.id) * 8;
+      return diffA - diffB;
+    });
+
+  const topK = opponents.slice(0, Math.min(10, opponents.length));
+  let bestB = topK[Math.floor(Math.random() * topK.length)];
+
+  const key = [bestA.id, bestB.id].sort().join("|");
+  if (key === lastPairKey && opponents.length > 1) {
+    bestB = opponents[1];
+  }
+  lastPairKey = [bestA.id, bestB.id].sort().join("|");
+
+  // Randomize left/right side
+  currentPair = Math.random() < 0.5 ? [bestA, bestB] : [bestB, bestA];
+}
+
+function recordVote(winnerIdx) {
+  const winner = currentPair[winnerIdx];
+  const loser = currentPair[1 - winnerIdx];
+  if (!winner || !loser) return;
+
+  const rw = getElo(winner.id);
+  const rl = getElo(loser.id);
+  const expectedW = 1 / (1 + Math.pow(10, (rl - rw) / 400));
+  const expectedL = 1 - expectedW;
+  const K = 32;
+
+  const newRw = rw + K * (1 - expectedW);
+  const newRl = rl + K * (0 - expectedL);
+
+  state.history.push({
+    winnerId: winner.id,
+    loserId: loser.id,
+    prevW: rw,
+    prevL: rl,
+  });
+  if (state.history.length > 500) state.history.shift();
+
+  state.elo[winner.id] = newRw;
+  state.elo[loser.id] = newRl;
+  state.wins[winner.id] = (state.wins[winner.id] || 0) + 1;
+  state.losses[loser.id] = (state.losses[loser.id] || 0) + 1;
+
+  saveState();
+
+  // Brief visual pulse on picked card
+  const cardEl = document.getElementById(winnerIdx === 0 ? "card-left" : "card-right");
+  cardEl.classList.add("picked");
+  setTimeout(() => cardEl.classList.remove("picked"), 160);
+
+  pickSmartPair();
+  renderAll();
+}
+
+function undoLastVote() {
+  const last = state.history.pop();
+  if (!last) return;
+  state.elo[last.winnerId] = last.prevW;
+  state.elo[last.loserId] = last.prevL;
+  state.wins[last.winnerId] = Math.max(0, (state.wins[last.winnerId] || 1) - 1);
+  state.losses[last.loserId] = Math.max(0, (state.losses[last.loserId] || 1) - 1);
+  saveState();
+  currentPair = [breedById.get(last.winnerId), breedById.get(last.loserId)];
+  renderAll();
+}
+
+// ==================== RENDERERS ====================
+function renderHeaderStats() {
+  const totalVotes = state.history.length;
+  const ratedCount = breeds.filter(b => getVotes(b.id) > 0).length;
+  document.getElementById("hdr-breed-count").textContent = String(breeds.length);
+  document.getElementById("hdr-vote-pill").textContent = `${totalVotes} ${totalVotes === 1 ? "vote" : "votes"}`;
+  document.getElementById("hdr-rated-pill").textContent = `${ratedCount}/${breeds.length} rated`;
+  document.getElementById("undo-btn").disabled = state.history.length === 0;
+}
+
+function renderMatchup() {
+  const pool = getMatchupPool();
+  const ratedInPool = pool.filter(b => getVotes(b.id) > 0).length;
+  document.getElementById("pool-status-text").textContent =
+    `Pool: ${pool.length} breeds · ${ratedInPool} rated`;
+
+  document.getElementById("bg-coat-btn").classList.toggle("active", state.backdrop === "coat");
+  document.getElementById("bg-black-btn").classList.toggle("active", state.backdrop === "black");
+
+  const sides = [
+    { idx: 0, prefix: "left" },
+    { idx: 1, prefix: "right" },
+  ];
+
+  for (const { idx, prefix } of sides) {
+    const b = currentPair[idx];
+    const card = document.getElementById(`card-${prefix}`);
+    if (!b) {
+      document.getElementById(`name-${prefix}`).textContent = "Need ≥2 breeds in pool";
+      document.getElementById(`img-${prefix}`).removeAttribute("src");
+      document.getElementById(`wc-${prefix}`).textContent = "—";
+      document.getElementById(`elo-${prefix}`).textContent = "—";
+      card.style.opacity = "0.5";
+      continue;
+    }
+    card.style.opacity = "1";
+    const stage = document.getElementById(`stage-${prefix}`);
+    stage.style.background = getBackdropStyle(b);
+
+    const img = document.getElementById(`img-${prefix}`);
+    img.src = b.image;
+    img.alt = b.name;
+
+    document.getElementById(`name-${prefix}`).textContent = b.name;
+    const wcEl = document.getElementById(`wc-${prefix}`);
+    wcEl.textContent = `${WEIGHT_LABELS[b.weightClass]} · ${b.weightMin}–${b.weightMax} lb`;
+    wcEl.className = `wc-pill wc-${b.weightClass}`;
+
+    const eloVal = Math.round(getElo(b.id));
+    const v = getVotes(b.id);
+    document.getElementById(`elo-${prefix}`).textContent = `Elo ${eloVal}${v ? ` (${v})` : ""}`;
+  }
+
+  // Mini leaderboard of top 6 in current pool
+  const top6 = [...pool]
+    .sort((a, b) => getElo(b.id) - getElo(a.id) || getVotes(b.id) - getVotes(a.id))
+    .slice(0, 6);
+
+  const grid = document.getElementById("mini-board-grid");
+  grid.innerHTML = top6.map((b, i) => `
+    <div class="mini-card" data-inspect="${b.id}">
+      <div class="mini-thumb" style="background: ${getBackdropStyle(b)}">
+        <img src="${b.image}" alt="${b.name}" loading="lazy" />
+      </div>
+      <div class="mini-info">
+        <div class="mini-rank">#${i + 1} · Elo ${Math.round(getElo(b.id))}</div>
+        <div class="mini-name">${b.name}</div>
+        <div class="mini-elo">${state.wins[b.id] || 0}W–${state.losses[b.id] || 0}L</div>
+      </div>
+    </div>
+  `).join("");
+}
+
+function renderQualities(scored) {
+  document.getElementById("blend-slider").value = String(state.blend);
+  document.getElementById("blend-label").textContent =
+    `${state.blend}% Appearance · ${100 - state.blend}% Qualities`;
+
+  // Update hard-filter chip states
+  document.querySelectorAll("#hard-filter-chips .chip-btn").forEach(btn => {
+    btn.classList.toggle("active", Boolean(state.hardFilters[btn.dataset.filter]));
+  });
+
+  const filtered = scored.filter(b => {
+    if (state.qWeight !== "all" && b.weightClass !== state.qWeight) return false;
+    if (state.qGroup !== "all" && b.group !== state.qGroup) return false;
+    if (state.hardFilters.lowShedding && b.shedding > 2) return false;
+    if (state.hardFilters.apartment && b.apartmentFit < 4) return false;
+    if (state.hardFilters.longLife && b.avgLifespan < 12) return false;
+    if (state.hardFilters.trainable && b.trainability < 4) return false;
+    if (state.hardFilters.family && b.friendliness < 4) return false;
+    if (state.hardFilters.quiet && b.barking > 2) return false;
+    return true;
+  }).sort((a, b) => b.overallScore - a.overallScore || b.elo - a.elo);
+
+  document.getElementById("shortlist-count").textContent = String(filtered.length);
+
+  const container = document.getElementById("shortlist-grid");
+  if (filtered.length === 0) {
+    container.innerHTML = `<p class="muted-note">No breeds match all active hard filters — try toggling one off!</p>`;
+    return;
+  }
+
+  container.innerHTML = filtered.slice(0, 60).map((b, idx) => `
+    <article class="short-card" data-inspect="${b.id}">
+      <div class="short-stage" style="background: ${getBackdropStyle(b)}">
+        <img src="${b.image}" alt="${b.name}" loading="lazy" />
+        <span class="score-badge">#${idx + 1} · ${b.overallScore}</span>
+      </div>
+      <div class="short-body">
+        <h3 class="short-name">${b.name}</h3>
+        <div class="short-sub">${b.group} · ${b.weightMin}–${b.weightMax} lb · ${b.lifespanMin}–${b.lifespanMax} yr</div>
+        <div class="short-traits">
+          <span class="meta-pill">Elo ${b.elo}</span>
+          <span class="meta-pill">Qual ${b.qualityScore}%</span>
+          <span class="meta-pill">Shed ${b.shedding}/5</span>
+          <span class="meta-pill">Energy ${b.energy}/5</span>
+        </div>
+      </div>
+    </article>
+  `).join("");
+}
+
+// ==================== RADAR / WEB CHART ====================
+function renderRadar(scored) {
+  const scoredById = new Map(scored.map(b => [b.id, b]));
+  if (state.radarIds.length !== 3 || state.radarIds.some(id => !scoredById.has(id))) {
+    const top3 = [...scored].sort((a, b) => b.overallScore - a.overallScore).slice(0, 3);
+    state.radarIds = top3.map(b => b.id);
+  }
+
+  const sortedAlpha = [...breeds].sort((a, b) => a.name.localeCompare(b.name));
+  const optionsHtml = sortedAlpha.map(b => `<option value="${b.id}">${b.name}</option>`).join("");
+  for (let i = 0; i < 3; i++) {
+    const sel = document.getElementById(`radar-select-${i}`);
+    if (sel.options.length !== sortedAlpha.length) sel.innerHTML = optionsHtml;
+    sel.value = state.radarIds[i];
+  }
+
+  const axes = [
+    { label: "Energy", fn: b => b.energy },
+    { label: "Trainability", fn: b => b.trainability },
+    { label: "Friendliness", fn: b => b.friendliness },
+    { label: "Low Shedding", fn: b => 6 - b.shedding },
+    { label: "Low Grooming", fn: b => 6 - b.grooming },
+    { label: "Apartment Fit", fn: b => b.apartmentFit },
+    { label: "Lifespan", fn: b => Math.max(1, Math.min(5, 1 + ((b.avgLifespan - 7) / 9) * 4)) },
+  ];
+
+  const cx = 230, cy = 205, R = 140;
+  const n = axes.length;
+  const angle = i => -Math.PI / 2 + (i * 2 * Math.PI) / n;
+  const pt = (i, val) => {
+    const r = (val / 5) * R;
+    return [cx + r * Math.cos(angle(i)), cy + r * Math.sin(angle(i))];
+  };
+
+  let rings = "";
+  for (let lvl = 1; lvl <= 5; lvl++) {
+    const pts = axes.map((_, i) => pt(i, lvl).map(v => v.toFixed(1)).join(",")).join(" ");
+    rings += `<polygon points="${pts}" fill="none" stroke="#2A3042" stroke-width="1" />`;
+  }
+
+  let spokes = "";
+  let labels = "";
+  axes.forEach((ax, i) => {
+    const [x, y] = pt(i, 5);
+    spokes += `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#2A3042" stroke-width="1" />`;
+    const [lx, ly] = pt(i, 5.85);
+    const anchor = Math.abs(lx - cx) < 12 ? "middle" : (lx > cx ? "start" : "end");
+    labels += `<text x="${lx.toFixed(1)}" y="${(ly + 4).toFixed(1)}" fill="#C5CCE0" font-size="11.5" font-weight="600" text-anchor="${anchor}">${ax.label}</text>`;
+  });
+
+  const colors = ["#F5A623", "#38D9C0", "#FF6B7A"];
+  let polys = "";
+  state.radarIds.forEach((id, idx) => {
+    const b = scoredById.get(id);
+    if (!b) return;
+    const pts = axes.map((ax, i) => pt(i, ax.fn(b)).map(v => v.toFixed(1)).join(",")).join(" ");
+    polys += `
+      <polygon points="${pts}" fill="${colors[idx]}" fill-opacity="0.20" stroke="${colors[idx]}" stroke-width="2.4" />
+      ${axes.map((ax, i) => {
+        const [px, py] = pt(i, ax.fn(b));
+        return `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="3.5" fill="${colors[idx]}" />`;
+      }).join("")}
+    `;
+  });
+
+  document.getElementById("radar-chart-wrap").innerHTML = `
+    <svg viewBox="0 0 460 410" role="img" aria-label="7-axis breed comparison radar chart">
+      ${rings}
+      ${spokes}
+      ${polys}
+      ${labels}
+    </svg>
+  `;
+}
+
+// ==================== TOP 15 BAR CHART ====================
+function renderTop15(scored) {
+  document.getElementById("bar-overall-btn").classList.toggle("active", state.barMode === "overall");
+  document.getElementById("bar-elo-btn").classList.toggle("active", state.barMode === "elo");
+
+  const key = state.barMode === "elo" ? "elo" : "overallScore";
+  const top15 = [...scored].sort((a, b) => b[key] - a[key]).slice(0, 15);
+  const maxVal = state.barMode === "elo" ? Math.max(1600, top15[0]?.elo || 1600) : 100;
+  const minVal = state.barMode === "elo" ? Math.min(1400, top15[top15.length - 1]?.elo || 1400) : 0;
+
+  document.getElementById("top15-chart").innerHTML = top15.map((b, i) => {
+    const pct = Math.max(8, Math.round(((b[key] - minVal) / Math.max(1, maxVal - minVal)) * 100));
+    return `
+      <div class="bar-row" data-inspect="${b.id}">
+        <span class="bar-label">${i + 1}. ${b.name}</span>
+        <div class="bar-track"><div class="bar-fill" style="width: ${pct}%"></div></div>
+        <span class="bar-val">${b[key]}</span>
+      </div>
+    `;
+  }).join("");
+}
+
+// ==================== WEIGHT CLASS BREAKDOWN ====================
+function renderWeightBreakdown(scored) {
+  const order = ["toy-small", "medium", "large", "giant"];
+  const html = order.map(wc => {
+    const list = scored.filter(b => b.weightClass === wc);
+    const avgOverall = list.length ? Math.round(list.reduce((s, b) => s + b.overallScore, 0) / list.length) : 0;
+    const avgElo = list.length ? Math.round(list.reduce((s, b) => s + b.elo, 0) / list.length) : 1500;
+    const topBreed = [...list].sort((a, b) => b.overallScore - a.overallScore)[0];
+    return `
+      <div class="wc-row">
+        <div class="wc-row-top">
+          <span><i class="dot wc-${wc}" style="margin-right:6px"></i>${WEIGHT_LABELS[wc]} (${list.length} breeds)</span>
+          <span style="color:#FFD166">Avg ${avgOverall}</span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill" style="width:${avgOverall}%; background:${WEIGHT_COLORS[wc]}"></div>
+        </div>
+        <div class="wc-row-sub">
+          <span>Avg Elo: ${avgElo}</span>
+          <span>Leader: ${topBreed ? topBreed.name : "—"}</span>
+        </div>
+      </div>
+    `;
+  }).join("");
+  document.getElementById("wc-breakdown-chart").innerHTML = html;
+}
+
+// ==================== INTERACTIVE SCATTER PLOT ====================
+function renderScatter(scored) {
+  document.getElementById("scat-lw-btn").classList.toggle("active", state.scatterMode === "lifeWeight");
+  document.getElementById("scat-es-btn").classList.toggle("active", state.scatterMode === "energyShed");
+
+  const W = 720, H = 310, padL = 48, padR = 20, padT = 18, padB = 40;
+  const plotW = W - padL - padR;
+  const plotH = H - padT - padB;
+  const isLW = state.scatterMode === "lifeWeight";
+
+  const xMin = isLW ? 0 : 0.6, xMax = isLW ? 190 : 5.4;
+  const yMin = isLW ? 6 : 0.6, yMax = isLW ? 17 : 5.4;
+  const xLabel = isLW ? "Average Weight (lbs)" : "Energy Level (1–5)";
+  const yLabel = isLW ? "Average Lifespan (years)" : "Shedding Level (1–5)";
+
+  const sx = v => padL + ((v - xMin) / (xMax - xMin)) * plotW;
+  const sy = v => padT + plotH - ((v - yMin) / (yMax - yMin)) * plotH;
+
+  // Deterministic tiny jitter for discrete 1-5 plot so overlapping breeds are visible
+  const jitter = (id, salt) => {
+    let h = salt;
+    for (let i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) % 997;
+    return ((h / 997) - 0.5) * 0.34;
+  };
+
+  let grid = "";
+  const xTicks = isLW ? [0, 25, 55, 90, 130, 175] : [1, 2, 3, 4, 5];
+  const yTicks = isLW ? [7, 9, 11, 13, 15, 17] : [1, 2, 3, 4, 5];
+
+  for (const xt of xTicks) {
+    const x = sx(xt).toFixed(1);
+    grid += `<line x1="${x}" y1="${padT}" x2="${x}" y2="${padT + plotH}" stroke="#232838" stroke-dasharray="3,3" />`;
+    grid += `<text x="${x}" y="${H - 22}" fill="#9BA3B4" font-size="10.5" text-anchor="middle">${xt}</text>`;
+  }
+  for (const yt of yTicks) {
+    const y = sy(yt).toFixed(1);
+    grid += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#232838" stroke-dasharray="3,3" />`;
+    grid += `<text x="${padL - 8}" y="${(Number(y) + 3.5).toFixed(1)}" fill="#9BA3B4" font-size="10.5" text-anchor="end">${yt}</text>`;
+  }
+
+  const dots = scored.map(b => {
+    const xv = isLW ? Math.min(185, b.avgWeight) : b.energy + jitter(b.id, 17);
+    const yv = isLW ? b.avgLifespan : b.shedding + jitter(b.id, 53);
+    const cx = sx(xv).toFixed(1);
+    const cy = sy(yv).toFixed(1);
+    const col = WEIGHT_COLORS[b.weightClass];
+    return `<circle class="scat-dot" data-id="${b.id}" cx="${cx}" cy="${cy}" r="5" fill="${col}" fill-opacity="0.82" stroke="#0B0B0D" stroke-width="1" style="cursor:pointer" />`;
+  }).join("");
+
+  const wrap = document.getElementById("scatter-chart-wrap");
+  const tooltip = document.getElementById("scatter-tooltip");
+  wrap.querySelector("svg")?.remove();
+  wrap.insertAdjacentHTML("afterbegin", `
+    <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${yLabel} versus ${xLabel}">
+      ${grid}
+      <text x="${padL + plotW / 2}" y="${H - 4}" fill="#C5CCE0" font-size="11.5" font-weight="650" text-anchor="middle">${xLabel}</text>
+      <text x="14" y="${padT + plotH / 2}" fill="#C5CCE0" font-size="11.5" font-weight="650" text-anchor="middle" transform="rotate(-90 14 ${padT + plotH / 2})">${yLabel}</text>
+      ${dots}
+    </svg>
+  `);
+
+  const scoredMap = new Map(scored.map(b => [b.id, b]));
+  wrap.querySelectorAll(".scat-dot").forEach(dot => {
+    const showTip = (ev) => {
+      const b = scoredMap.get(dot.dataset.id);
+      if (!b) return;
+      tooltip.hidden = false;
+      tooltip.innerHTML = `
+        <strong>${b.name}</strong><br/>
+        ${WEIGHT_LABELS[b.weightClass]} · ${b.avgWeight} lb · ${b.avgLifespan} yr<br/>
+        Energy ${b.energy}/5 · Shed ${b.shedding}/5 · Overall ${b.overallScore}
+      `;
+      const rect = wrap.getBoundingClientRect();
+      const x = Math.min(rect.width - 190, Math.max(8, ev.clientX - rect.left + 12));
+      const y = Math.max(8, ev.clientY - rect.top - 58);
+      tooltip.style.left = `${x}px`;
+      tooltip.style.top = `${y}px`;
+    };
+    dot.addEventListener("mouseenter", showTip);
+    dot.addEventListener("mousemove", showTip);
+    dot.addEventListener("mouseleave", () => { tooltip.hidden = true; });
+    dot.addEventListener("click", () => openBreedModal(dot.dataset.id));
+  });
+}
+
+// ==================== FULL BREED TABLE ====================
+function renderTable(scored) {
+  const q = (document.getElementById("table-search").value || "").trim().toLowerCase();
+  const ranked = [...scored]
+    .sort((a, b) => b.overallScore - a.overallScore || b.elo - a.elo)
+    .map((b, i) => ({ ...b, rank: i + 1 }));
+
+  let rows = ranked;
+  if (q) {
+    rows = rows.filter(b =>
+      b.name.toLowerCase().includes(q) ||
+      b.group.toLowerCase().includes(q) ||
+      b.temperament.toLowerCase().includes(q) ||
+      b.origin.toLowerCase().includes(q)
+    );
+  }
+
+  const { key, dir } = state.tableSort;
+  const mult = dir === "asc" ? 1 : -1;
+  rows.sort((a, b) => {
+    if (typeof a[key] === "string") return a[key].localeCompare(b[key]) * mult;
+    return (a[key] - b[key]) * mult;
+  });
+
+  document.getElementById("breed-table-body").innerHTML = rows.map(b => `
+    <tr data-inspect="${b.id}">
+      <td>#${b.rank}</td>
+      <td>
+        <div class="table-breed-cell">
+          <img class="table-thumb" src="${b.image}" alt="" loading="lazy" style="background:${getBackdropStyle(b)}" />
+          <span>${b.name}</span>
+        </div>
+      </td>
+      <td>${b.group}</td>
+      <td>${b.weightMin}–${b.weightMax} lb</td>
+      <td>${b.lifespanMin}–${b.lifespanMax} yr</td>
+      <td>${b.elo}</td>
+      <td>${b.qualityScore}%</td>
+      <td><strong style="color:#FFD166">${b.overallScore}</strong></td>
+    </tr>
+  `).join("");
+}
+
+// ==================== BREED PROFILE MODAL ====================
+function openBreedModal(id) {
+  const scored = computeAllScores();
+  const b = scored.find(x => x.id === id);
+  if (!b) return;
+  activeModalBreedId = id;
+
+  document.getElementById("modal-hero").style.background = getBackdropStyle(b);
+  const img = document.getElementById("modal-img");
+  img.src = b.image;
+  img.alt = b.name;
+  document.getElementById("modal-title").textContent = b.name;
+  document.getElementById("modal-sub").textContent = `${b.group} Group · Origin: ${b.origin}`;
+  document.getElementById("modal-overall-badge").textContent = `Score ${b.overallScore}`;
+
+  document.getElementById("modal-pills").innerHTML = `
+    <span class="wc-pill wc-${b.weightClass}">${WEIGHT_LABELS[b.weightClass]} (${b.weightMin}–${b.weightMax} lb)</span>
+    <span class="meta-pill">Lifespan ${b.lifespanMin}–${b.lifespanMax} yr</span>
+    <span class="meta-pill">Elo ${b.elo} (${b.wins}W–${b.losses}L)</span>
+    <span class="meta-pill">Quality ${b.qualityScore}%</span>
+  `;
+
+  document.getElementById("modal-temperament").textContent = `Temperament: ${b.temperament}`;
+
+  const stats = [
+    ["Energy", b.energy],
+    ["Trainability", b.trainability],
+    ["Friendliness", b.friendliness],
+    ["Shedding", b.shedding],
+    ["Grooming", b.grooming],
+    ["Barking", b.barking],
+    ["Apartment Fit", b.apartmentFit],
+  ];
+
+  document.getElementById("modal-stats-grid").innerHTML = stats.map(([label, val]) => `
+    <div class="stat-bar-item">
+      <div class="stat-bar-head"><span>${label}</span><strong>${val}/5</strong></div>
+      <div class="bar-track"><div class="bar-fill" style="width:${val * 20}%"></div></div>
+    </div>
+  `).join("");
+
+  document.getElementById("breed-modal").hidden = false;
+}
+
+function closeBreedModal() {
+  document.getElementById("breed-modal").hidden = true;
+}
+
+// ==================== MASTER RENDER ====================
+function renderAll() {
+  const scored = computeAllScores();
+  renderHeaderStats();
+  renderMatchup();
+  renderQualities(scored);
+  renderRadar(scored);
+  renderTop15(scored);
+  renderWeightBreakdown(scored);
+  renderScatter(scored);
+  renderTable(scored);
+}
+
+// ==================== WIRING ====================
+function buildQualitySliders() {
+  const wrap = document.getElementById("quality-sliders");
+  wrap.innerHTML = SLIDER_DEFS.map(def => `
+    <div class="slider-row">
+      <div class="slider-top">
+        <label for="sl-${def.key}">${def.label}</label>
+        <span class="slider-val" id="sl-val-${def.key}">${state.sliders[def.key]}/5</span>
+      </div>
+      <input type="range" id="sl-${def.key}" min="1" max="5" step="1" value="${state.sliders[def.key]}" />
+      <div class="blend-ends"><span>${def.low}</span><span>${def.high}</span></div>
+    </div>
+  `).join("");
+
+  for (const def of SLIDER_DEFS) {
+    const el = document.getElementById(`sl-${def.key}`);
+    el.addEventListener("input", () => {
+      state.sliders[def.key] = Number(el.value);
+      document.getElementById(`sl-val-${def.key}`).textContent = `${el.value}/5`;
+      saveState();
+      renderAll();
+    });
+  }
+}
+
+function switchTab(tabName) {
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    const active = btn.dataset.tab === tabName;
+    btn.classList.toggle("active", active);
+    btn.setAttribute("aria-selected", String(active));
+  });
+  document.querySelectorAll(".tab-panel").forEach(p => {
+    p.classList.toggle("active", p.id === `tab-${tabName}`);
+  });
+}
+
+function bindEvents() {
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+  });
+
+  // Matchup card clicks & keyboard accessibility
+  document.getElementById("card-left").addEventListener("click", () => recordVote(0));
+  document.getElementById("card-right").addEventListener("click", () => recordVote(1));
+  document.getElementById("info-left").addEventListener("click", e => {
+    e.stopPropagation();
+    if (currentPair[0]) openBreedModal(currentPair[0].id);
+  });
+  document.getElementById("info-right").addEventListener("click", e => {
+    e.stopPropagation();
+    if (currentPair[1]) openBreedModal(currentPair[1].id);
+  });
+
+  document.getElementById("bg-coat-btn").addEventListener("click", () => {
+    state.backdrop = "coat"; saveState(); renderAll();
+  });
+  document.getElementById("bg-black-btn").addEventListener("click", () => {
+    state.backdrop = "black"; saveState(); renderAll();
+  });
+
+  document.getElementById("pool-weight-select").value = state.poolWeight;
+  document.getElementById("pool-group-select").value = state.poolGroup;
+  document.getElementById("pool-weight-select").addEventListener("change", e => {
+    state.poolWeight = e.target.value; saveState(); pickSmartPair(); renderAll();
+  });
+  document.getElementById("pool-group-select").addEventListener("change", e => {
+    state.poolGroup = e.target.value; saveState(); pickSmartPair(); renderAll();
+  });
+
+  document.getElementById("undo-btn").addEventListener("click", undoLastVote);
+  document.getElementById("skip-btn").addEventListener("click", () => { pickSmartPair(); renderMatchup(); });
+
+  // Reset confirmation modal
+  const resetModal = document.getElementById("reset-modal");
+  document.getElementById("reset-btn").addEventListener("click", () => { resetModal.hidden = false; });
+  document.getElementById("reset-cancel-btn").addEventListener("click", () => { resetModal.hidden = true; });
+  document.getElementById("reset-confirm-btn").addEventListener("click", () => {
+    state.elo = {}; state.wins = {}; state.losses = {}; state.history = [];
+    saveState(); resetModal.hidden = true; pickSmartPair(); renderAll();
+  });
+
+  // Tab 2: Owner Qualities
+  document.getElementById("blend-slider").addEventListener("input", e => {
+    state.blend = Number(e.target.value); saveState(); renderAll();
+  });
+  document.getElementById("q-weight-select").value = state.qWeight;
+  document.getElementById("q-group-select").value = state.qGroup;
+  document.getElementById("q-weight-select").addEventListener("change", e => {
+    state.qWeight = e.target.value; saveState(); renderAll();
+  });
+  document.getElementById("q-group-select").addEventListener("change", e => {
+    state.qGroup = e.target.value; saveState(); renderAll();
+  });
+  document.querySelectorAll("#hard-filter-chips .chip-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const k = btn.dataset.filter;
+      state.hardFilters[k] = !state.hardFilters[k];
+      saveState(); renderAll();
+    });
+  });
+  document.getElementById("clear-qualities-btn").addEventListener("click", () => {
+    state.qWeight = "all"; state.qGroup = "all"; state.blend = 50;
+    state.hardFilters = structuredClone(DEFAULT_STATE.hardFilters);
+    state.sliders = structuredClone(DEFAULT_STATE.sliders);
+    document.getElementById("q-weight-select").value = "all";
+    document.getElementById("q-group-select").value = "all";
+    buildQualitySliders();
+    saveState(); renderAll();
+  });
+
+  // Tab 3: Charts
+  for (let i = 0; i < 3; i++) {
+    document.getElementById(`radar-select-${i}`).addEventListener("change", e => {
+      state.radarIds[i] = e.target.value; saveState(); renderRadar(computeAllScores());
+    });
+  }
+  document.getElementById("compare-top3-btn").addEventListener("click", () => {
+    const top3 = computeAllScores().sort((a, b) => b.overallScore - a.overallScore).slice(0, 3);
+    state.radarIds = top3.map(b => b.id);
+    saveState(); renderRadar(computeAllScores());
+  });
+  document.getElementById("bar-overall-btn").addEventListener("click", () => {
+    state.barMode = "overall"; saveState(); renderTop15(computeAllScores());
+  });
+  document.getElementById("bar-elo-btn").addEventListener("click", () => {
+    state.barMode = "elo"; saveState(); renderTop15(computeAllScores());
+  });
+  document.getElementById("scat-lw-btn").addEventListener("click", () => {
+    state.scatterMode = "lifeWeight"; saveState(); renderScatter(computeAllScores());
+  });
+  document.getElementById("scat-es-btn").addEventListener("click", () => {
+    state.scatterMode = "energyShed"; saveState(); renderScatter(computeAllScores());
+  });
+  document.getElementById("table-search").addEventListener("input", () => renderTable(computeAllScores()));
+  document.querySelectorAll("#breed-table th[data-sort]").forEach(th => {
+    th.addEventListener("click", () => {
+      const k = th.dataset.sort;
+      if (state.tableSort.key === k) {
+        state.tableSort.dir = state.tableSort.dir === "desc" ? "asc" : "desc";
+      } else {
+        state.tableSort = { key: k, dir: k === "name" || k === "group" || k === "rank" ? "asc" : "desc" };
+      }
+      saveState(); renderTable(computeAllScores());
+    });
+  });
+
+  // Delegated inspect click across mini-board, shortlist, bar chart, and table
+  document.body.addEventListener("click", e => {
+    const target = e.target.closest("[data-inspect]");
+    if (target) openBreedModal(target.dataset.inspect);
+  });
+
+  // Profile modal buttons
+  document.getElementById("modal-close-btn").addEventListener("click", closeBreedModal);
+  document.getElementById("modal-done-btn").addEventListener("click", closeBreedModal);
+  document.getElementById("breed-modal").addEventListener("click", e => {
+    if (e.target.id === "breed-modal") closeBreedModal();
+  });
+  document.getElementById("modal-radar-btn").addEventListener("click", () => {
+    if (activeModalBreedId) {
+      state.radarIds = [activeModalBreedId, state.radarIds[0], state.radarIds[1]].filter(Boolean).slice(0, 3);
+      saveState();
+      closeBreedModal();
+      switchTab("charts");
+      renderAll();
+    }
+  });
+
+  // Keyboard shortcuts for rapid Elo ranking
+  document.addEventListener("keydown", e => {
+    if (e.target.matches("input, select, textarea")) return;
+    if (!document.getElementById("breed-modal").hidden) {
+      if (e.key === "Escape") closeBreedModal();
+      return;
+    }
+    if (!document.getElementById("tab-matchup").classList.contains("active")) return;
+    if (e.key === "ArrowLeft" || e.key === "1") { e.preventDefault(); recordVote(0); }
+    else if (e.key === "ArrowRight" || e.key === "2") { e.preventDefault(); recordVote(1); }
+    else if (e.key === "s" || e.key === "S" || e.key === "ArrowDown") { e.preventDefault(); pickSmartPair(); renderMatchup(); }
+    else if (e.key === "z" || e.key === "Z" || e.key === "Backspace") { e.preventDefault(); undoLastVote(); }
+  });
+}
+
+async function init() {
+  const resp = await fetch("data/breeds.json");
+  if (!resp.ok) throw new Error(`Failed to load breeds.json (${resp.status})`);
+  breeds = await resp.json();
+  breedById = new Map(breeds.map(b => [b.id, b]));
+  buildQualitySliders();
+  bindEvents();
+  pickSmartPair();
+  renderAll();
+}
+
+init().catch(err => {
+  console.error(err);
+  document.getElementById("pool-status-text").textContent = "Error loading breed data: " + err.message;
+});
