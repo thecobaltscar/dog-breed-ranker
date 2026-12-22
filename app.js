@@ -170,6 +170,11 @@ function bindChangesDrawer() {
   applyFeatureFlags();
 }
 
+// Declared before "state = loadState()" below: loadState() calls sanitizeBackdropSettings(),
+// which validates the saved bdBase against this list. Declaring it later left it in the
+// temporal dead zone during startup, so loadState() threw and fell back to defaults.
+const BD_BASES = ["gradient", "matte", "halo", "frosted"];
+
 let breeds = [];
 let breedById = new Map();
 let state = loadState();
@@ -1774,7 +1779,7 @@ FEATURE_REGISTRY.push({
   desc: "Brighter, photo-faithful Coat-Matched backdrops for all 204 breeds: a multi-tone Coat Gradient (2–4 coat colors, snowy non-flashbang white) as the default, plus a compact mix-and-match bar with Rich Matte, Soft Halo and Frosted Photo base styles and + Rim Glow / + Vignette layers. Undo returns to the earlier dark Coat-Matched look without touching your votes.",
 });
 
-const BD_BASES = ["gradient", "matte", "halo", "frosted"];
+// (BD_BASES is declared near the top of the file so loadState() can validate saved settings.)
 const BD_PROPS = ["background", "background-color", "background-image", "box-shadow", "--bd-photo", "--bd-vig"];
 
 function coatMixActive() {
