@@ -19,6 +19,7 @@ const SLIDER_DEFS = [
   { key: "energy", label: "Ideal Energy Level", low: "Chill / calm", high: "High energy", type: "target" },
   { key: "trainability", label: "Trainability Priority", low: "Flexible", high: "Must be easy", type: "priority" },
   { key: "friendliness", label: "Friendliness Priority", low: "Aloof okay", high: "Super social", type: "priority" },
+  { key: "familyFriendly", label: "Family Friendly Priority", low: "Not a must", high: "Great with family", type: "priority" },
   { key: "grooming", label: "Grooming Tolerance", low: "Low upkeep", high: "High upkeep ok", type: "tolerance" },
   { key: "barking", label: "Barking Tolerance", low: "Quiet please", high: "Vocal is fine", type: "tolerance" },
   { key: "apartmentFit", label: "Apartment Fit Priority", low: "Have big yard", high: "Small space", type: "priority" },
@@ -51,6 +52,7 @@ const DEFAULT_STATE = {
     energy: 3,
     trainability: 4,
     friendliness: 4,
+    familyFriendly: 3,
     grooming: 3,
     barking: 3,
     apartmentFit: 3,
@@ -111,6 +113,7 @@ function setFeature(id, on) {
   saveFeatureFlags();
   applyFeatureFlags();
   if (breeds.length) renderAll();
+  refreshOpenBreedModal();
 }
 
 function setAllFeatures(on) {
@@ -118,6 +121,7 @@ function setAllFeatures(on) {
   saveFeatureFlags();
   applyFeatureFlags();
   if (breeds.length) renderAll();
+  refreshOpenBreedModal();
 }
 
 function renderChangesDrawer() {
@@ -178,6 +182,12 @@ function bindChangesDrawer() {
 const BD_BASES = ["gradient", "matte", "halo", "frosted"];
 
 let breeds = [];
+function refreshOpenBreedModal() {
+  const modal = document.getElementById("breed-modal");
+  if (modal && !modal.hidden && typeof activeModalBreedId !== "undefined" && activeModalBreedId && breeds.length) {
+    openBreedModal(activeModalBreedId);
+  }
+}
 let breedById = new Map();
 let state = loadState();
 let currentPair = [null, null];
@@ -274,9 +284,13 @@ function computeQualityScore(b) {
 
   // Priority metrics: higher breed stat = better, weighted by user priority
   const prioKeys = ["trainability", "friendliness", "apartmentFit"];
+  // Family Friendly (#10) counts only while that addition is active; breeds missing the
+  // field fall back to a neutral 3 so older data can never produce NaN.
+  if (isFeatureOn("familyFriendly")) prioKeys.push("familyFriendly");
   for (const k of prioKeys) {
-    const w = s[k];
-    const score = (b[k] - 1) / 4;
+    const w = typeof s[k] === "number" ? s[k] : 3;
+    const raw = typeof b[k] === "number" ? b[k] : 3;
+    const score = (raw - 1) / 4;
     total += score * w;
     maxTotal += w;
   }
@@ -711,7 +725,7 @@ function renderQualities(scored) {
     if (state.hardFilters.apartment && b.apartmentFit < 4) return false;
     if (state.hardFilters.longLife && b.avgLifespan < 12) return false;
     if (state.hardFilters.trainable && b.trainability < 4) return false;
-    if (state.hardFilters.family && b.friendliness < 4) return false;
+    if (state.hardFilters.family && (isFeatureOn("familyFriendly") ? (b.familyFriendly ?? 3) : b.friendliness) < 4) return false;
     if (state.hardFilters.quiet && b.barking > 2) return false;
     return true;
   }).sort((a, b) => b.overallScore - a.overallScore || b.elo - a.elo);
@@ -769,7 +783,16 @@ function renderRadar(scored) {
     { label: "Apartment Fit", fn: b => b.apartmentFit },
     { label: "Lifespan", fn: b => Math.max(1, Math.min(5, 1 + ((b.avgLifespan - 7) / 9) * 4)) },
   ];
+  if (isFeatureOn("familyFriendly")) {
+    axes.splice(3, 0, { label: "Family Friendly", short: ["Family", "Friendly"], fn: b => b.familyFriendly ?? 3 });
+  }
 
+  const radarSubtitle = document.getElementById("radar-subtitle");
+  if (radarSubtitle) radarSubtitle.textContent = axes.length === 8
+    ? "Compare up to 3 breeds across Energy, Trainability, Friendliness, Family Friendly, Low Shedding, Low Grooming, Apartment Fit & Lifespan"
+    : "Compare up to 3 breeds across Energy, Trainability, Friendliness, Low Shedding, Low Grooming, Apartment Fit & Lifespan";
+  const radarHeading = document.getElementById("radar-heading");
+  if (radarHeading) radarHeading.textContent = `🕸️ ${axes.length}-Axis Breed Comparison Radar ("Web" Chart)`;
   const cx = 230, cy = 205, R = 140;
   const n = axes.length;
   const angle = i => -Math.PI / 2 + (i * 2 * Math.PI) / n;
@@ -791,7 +814,12 @@ function renderRadar(scored) {
     spokes += `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#2A3042" stroke-width="1" />`;
     const [lx, ly] = pt(i, 5.85);
     const anchor = Math.abs(lx - cx) < 12 ? "middle" : (lx > cx ? "start" : "end");
-    labels += `<text x="${lx.toFixed(1)}" y="${(ly + 4).toFixed(1)}" fill="#C5CCE0" font-size="11.5" font-weight="600" text-anchor="${anchor}">${ax.label}</text>`;
+    if (ax.short && anchor !== "middle") {
+      // Two-line side label keeps long names like "Family Friendly" inside the chart edges.
+      labels += `<text x="${lx.toFixed(1)}" y="${(ly - 3).toFixed(1)}" fill="#C5CCE0" font-size="11.5" font-weight="600" text-anchor="${anchor}"><tspan x="${lx.toFixed(1)}">${ax.short[0]}</tspan><tspan x="${lx.toFixed(1)}" dy="13">${ax.short[1]}</tspan></text>`;
+    } else {
+      labels += `<text x="${lx.toFixed(1)}" y="${(ly + 4).toFixed(1)}" fill="#C5CCE0" font-size="11.5" font-weight="600" text-anchor="${anchor}">${ax.label}</text>`;
+    }
   });
 
   const colors = ["#F5A623", "#38D9C0", "#FF6B7A"];
@@ -810,7 +838,7 @@ function renderRadar(scored) {
   });
 
   document.getElementById("radar-chart-wrap").innerHTML = `
-    <svg viewBox="0 0 460 410" role="img" aria-label="7-axis breed comparison radar chart">
+    <svg viewBox="${axes.length === 8 ? "-16 -2 492 414" : "0 0 460 410"}" role="img" aria-label="${axes.length}-axis breed comparison radar chart">
       ${rings}
       ${spokes}
       ${polys}
@@ -970,6 +998,9 @@ function renderTable(scored) {
     );
   }
 
+  if (!isFeatureOn("familyFriendly") && state.tableSort.key === "familyFriendly") {
+    state.tableSort = { key: "overallScore", dir: "desc" };
+  }
   const { key, dir } = state.tableSort;
   const mult = dir === "asc" ? 1 : -1;
   rows.sort((a, b) => {
@@ -991,6 +1022,7 @@ function renderTable(scored) {
       <td>${b.lifespanMin}–${b.lifespanMax} yr</td>
       <td>${b.elo}</td>
       <td>${b.qualityScore}%</td>
+      ${isFeatureOn("familyFriendly") ? `<td class="ff-col">${b.familyFriendly ?? "–"}/5</td>` : ""}
       <td><strong style="color:#FFD166">${b.overallScore}</strong></td>
     </tr>
   `).join("");
@@ -1029,9 +1061,12 @@ function openBreedModal(id) {
     ["Barking", b.barking],
     ["Apartment Fit", b.apartmentFit],
   ];
+  if (isFeatureOn("familyFriendly") && typeof b.familyFriendly === "number") {
+    stats.push(["Family Friendly", b.familyFriendly]);
+  }
 
   document.getElementById("modal-stats-grid").innerHTML = stats.map(([label, val]) => `
-    <div class="stat-bar-item">
+    <div class="stat-bar-item${label === "Family Friendly" ? " ff-stat" : ""}">
       <div class="stat-bar-head"><span>${label}</span><strong>${val}/5</strong></div>
       <div class="bar-track"><div class="bar-fill" style="width:${val * 20}%"></div></div>
     </div>
@@ -1065,7 +1100,7 @@ function renderAll() {
 function buildQualitySliders() {
   const wrap = document.getElementById("quality-sliders");
   wrap.innerHTML = SLIDER_DEFS.map(def => `
-    <div class="slider-row">
+    <div class="slider-row${def.key === "familyFriendly" ? " ff-slider-row" : ""}">
       <div class="slider-top">
         <label for="sl-${def.key}">${def.label}</label>
         <span class="slider-val" id="sl-val-${def.key}">${state.sliders[def.key]}/5</span>
@@ -1564,11 +1599,11 @@ FEATURE_REGISTRY.push({
 });
 
 const LIFESTYLE_PRESETS = {
-  couch: { label: "Couch Potato", weight: "all", sliders: { shedding: 3, energy: 1, trainability: 3, friendliness: 4, grooming: 2, barking: 2, apartmentFit: 5, lifespan: 4 }, hard: { quiet: true, apartment: true } },
-  trail: { label: "Trail Buddy", weight: "all", sliders: { shedding: 4, energy: 5, trainability: 5, friendliness: 3, grooming: 2, barking: 3, apartmentFit: 1, lifespan: 4 }, hard: { trainable: true } },
-  apartment: { label: "Apartment Low-Shed", weight: "toy-small", sliders: { shedding: 1, energy: 2, trainability: 4, friendliness: 4, grooming: 4, barking: 2, apartmentFit: 5, lifespan: 4 }, hard: { lowShedding: true, apartment: true } },
-  giant: { label: "Gentle Giant", weight: "giant", sliders: { shedding: 4, energy: 2, trainability: 4, friendliness: 5, grooming: 3, barking: 3, apartmentFit: 2, lifespan: 2 }, hard: { family: true } },
-  family: { label: "Family All-Star", weight: "all", sliders: { shedding: 3, energy: 3, trainability: 5, friendliness: 5, grooming: 3, barking: 3, apartmentFit: 3, lifespan: 4 }, hard: { family: true, trainable: true } },
+  couch: { label: "Couch Potato", weight: "all", sliders: { shedding: 3, energy: 1, trainability: 3, friendliness: 4, familyFriendly: 3, grooming: 2, barking: 2, apartmentFit: 5, lifespan: 4 }, hard: { quiet: true, apartment: true } },
+  trail: { label: "Trail Buddy", weight: "all", sliders: { shedding: 4, energy: 5, trainability: 5, friendliness: 3, familyFriendly: 2, grooming: 2, barking: 3, apartmentFit: 1, lifespan: 4 }, hard: { trainable: true } },
+  apartment: { label: "Apartment Low-Shed", weight: "toy-small", sliders: { shedding: 1, energy: 2, trainability: 4, friendliness: 4, familyFriendly: 3, grooming: 4, barking: 2, apartmentFit: 5, lifespan: 4 }, hard: { lowShedding: true, apartment: true } },
+  giant: { label: "Gentle Giant", weight: "giant", sliders: { shedding: 4, energy: 2, trainability: 4, friendliness: 5, familyFriendly: 5, grooming: 3, barking: 3, apartmentFit: 2, lifespan: 2 }, hard: { family: true } },
+  family: { label: "Family All-Star", weight: "all", sliders: { shedding: 3, energy: 3, trainability: 5, friendliness: 5, familyFriendly: 5, grooming: 3, barking: 3, apartmentFit: 3, lifespan: 4 }, hard: { family: true, trainable: true } },
 };
 let activePreset = null;
 
@@ -2444,4 +2479,11 @@ FEATURE_REGISTRY.push({
       openBreedModal(activeModalBreedId);
     }
   },
+});
+
+// ==================== FAMILY FRIENDLY STAT RATING (addition #10, undoable) ====================
+FEATURE_REGISTRY.push({
+  id: "familyFriendly",
+  title: "Family Friendly Stat Rating",
+  desc: "Adds a Family Friendly (1–5) rating for all 204 breeds, based on the AKC's 'Affectionate With Family' and 'Good With Young Children' breed ratings. It shows as an 8th stat bar on each dog's ⓘ info pop-up (a balanced 2×4 grid), as a Family Friendly Priority slider on Owner Qualities (counted in Quality %; the Family All-Star and Gentle Giant presets set it high, and the Family Friendly (≥4) chip now uses this rating), as an extra radar axis, and as a sortable table column on Data & Radar. Undo hides all of that and returns the Family Friendly chip to its earlier Friendliness-based check, without touching your votes or rankings.",
 });

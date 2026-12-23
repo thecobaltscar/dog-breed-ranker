@@ -2034,3 +2034,12 @@ button.coat-chip.has-photo.active {
   font-size: 0.7rem;
   opacity: 0.8;
 }
+
+/* ==================== FAMILY FRIENDLY STAT RATING (addition #10, undoable) ==================== */
+body.feat-off-familyFriendly .ff-slider-row,
+body.feat-off-familyFriendly .ff-col {
+  display: none !important;
+}
+.stat-bar-item.ff-stat {
+  border-color: rgba(245, 166, 35, 0.45);
+}
